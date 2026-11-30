@@ -1138,6 +1138,16 @@
     "verdict": "NOT ACCEPTABLE"
    }
   ],
+  "mohit/brian_davis_6fdb4e9c-0daf-4954-b203-34bc8e342d2e": [
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261130-1806_a1",
+    "score": 47.06,
+    "started": "2026-11-30 12:36",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ],
   "mohit/brian_henderson_de7dbaa3-28e8-4f15-b499-5dd912509d94": [
    {
     "started": "2026-11-20 09:55",
@@ -2363,5 +2373,5 @@
    }
   ]
  },
- "updated": "2026-11-27 12:27 UTC"
+ "updated": "2026-11-30 12:46 UTC"
 }
