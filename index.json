@@ -1344,6 +1344,16 @@
     "verdict": "ACCEPTABLE"
    }
   ],
+  "mohit/ellen_baldwin_d06e4b6b-daa3-4d1a-ad65-686bf4ac830c": [
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261130-1806_a1",
+    "score": 32.39,
+    "started": "2026-11-30 12:36",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ],
   "mohit/emily_chen_e10b1221-d200-4687-8e72-a7459c4b38f8": [
    {
     "host": "apples-MacBook-Pro.local",
@@ -2383,5 +2393,5 @@
    }
   ]
  },
- "updated": "2026-11-30 12:47 UTC"
+ "updated": "2026-11-30 12:50 UTC"
 }
