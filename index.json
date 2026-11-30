@@ -1344,6 +1344,16 @@
     "verdict": "ACCEPTABLE"
    }
   ],
+  "mohit/emily_chen_e10b1221-d200-4687-8e72-a7459c4b38f8": [
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261130-1806_a1",
+    "score": 43.86,
+    "started": "2026-11-30 12:36",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ],
   "mohit/gabriela_vargas_b3a90077-e709-4341-944f-807015e47d82": [
    {
     "host": "apples-MacBook-Pro.local",
@@ -2373,5 +2383,5 @@
    }
   ]
  },
- "updated": "2026-11-30 12:46 UTC"
+ "updated": "2026-11-30 12:47 UTC"
 }
