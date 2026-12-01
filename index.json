@@ -1100,6 +1100,14 @@
     "started": "2026-11-26 06:04",
     "v": 5,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1547_a1",
+    "score": 62.03,
+    "started": "2026-12-01 10:17",
+    "v": 6,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "mohit/ashley_flores_ee364851-1b06-442a-83ad-e75177e9e499": [
@@ -2543,5 +2551,5 @@
    }
   ]
  },
- "updated": "2026-12-01 10:24 UTC"
+ "updated": "2026-12-01 10:25 UTC"
 }
