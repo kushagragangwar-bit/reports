@@ -1370,6 +1370,14 @@
     "started": "2026-11-30 12:36",
     "v": 1,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1315_a1",
+    "score": 45.1,
+    "started": "2026-12-01 07:45",
+    "v": 2,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "mohit/emily_chen_e10b1221-d200-4687-8e72-a7459c4b38f8": [
@@ -2429,5 +2437,5 @@
    }
   ]
  },
- "updated": "2026-12-01 07:54 UTC"
+ "updated": "2026-12-01 07:55 UTC"
 }
