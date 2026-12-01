@@ -1144,6 +1144,14 @@
     "started": "2026-11-26 06:04",
     "v": 5,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1547_a1",
+    "score": 27.71,
+    "started": "2026-12-01 10:17",
+    "v": 6,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "mohit/brandon_hill_d46f1d01-715e-4333-baaf-c1eed6b36d76": [
@@ -2519,5 +2527,5 @@
    }
   ]
  },
- "updated": "2026-12-01 10:16 UTC"
+ "updated": "2026-12-01 10:24 UTC"
 }
