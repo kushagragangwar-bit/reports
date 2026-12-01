@@ -1230,6 +1230,14 @@
     "started": "2026-12-01 09:30",
     "v": 3,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1745_a1",
+    "score": 46.97,
+    "started": "2026-12-01 12:15",
+    "v": 4,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "mohit/brian_henderson_de7dbaa3-28e8-4f15-b499-5dd912509d94": [
@@ -2663,5 +2671,5 @@
    }
   ]
  },
- "updated": "2026-12-01 11:17 UTC"
+ "updated": "2026-12-01 12:26 UTC"
 }
