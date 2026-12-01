@@ -24,6 +24,14 @@
     "started": "2026-12-01 09:43",
     "v": 2,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1636_a1",
+    "score": 56.45,
+    "started": "2026-12-01 11:06",
+    "v": 3,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "ashmi/ada_moreno_6e2ec104-bcf2-41b4-8e1c-7206faab6656": [
@@ -2655,5 +2663,5 @@
    }
   ]
  },
- "updated": "2026-12-01 11:15 UTC"
+ "updated": "2026-12-01 11:17 UTC"
 }
