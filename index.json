@@ -2140,6 +2140,14 @@
     "started": "2026-11-26 10:39",
     "v": 2,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1615_a1",
+    "score": 27.54,
+    "started": "2026-12-01 10:45",
+    "v": 3,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "mohit/phil_lane_9773d72e-4adc-471a-9e68-13eae4e69ec0": [
