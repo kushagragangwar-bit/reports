@@ -2056,6 +2056,14 @@
     "started": "2026-11-27 09:17",
     "v": 5,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1624_a1",
+    "score": 26.83,
+    "started": "2026-12-01 10:54",
+    "v": 6,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "mohit/matt_garcia_d053fc43-feaa-4794-88a3-0b153af7497e": [
@@ -2623,5 +2631,5 @@
    }
   ]
  },
- "updated": "2026-12-01 11:02 UTC"
+ "updated": "2026-12-01 11:03 UTC"
 }
