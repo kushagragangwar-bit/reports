@@ -2406,6 +2406,14 @@
     "started": "2026-11-27 09:31",
     "v": 2,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1636_a1",
+    "score": 27.63,
+    "started": "2026-12-01 11:06",
+    "v": 3,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "priyansh/andrew_pham_794b435f-f793-4fc3-9095-401e761d7deb": [
@@ -2639,5 +2647,5 @@
    }
   ]
  },
- "updated": "2026-12-01 11:06 UTC"
+ "updated": "2026-12-01 11:14 UTC"
 }
