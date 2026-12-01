@@ -132,6 +132,14 @@
     "started": "2026-12-01 07:30",
     "v": 2,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1555_a1",
+    "score": 53.16,
+    "started": "2026-12-01 10:25",
+    "v": 3,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "ashmi/koji_holder_3b7e9c41-5d2a-4f86-9e1b-7c0a6d58f2e4": [
