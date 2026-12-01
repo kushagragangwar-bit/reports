@@ -1856,6 +1856,14 @@
     "started": "2026-11-27 09:03",
     "v": 2,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1547_a1",
+    "score": 58.33,
+    "started": "2026-12-01 10:17",
+    "v": 3,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "mohit/laura_evans_ca8275c5-139f-42ee-a576-c412b23cf410": [
