@@ -1380,6 +1380,14 @@
     "started": "2026-11-30 12:36",
     "v": 1,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1315_a1",
+    "score": 41.82,
+    "started": "2026-12-01 07:45",
+    "v": 2,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "mohit/gabriela_vargas_b3a90077-e709-4341-944f-807015e47d82": [
@@ -2421,5 +2429,5 @@
    }
   ]
  },
- "updated": "2026-12-01 07:38 UTC"
+ "updated": "2026-12-01 07:54 UTC"
 }
