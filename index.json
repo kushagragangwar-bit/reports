@@ -2216,6 +2216,14 @@
     "started": "2026-11-27 09:17",
     "v": 7,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1624_a1",
+    "score": 58.04,
+    "started": "2026-12-01 10:54",
+    "v": 8,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "mohit/pooja_carroll_5e9a83ad-81eb-45c4-b382-7bcf2e07f846": [
@@ -2631,5 +2639,5 @@
    }
   ]
  },
- "updated": "2026-12-01 11:03 UTC"
+ "updated": "2026-12-01 11:06 UTC"
 }
