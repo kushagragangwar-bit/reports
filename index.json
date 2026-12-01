@@ -1556,6 +1556,14 @@
     "started": "2026-11-26 10:30",
     "v": 2,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1538_a1",
+    "score": 25.37,
+    "started": "2026-12-01 10:08",
+    "v": 3,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "mohit/jack_singleton_3a5978b7-d807-4f8f-a764-bc70f09f9abd": [
