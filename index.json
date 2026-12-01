@@ -1426,6 +1426,14 @@
     "started": "2026-11-27 09:41",
     "v": 4,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1615_a1",
+    "score": 28.57,
+    "started": "2026-12-01 10:45",
+    "v": 5,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "mohit/ellen_baldwin_d06e4b6b-daa3-4d1a-ad65-686bf4ac830c": [
@@ -2583,5 +2591,5 @@
    }
   ]
  },
- "updated": "2026-12-01 10:52 UTC"
+ "updated": "2026-12-01 10:53 UTC"
 }
