@@ -2250,6 +2250,14 @@
     "started": "2026-12-01 05:30",
     "v": 1,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1315_a1",
+    "score": 66.25,
+    "started": "2026-12-01 07:45",
+    "v": 2,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "varun/alonzo_whitfield_ffe7d5ca-a5ea-4962-9e26-6beee9e8b948": [
@@ -2437,5 +2445,5 @@
    }
   ]
  },
- "updated": "2026-12-01 07:55 UTC"
+ "updated": "2026-12-01 07:56 UTC"
 }
