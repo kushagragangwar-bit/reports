@@ -98,6 +98,16 @@
     "verdict": "ACCEPTABLE"
    }
   ],
+  "ashmi/jane_graves_7c1e4b52-93ad-4f06-8e2b-5d0fa6c31e78": [
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1115_a1",
+    "score": 55.7,
+    "started": "2026-12-01 05:45",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ],
   "ashmi/koji_holder_3b7e9c41-5d2a-4f86-9e1b-7c0a6d58f2e4": [
    {
     "started": "2026-11-19 08:25",
@@ -2403,5 +2413,5 @@
    }
   ]
  },
- "updated": "2026-12-01 05:44 UTC"
+ "updated": "2026-12-01 06:05 UTC"
 }
