@@ -2072,6 +2072,14 @@
     "started": "2026-11-27 09:17",
     "v": 2,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1624_a1",
+    "score": 26.32,
+    "started": "2026-12-01 10:54",
+    "v": 3,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "mohit/patrick_campbell_799f19cd-a4bf-4e42-b2e3-ffc89794e310": [
@@ -2607,5 +2615,5 @@
    }
   ]
  },
- "updated": "2026-12-01 10:53 UTC"
+ "updated": "2026-12-01 11:01 UTC"
 }
