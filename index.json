@@ -1390,6 +1390,14 @@
     "started": "2026-11-26 06:14",
     "v": 6,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261201-1555_a1",
+    "score": 42.7,
+    "started": "2026-12-01 10:25",
+    "v": 7,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "mohit/derek_sandoval_fab6641d-3e37-4a94-8aef-d1c64dc73ac9": [
