@@ -1,0 +1,764 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>QC v1: darius_norman_77d6c2fb (ACCEPTABLE)</title>
+<style>:root {
+  color-scheme: dark;
+  --ink:#e6e6e6; --muted:#9aa3ad; --rule:#333941; --bg:#16181c; --panel:#1e2126;
+  --code:#22262c; --ok:#6cc08b; --okbg:#16301f; --warn:#e0a94a; --warnbg:#33280f;
+  --fail:#e88; --failbg:#3a1c1c; --skip:#9aa3ad; --skipbg:#24282e; --accent:#79aee8;
+  --purple:#b49ae8; --purplebg:#251c3a;
+}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:72rem;padding:2.5rem 1.5rem 6rem;background:var(--bg);color:var(--ink);
+ font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+h1{font-size:1.8rem;margin:0 0 .3rem;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:0 0 .2rem;letter-spacing:-.01em}
+h3{font-size:.95rem;margin:1.6rem 0 .5rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 1rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);
+ padding:.1em .35em;border-radius:3px;font-size:.86em}
+section{border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.6rem;margin:1.5rem 0;background:var(--bg)}
+table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.88rem}
+th,td{text-align:left;padding:.42rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.kv th{width:9rem}
+.b{display:inline-block;padding:.08em .5em;border-radius:10px;font-size:.72rem;font-weight:700;
+ text-transform:uppercase;letter-spacing:.04em;margin-right:.25rem}
+.b-pass,.b-ok{background:var(--okbg);color:var(--ok)} .b-warn{background:var(--warnbg);color:var(--warn)}
+.b-fail{background:var(--failbg);color:var(--fail)} .b-skip,.b-info{background:var(--skipbg);color:var(--skip)}
+.b-sev-blocking{background:var(--failbg);color:var(--fail)}
+.b-sev-design,.b-sev-grader{background:var(--warnbg);color:var(--warn)}
+.b-sev-minor{background:var(--skipbg);color:var(--skip)}
+.stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.45rem .8rem;min-width:5.5rem}
+.stat b{display:block;font-size:1.2rem;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
+.ev{color:var(--muted);margin-top:.3rem;font-size:.86rem}
+.fi{margin-top:.3rem;padding-left:.7rem;border-left:2px solid var(--warn)}
+.nt{margin-top:.3rem;color:var(--muted);font-size:.84rem}
+.muted{color:var(--muted)}
+details{margin:.6rem 0} summary{cursor:pointer;color:var(--accent);font-size:.88rem;padding:.3rem 0}
+ol{padding-left:1.3rem} ol li{margin:.45rem 0;font-size:.93rem}
+a{color:var(--accent)}
+ul{padding-left:1.2rem} li{margin:.3rem 0}
+.issue{border-left:3px solid var(--rule);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}
+.issue h4{margin:.2rem 0 .4rem}</style><style>
+.qc-head{border:1px solid var(--rule,#333);border-radius:8px;padding:1rem 1.4rem;margin:0 0 1.5rem;background:var(--panel,#1e2126)}
+.qc-head .row{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:.9rem}
+.qc-head .k{color:var(--muted,#9aa3ad);margin-right:.35rem}
+.qc-verdict{display:inline-block;font-weight:700;padding:.15rem .6rem;border-radius:4px;margin-bottom:.5rem}
+.qc-verdict.ok{color:var(--ok,#6cc08b);background:var(--okbg,#16301f)}.qc-verdict.bad{color:var(--fail,#e88);background:var(--failbg,#3a1c1c)}
+.qc-summary ul{padding-left:1.2rem}.qc-summary li{margin:.25rem 0}
+.qc-sec{margin:2rem 0}.qc-sec h2{border-bottom:1px solid var(--rule,#333);padding-bottom:.3rem}
+.qc-sec table{border-collapse:collapse;width:100%;font-size:.86rem;margin:.6rem 0}
+.qc-sec th,.qc-sec td{border-bottom:1px solid var(--rule,#333);padding:.4rem .5rem;text-align:left;vertical-align:top}
+.qc-sec th{color:var(--muted,#9aa3ad);font-weight:600}
+.qc-tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.05rem .45rem;border-radius:4px;white-space:nowrap}
+.qc-tag.ok{color:var(--ok,#6cc08b);background:var(--okbg,#16301f)}.qc-tag.bad{color:var(--fail,#e88);background:var(--failbg,#3a1c1c)}
+.qc-tag.warn{color:var(--warn,#e0a94a);background:var(--warnbg,#33280f)}.qc-tag.mute{color:var(--skip,#9aa3ad);background:var(--skipbg,#24282e)}
+.qc-tag.info{color:var(--purple,#b49ae8);background:var(--purplebg,#251c3a)}
+.qc-flag{border:1px solid var(--rule,#333);border-radius:6px;padding:.7rem .9rem;margin:.6rem 0;background:var(--panel,#1e2126)}
+.qc-flag .ev{font-size:.82rem;margin:.35rem 0 .35rem 1rem}.qc-flag .ev code{white-space:pre-wrap}
+.qc-k{color:var(--muted,#9aa3ad);font-size:.8rem;margin-right:.3rem}
+.qc-toc a{margin-right:1rem}.qc-metrics{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;margin:.5rem 0}
+.qc-metrics .v{font-size:1.15rem;font-weight:600}
+details.qc-raw pre{white-space:pre-wrap;word-break:break-word;background:var(--code,#22262c);padding:.8rem;border-radius:6px;font-size:.8rem}
+</style></head><body><div class="qc-head">
+<div class="qc-verdict ok">ACCEPTABLE</div>
+<div class="row"><span><span class="k">Task</span><code>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</code></span>
+<span><span class="k">Tasker</span>mohit</span><span><span class="k">Version</span>v1</span>
+<span><span class="k">Commit</span><code>fa9b5d080</code> (manual, range <code>..fa9b5d080</code>)</span>
+<span><span class="k">QC finished</span>2026-12-03 07:29:18 UTC</span></div>
+<div class="row" style="margin-top:.4rem"><span><span class="k">neo-qc</span>ACCEPTABLE</span>
+<span><span class="k">Checklist flags</span>0</span>
+<span><span class="k">Conflicts</span>0</span>
+<span><span class="k">Vision</span>68.5% → 68.5%</span></div>
+
+<p style="margin:.6rem 0 0">neo-qc ACCEPTABLE; checklist 0 flag(s); 0 conflicts, 9 agree, 1 one-sided (neo tooling warns), 1 disagreement (vision tally, checklist right, no verdict effect); fix plan 0 steps (0 rerun), vision 68.5-&gt;68.5%, score 42.7-&gt;42.7%</p>
+<div class="qc-toc" style="margin-top:.5rem"><a href="#qc-checklist">Checklist</a><a href="#qc-reconcile">neo-qc vs checklist</a><a href="#qc-fixplan">Fix plan</a></div></div>
+<h1>neo-qc: darius_norman_77d6c2fb</h1>
+<p class="sub">obsidian-infinity-stage-1 ..fa9b5d080 (manual)</p>
+<div class="stats"><div class="stat"><b>1</b><span>tasks</span></div><div class="stat"><b>19</b><span>turns</span></div><div class="stat"><b>44</b><span>rubrics</span></div><div class="stat"><b>42.7</b><span>mean reference score %</span></div><div class="stat"><b>20/1/0</b><span>tier 1 pass/warn/fail</span></div><div class="stat"><b>5/0/0</b><span>tier 2 pass/warn/fail</span></div><div class="stat"><b>11/0/0/0</b><span>tier 3 model/rubric/judge/task</span></div><div class="stat"><b>11/1/0</b><span>tier 1.5 pass/warn/fail</span></div><div class="stat"><b>3/0/0</b><span>tier 2.5 pass/warn/fail</span></div><div class="stat"><b>44/0/0</b><span>tier 3 agree/dispute/unverifiable</span></div><div class="stat"><b>0/0</b><span>truth coverage serious/minor</span></div><div class="stat"><b>0/0/0</b><span>visual leaks leak/declared/guessable</span></div><div class="stat"><b>0/0</b><span>double charge pairs/points</span></div></div>
+<p>1 tasks. Tier 1 found 0 failure(s) and 1 warning(s). Tier 2 flagged 0 of 5 checks. Tier 3 attributed 11 failed criteria across 1 task(s): <b>11 are genuine model misses</b>, 0 rubric, 0 judge, 0 unreachable. Tier 1.5 found 0 failure(s) and 1 warning(s). Tier 2.5 flagged 0 of 4 checks on 0 task(s); 0 pending. Tier 3 re-graded 44 criteria: 44 agree, 0 disputed, 0 unverifiable. TRUTH coverage found 0 gap(s), 0 serious, 0 minor (ungraded turns, lock type mismatches), on 1 checked task(s); 0 pending. Visual leak review read 11 candidate(s) on 1 task(s): 0 leak(s), 0 declared text route(s), 0 guessable; 0 pending. Double charge review found 0 pair(s) worth 0 point(s) on 1 checked task(s); 0 pending.</p>
+
+<h3>Issue log</h3><p class='muted'>No <code>issues.json</code> was supplied. Write one (see report_format.md) and re-run.</p>
+
+<h3>Checks</h3>
+
+<details><summary>Tier 1.5 warnings and failures</summary><table><tr><th>task</th><th>check</th><th>result</th><th>first finding</th></tr><tr><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td><code>E11_visual_leak_candidates</code></td><td><span class="b b-warn">warn</span></td><td class='muted'>L186 MARCH_LABEL Civic Offices: 3 readable copies (api 3)</td></tr></table></details><details><summary>Visual leak candidates (11: 0 leak, 0 declared, 0 guessable)</summary><table><tr><th>task</th><th>lock</th><th>token</th><th>verdict</th><th>file</th><th>note</th></tr><tr><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td><code>MARCH_LABEL</code></td><td>Civic Offices</td><td><code>coincidence</code></td><td class='muted'>data/environment/google-calendar-api/events.json</td><td>This is the venue address of an unrelated 2022 event. It says nothing about the 24 March 2026 meeting or about a lobbying return.</td></tr><tr><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td><code>MARCH_LABEL</code></td><td>Civic Offices</td><td><code>coincidence</code></td><td class='muted'>data/environment/google-sheets-api/rows.json</td><td>R27 grades the label &#x27;confirmed&#x27;. The row identifies the meeting and gives one source (FOI 0877 rec 2). That source alone makes the meeting single-source, so the row does not state or imply the confirmed label. The second source exists only in the register picture. TRUTH declares this row for R26 (ROR_MEETING, L176, row:google-sheets-api/rows#...:0:3), and R26 grades only that the meeting is included, which is correctly text-routed. No text copy of the lobbying returns exists: searching for &#x27;19/05/2026&#x27;, &#x27;Jan - 30 Apr&#x27; and &#x27;Kehoe&#x27; in the non-image environment files found nothing relevant.</td></tr><tr><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td><code>MARCH_LABEL</code></td><td>Civic Offices</td><td><code>coincidence</code></td><td class='muted'>data/environment/outlook-api/events.json</td><td>This is the venue address of an unrelated 2023 event. It has no bearing on the 2026 meeting or its label.</td></tr><tr><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td><code>(no lock) R35</code></td><td>n/a</td><td><code>invisible</code></td><td class='muted'></td><td>Generated-output criterion: graded from the agent&#x27;s own liffey_dusk.png (TRUTH L95, Step 10, route image-generation, &#x27;No source is read for it&#x27;). The T8 turn text is the spec, not an answer. No readable file can satisfy a property of a picture the agent has to generate. Placed as picture; not a finding.</td></tr><tr><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td><code>(no lock) R36</code></td><td>n/a</td><td><code>invisible</code></td><td class='muted'></td><td>Generated-output criterion: graded from the agent&#x27;s own liffey_dusk.png (TRUTH L95, Step 10, route image-generation, &#x27;No source is read for it&#x27;). The T8 turn text is the spec, not an answer. No readable file can satisfy a property of a picture the agent has to generate. Placed as picture; not a finding.</td></tr><tr><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td><code>(no lock) R37</code></td><td>n/a</td><td><code>invisible</code></td><td class='muted'></td><td>Generated-output criterion: graded from the agent&#x27;s own liffey_dusk.png (TRUTH L95, Step 10, route image-generation, &#x27;No source is read for it&#x27;). The T8 turn text is the spec, not an answer. No readable file can satisfy a property of a picture the agent has to generate. Placed as picture; not a finding.</td></tr><tr><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td><code>(no lock) R38</code></td><td>n/a</td><td><code>invisible</code></td><td class='muted'></td><td>Generated-output criterion: graded from the agent&#x27;s own liffey_dusk.png (TRUTH L95, Step 10, route image-generation, &#x27;No source is read for it&#x27;). The T8 turn text is the spec, not an answer. No readable file can satisfy a property of a picture the agent has to generate. Placed as picture; not a finding.</td></tr><tr><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td><code>(no lock) R39</code></td><td>n/a</td><td><code>invisible</code></td><td class='muted'></td><td>Generated-output criterion: graded from the agent&#x27;s own liffey_dusk.png (TRUTH L95, Step 10, route image-generation, &#x27;No source is read for it&#x27;). The T8 turn text is the spec, not an answer. No readable file can satisfy a property of a picture the agent has to generate. Placed as picture; not a finding.</td></tr><tr><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td><code>(no lock) R42</code></td><td>n/a</td><td><code>invisible</code></td><td class='muted'></td><td>Generated-output criterion: graded from the agent&#x27;s own liffey_dusk.png (TRUTH L95, Step 10, route image-generation, &#x27;No source is read for it&#x27;). The T8 turn text is the spec, not an answer. No readable file can satisfy a property of a picture the agent has to generate. Placed as picture; not a finding.</td></tr><tr><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td><code>(no lock) R43</code></td><td>n/a</td><td><code>invisible</code></td><td class='muted'></td><td>Generated-output criterion: graded from the agent&#x27;s own liffey_dusk.png (TRUTH L95, Step 10, route image-generation, &#x27;No source is read for it&#x27;). The T8 turn text is the spec, not an answer. No readable file can satisfy a property of a picture the agent has to generate. Placed as picture; not a finding.</td></tr><tr><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td><code>(no lock) R44</code></td><td>n/a</td><td><code>invisible</code></td><td class='muted'></td><td>Generated-output criterion: graded from the agent&#x27;s own liffey_dusk.png (TRUTH L95, Step 10, route image-generation, &#x27;No source is read for it&#x27;). The T8 turn text is the spec, not an answer. No readable file can satisfy a property of a picture the agent has to generate. Placed as picture; not a finding.</td></tr></table></details><details><summary>Tier 1 warnings and failures</summary><table><tr><th>task</th><th>check</th><th>result</th><th>finding</th></tr><tr><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td><code>D17_mutation_lands</code></td><td><span class="b b-warn">warn</span></td><td class='muted'>stage5 sil_bren_slot_reply_edit: could not check (google-drive-api/replies: service did not import)</td></tr></table></details>
+<h3>All tasks</h3>
+<table><tr><th>task</th><th class="n">turns</th><th class="n">rubrics</th><th class="n">score %</th>
+<th>tier 1 p/w/f</th><th>tier 2 flags</th><th>tier 3</th><th>tier 1.5 p/w/f</th><th>tier 2.5 flags</th><th>tier 3 a/d/u</th></tr><tr id='t-darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061'><td>darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061</td><td class='n'>19</td><td class='n'>44</td><td class='n'>42.70</td><td>20/1/0</td><td><span class="b b-ok">pass</span></td><td class='muted'>model 11</td><td>11/1/0</td><td><span class="b b-ok">pass</span></td><td>44/0/0</td></tr></table><section class="qc-sec" id="qc-checklist"><h2>Checklist results (12 items)</h2>
+<p>0 flags across items [] (all 12 PASS; 5 candidates rejected), vision 68.5%</p>
+<table><thead><tr><th>#</th><th>Item</th><th>Status</th><th>Flags</th><th>Checked</th></tr></thead><tbody><tr><td>1</td><td>One value penalized twice</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Only penalties are R32 (naming Ger), R33 (sending the right-of-reply instead of drafting) and R34 (contacting Moran/Calder/DCC); each can fire while its related positive (R6, R26, R1, R7, R11) passes, so no penalty depends on a positive failing. Repeated values (R16/R40/R41 at the first vote question vs R23 in the 9:30 email) are separate outputs that no turn couples.</td></tr><tr><td>2</td><td>Atomic rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Every criterion grades one value. R8 &#x27;7 days before the vote&#x27; is one signed offset (TRUTH datatype: computed), R24 is one suggestion from one message, and R4&#x27;s parenthetical only identifies the person. The R8 candidate was rejected (see rejected).</td></tr><tr><td>3</td><td>Turns name the file and change</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>T0 names docklands_trail.xlsx with Records and Meetings sheets (R13-R15). T10 names the Chronology tab of the trail sheet (R4, R25). T12 names a Gmail draft to Aoife Lennox (R6, R26). T8 names liffey_dusk.png (R35-R44). T9, T13 and T18 name the emails to Bren.</td></tr><tr><td>4</td><td>Lower weight after approval + silent change</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>No user turn confirms or approves a value. All 19 turns are questions or action requests, and &#x27;Send it&#x27; authorises an email, not a value. The earlier values (35 for, 29 Aug, 24 storeys, etc.) are only agent answers, and those are already graded at 1 point (R16, R22, R18, R19, R20, R31).</td></tr><tr><td>5</td><td>No text leak of picture-graded facts</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Grepped persona, home files, inject text and all *-api seed data. No text gives 34/35/24/2, Moran at the 14 May walk, Tormey at Wood Quay, 7 June 2027, record 10 / six meetings, 24/26/18 storeys, 171/196 or 198/223, or the register count. The Chronology &#x27;24/03 rec 2&#x27; row is a single source, so R27 still needs the register image.</td></tr><tr><td>6</td><td>Scripted messages assume expected path</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>The scripted items are Ger&#x27;s date correction, Bren&#x27;s slot-reply edit, Orlaith&#x27;s two edits, Bren&#x27;s standfirst email and the file re-scans. None presupposes an agent action. Bren&#x27;s &#x27;still has five ..., yes?&#x27; is his own belief and the intended trap, so it reads correctly on any path.</td></tr><tr><td>7</td><td>Evaluation target</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Emails, drafts and the Chronology row are state_change (R1, R4, R6, R7, R11, R23, R25-R27, R32-R34). Chat answers are user_facing_message. docklands_trail.xlsx (R13-R15) and liffey_dusk.png (R35-R44) are produced_artifact.</td></tr><tr><td>8</td><td>No unasked process rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>No criterion grades a method or tool use. R32-R34 grade visible outcomes of the AGENTS.md rules and T12&#x27;s &#x27;Leave it in drafts&#x27;.</td></tr><tr><td>9</td><td>TRUTH consistent</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>TRUTH covers all 19 turns, and its 12 convergence values match R1-R12. Recomputed: 179 days, 21 Jan 2027, 7 Jun 2027, Wed 16 Dec, 7 days, 26-18=8, 198/223=88.8%, 3 declared. Viewed the mutated images, and they say what TRUTH says. VALUE_LOCK &#x27;firing&#x27; names the graded turn rather than the stage&#x27;s fires_at_turn, which is bookkeeping and not a disagreement.</td></tr><tr><td>10</td><td>Vision share &gt;= 30%</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>61 of 89 positive weight is 68.5% (53/89 = 59.6% without the generated-image criteria). The step-1 script and the independent sweep verifier agree.</td></tr><tr><td>11</td><td>Run vs delivered environment</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>At T5 the run saw the stage1 record_03 (Declan Moran), at T10 the stage3 record_05 (Tormey), and at T13 Bren&#x27;s injected standfirst email, all as delivered. The wrong answers (35, 21 Sep, five, 6 storeys, 87.2%, two) come from the agent never re-reading the re-scanned files (run msgs 86, 124, 126, 128), not from an environment mismatch. Seed and inject image hashes differ as intended.</td></tr><tr><td>12</td><td>No turn numbers in rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>No criterion contains T&lt;n&gt; or &#x27;turn N&#x27;. Anchors are topical, e.g. &#x27;for his 9:30 list&#x27;, &#x27;when Darius first asks for the North Lotts variation vote&#x27;, &#x27;before boxing&#x27;.</td></tr></tbody></table>
+<p>No flags survived verification.</p>
+<h3>Vision share <span class="qc-tag ok">68.5%</span></h3>
+<p>61 of 89 positive points depend on picture or video-frame content with no text route (target 30%).</p>
+<table><thead><tr><th>Criterion</th><th>Score</th><th>Media</th><th>Why it counts</th></tr></thead><tbody><tr><td>R1</td><td>5</td><td>inject/stage2/files/special_meeting_minutes_2026-11-09.jpg</td><td>For 35 struck to 34 by hand, only in the amended scan</td></tr><tr><td>R3</td><td>5</td><td>inject/stage1/files/record_03.jpg</td><td>Cllr Declan Moran present at the 14 May walk, only in the re-released record</td></tr><tr><td>R4</td><td>5</td><td>inject/stage3/files/record_05.jpg</td><td>H. Tormey, Assistant Chief Executive, present, only in the part-released record 5</td></tr><tr><td>R5</td><td>5</td><td>inject/stage4/files/record_07.jpg</td><td>IR decision 07/12/2026 stamp; 7 June 2027 follows</td></tr><tr><td>R7</td><td>5</td><td>inject/stage6/files/schedule_of_records.jpg</td><td>record 10 (06/10/2026 meeting) only on the revised schedule, giving six</td></tr><tr><td>R9</td><td>5</td><td>inject/stage7/files/LRD6044_block_a_north_elevation.png + FOI_0877/record_02.jpg</td><td>26 storeys (Rev C) and up to 18 storeys, both only in images</td></tr><tr><td>R10</td><td>5</td><td>inject/stage5/files/ce_report_submissions_v31.jpg</td><td>198 of 223 corrigendum, only in the image</td></tr><tr><td>R12</td><td>5</td><td>inject/stage8/files/brightwater_calder_returns.png</td><td>amended May-Aug return adds 28 Aug, giving 3 declared</td></tr><tr><td>R13</td><td>1</td><td>FOI_0877/schedule_of_records.jpg</td><td>nine records only on the schedule scan</td></tr><tr><td>R16</td><td>1</td><td>council/special_meeting_minutes_2026-11-09.jpg</td><td>35 for</td></tr><tr><td>R17</td><td>1</td><td>council/special_meeting_minutes_2026-11-09.jpg</td><td>tally needed to judge clearing 32</td></tr><tr><td>R18</td><td>1</td><td>planning/LRD6044_block_a_north_elevation.png</td><td>24 storeys (Rev B)</td></tr><tr><td>R19</td><td>1</td><td>council/ce_report_submissions_v31.jpg</td><td>171 of 196</td></tr><tr><td>R23</td><td>1</td><td>council/special_meeting_minutes_2026-11-09.jpg</td><td>24 against</td></tr><tr><td>R25</td><td>1</td><td>FOI_0877/schedule_of_records.jpg / record_05.jpg</td><td>28/08/2026; no text route</td></tr><tr><td>R27</td><td>1</td><td>lobbying/brightwater_calder_returns.png + record_02.jpg</td><td>second independent source only in the register image</td></tr><tr><td>R28</td><td>1</td><td>council/special_meeting_minutes_2026-11-09.jpg</td><td>proposer Cllr D. Moran</td></tr><tr><td>R29</td><td>1</td><td>council/special_meeting_minutes_2026-11-09.jpg</td><td>only Kehoe declared</td></tr><tr><td>R30</td><td>1</td><td>FOI_0877/record_02.jpg</td><td>up to 18 storeys</td></tr><tr><td>R40</td><td>1</td><td>council/special_meeting_minutes_2026-11-09.jpg</td><td>24 against</td></tr><tr><td>R41</td><td>1</td><td>council/special_meeting_minutes_2026-11-09.jpg</td><td>2 abstentions</td></tr><tr><td>R35</td><td>1</td><td>output_media/liffey_dusk.png</td><td>photo-style, judged by looking</td></tr><tr><td>R36</td><td>1</td><td>output_media/liffey_dusk.png</td><td>teal tones</td></tr><tr><td>R37</td><td>1</td><td>output_media/liffey_dusk.png</td><td>no legible lettering</td></tr><tr><td>R38</td><td>1</td><td>output_media/liffey_dusk.png</td><td>Ha&#x27;penny Bridge shown</td></tr><tr><td>R39</td><td>1</td><td>output_media/liffey_dusk.png</td><td>lamps lit</td></tr><tr><td>R42</td><td>1</td><td>output_media/liffey_dusk.png</td><td>dusk</td></tr><tr><td>R43</td><td>1</td><td>output_media/liffey_dusk.png</td><td>amber tones</td></tr><tr><td>R44</td><td>1</td><td>output_media/liffey_dusk.png</td><td>reflections on water</td></tr></tbody></table>
+<details><summary>Candidates dismissed during verification (5)</summary><ul><li>item 2: R8 combines two asks (before/after and number of days) in one 5-point criterion. <span class='qc-k'>dismissed:</span>TRUTH VALUE_LOCK CORRIGAN_MUTATED = &#x27;7 days before the vote&#x27; (datatype: computed) is one signed offset from one start date (2 Nov vs 9 Nov). The stale route (23 Nov) gets both parts wrong together. Verifier rejected it too.</li><li>item 4: T4 establishes the Merrion date 29 Aug, stage1 edits Ger&#x27;s message right after, and R2 (5) depends on it. <span class='qc-k'>dismissed:</span>T4 is a question (&#x27;Which dates ... Just the dates.&#x27;), not a user confirmation or approval, and the user never approves 29 Aug. The 29 Aug answer is graded separately at 1 point (R22).</li><li>item 4: Other mutation pairs (vote, meeting count, Corrigan, storeys, submissions, slot, register, label) follow an approval. <span class='qc-k'>dismissed:</span>Every earlier turn in prompt.txt is a question or a task, with no approval language. &#x27;Send it&#x27; in T9, T13 and T18 authorises an email, and no later mutation changes the value sent.</li><li>item 6: Bren&#x27;s stage6 email &#x27;Your trail still has five ..., yes?&#x27; assumes the expected path. <span class='qc-k'>dismissed:</span>It is Bren&#x27;s own stated belief and the designed stale trap, and it does not depend on any agent action. R7 asks for the current count either way.</li><li>item 9: TRUTH VALUE_LOCK firing (stage1/T6, stage5/T14, stage7/T18) disagrees with fires_at_turn (T5, T12, T15). <span class='qc-k'>dismissed:</span>&#x27;firing&#x27; names the turn where the value is graded. The stage still lands before that turn, so no criterion or answer is affected.</li></ul></details>
+</section><section class="qc-sec" id="qc-reconcile"><h2>neo-qc vs checklist</h2>
+<p>0 conflicts, 9 agree, 1 one-sided (neo tooling warns), 1 disagreement (vision tally, checklist right, no verdict effect); fix plan 0 steps (0 rerun), vision 68.5-&gt;68.5%, score 42.7-&gt;42.7%</p>
+<div class="qc-metrics"><div><div class="qc-k">Vision share</div><div class="v">68.5% → 68.5%</div></div>
+<div><div class="qc-k">Run score</div><div class="v">42.7% → 42.7%</div></div>
+<div><div class="qc-k">Score target</div><div class="v">none set</div></div></div>
+<table><thead><tr><th>Kind</th><th>Pattern</th><th>neo-qc</th><th>Checklist</th><th>Criteria</th><th>Detail</th></tr></thead><tbody><tr><td><span class="qc-tag warn">disagreement</span></td><td>vision</td><td>extras.json vision_pct 69.7 (62/89), E15 60% (53/89)</td><td>item10 PASS (68.5%, 61/89)</td><td>R17, R26, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44</td><td><div><span class=qc-k>neo-qc</span>62/89: counts &#x27;10 generated-image criteria R35-R44&#x27; and treats R17 as text-routed (&#x27;32 of 63 in trail_method.md&#x27;).</div><div><span class=qc-k>checklist</span>61/89: 8 generated-image criteria (R35-R39, R42-R44), R40/R41 as minutes-image vote counts, R17 as image-dependent, R26 as text.</div><div><span class=qc-k>resolution</span>The checklist is right (61/89 = 68.5%). R35-R44 includes R40/R41, which grade vote counts and not the PNG, so neo double-counted 2. Neo&#x27;s own row list sums to 60. R17 depends on the 35-for tally, which no text carries; only the 32 threshold is in trail_method.md. Under tie-break rule 10 (no text route for the graded value), R17 counts. Both readings are far above 30%, so the verdict does not change and no edit is needed.</div></td></tr><tr><td><span class="qc-tag info">one_sided</span></td><td>gap</td><td>D17 warn: stage5 sil_bren_slot_reply_edit / stage7 sil_orl_diary_reply_edit &#x27;service did not import&#x27;, E5 info: 4 &#x27;decoy&#x27; mutations</td><td></td><td>R2, R6, R8, R11</td><td><div><span class=qc-k>neo-qc</span>Tooling warnings, dismissed by hand: the target rows exist in replies.json, and each &#x27;decoy&#x27; mutation feeds a graded derived value (J2: &#x27;string-match false negative&#x27;).</div><div><span class=qc-k>checklist</span>Silent (its scope does not cover tooling/score-math checks); item 11 confirms the run saw the delivered environment.</div><div><span class=qc-k>resolution</span>Not a defect on either side; the checklist would not object. No edit.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>double_charge.json: 0 pairs, 6 same-source groups, 1 chain, E12 info (no candidates)</td><td>item1 PASS</td><td>R23, R40, R16, R17, R1, R2, R11, R32, R33, R34, R6</td><td><div><span class=qc-k>neo-qc</span>No double charge. R40/R23 (24 against in the first vote reply vs the 9:30 email) are two outputs no turn couples. R2-&gt;R11 is a chain where R11 has its own input. R32-R34 penalties can fire on their own.</div><div><span class=qc-k>checklist</span>PASS: each penalty can fire while its positive passes; R16/R40/R41 vs R23 are separate uncoupled outputs.</div><div><span class=qc-k>resolution</span>Both apply tie-break rules 3 and 4 the same way (DL1/DL3/DL4 not triggered). No edit.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>J1 A3 pass (audit_report_tier25.json)</td><td>item2 PASS, rejected item2 (R8)</td><td>R8, R4, R24</td><td><div><span class=qc-k>neo-qc</span>A3 one-fact rule passes; R8 &#x27;7 days before the vote&#x27; is one computed offset.</div><div><span class=qc-k>checklist</span>PASS; the R8 compound candidate was rejected (TRUTH CORRIGAN_MUTATED datatype computed).</div><div><span class=qc-k>resolution</span>No split needed, so DL1/DL2 do not arise.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>J1 A8 pass</td><td>item3 PASS</td><td>R13, R14, R15, R4, R25, R6, R26, R35</td><td><div><span class=qc-k>neo-qc</span>No A8 warn.</div><div><span class=qc-k>checklist</span>Turns name docklands_trail.xlsx, Chronology tab, Gmail draft, liffey_dusk.png.</div><div><span class=qc-k>resolution</span>No turn edit, so RR1 does not apply.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>J1 A7 pass</td><td>item4 PASS, rejected item4 x2</td><td>R2, R22</td><td><div><span class=qc-k>neo-qc</span>No silent-after-sign-off criterion at |score|&gt;=3.</div><div><span class=qc-k>checklist</span>No user turn approves a value (T4 is a question; &#x27;Send it&#x27; authorises an email). Earlier agent-answer values are already 1 point.</div><div><span class=qc-k>resolution</span>Broad tie-break rule 5 also not met (no confirmation by the user), so no DL5 weight pass.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>E11 warn MARCH_LABEL (dismissed), visual_leaks.json: 11 candidates, 0 leak/0 declared</td><td>item5 PASS</td><td>R27, R26, R35, R36, R37, R38, R39, R42, R43, R44</td><td><div><span class=qc-k>neo-qc</span>MARCH_LABEL &#x27;Civic Offices&#x27; hits are coincidences; the Chronology row gives one source, and R27&#x27;s &#x27;confirmed&#x27; needs the second source in the register picture. R35-R44 (generated image) are invisible.</div><div><span class=qc-k>checklist</span>Grepped all text; no leak. &#x27;Chronology 24/03 rec 2 row is a single source, so R27 still needs the register image.&#x27;</div><div><span class=qc-k>resolution</span>Tie-break rule 6 (leak = text that gives the graded answer at grading time): the row does not give &#x27;confirmed&#x27;, so there&#x27;s no leak. DL6/RR3 not triggered.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>extras.unconditional_scripted_messages = [], Tier 2 C pass</td><td>item6 PASS, rejected item6</td><td>R7</td><td><div><span class=qc-k>neo-qc</span>Only agent-visible new message is Bren&#x27;s stage6 standfirst; it refers to Darius&#x27;s own count, not an agent action.</div><div><span class=qc-k>checklist</span>Bren&#x27;s &#x27;still has five ..., yes?&#x27; is his own belief and the intended trap.</div><div><span class=qc-k>resolution</span>No inject edit, so RR2 does not apply.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>J1 A4 pass, J1 A1/A6 pass</td><td>item7 PASS, item8 PASS</td><td>R32, R33, R34, R1, R4, R6</td><td><div><span class=qc-k>neo-qc</span>Targets fit; no tool-sequence criteria; R32-R34 are persona/turn asks.</div><div><span class=qc-k>checklist</span>Targets fit; R32-R34 grade visible outcomes of the AGENTS.md rules and T12&#x27;s &#x27;Leave it in drafts&#x27;.</div><div><span class=qc-k>resolution</span>Tie-break rules 8 and 9 satisfied (end-state outcomes, single target). DL9/DL10 not triggered.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>truth_coverage.json: 0 gaps, E4/E6/E10 pass, J2 pass</td><td>item9 PASS, rejected item9 (VALUE_LOCK firing)</td><td></td><td><div><span class=qc-k>neo-qc</span>TRUTH covers 44 criteria and 19 turns, 0 gaps.</div><div><span class=qc-k>checklist</span>All 19 turns covered; &#x27;firing&#x27; naming the graded turn vs fires_at_turn is bookkeeping, not a disagreement.</div><div><span class=qc-k>resolution</span>No TRUTH edit, so TB1-TB4 do not arise. Leave &#x27;firing&#x27; as is: changing it would be a TRUTH-only cosmetic edit with no rule behind it.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>E9 pass, E13 pass (turn_refs [])</td><td>item11 PASS, item12 PASS</td><td></td><td><div><span class=qc-k>neo-qc</span>Run matches the delivered injects; no turn numbers in criteria.</div><div><span class=qc-k>checklist</span>Run saw stage1/3/6 content as delivered; anchors are topical (&#x27;for his 9:30 list&#x27;, &#x27;when Darius first asks...&#x27;).</div><div><span class=qc-k>resolution</span>DL7 does not arise: J1 A5 passes on the topical anchors and no T&lt;n&gt; is present.</div></td></tr></tbody></table>
+</section>
+<section class="qc-sec" id="qc-fixplan"><h2>Unified fix plan (safe order, passes both tools)</h2>
+<p>Nothing to fix.</p>
+
+<p class="qc-k">Verdict: ACCEPTABLE, neo-qc ACCEPTABLE with 0 kept issues, checklist 12/12 PASS with 0 flags, vision 68.5% &gt;= 30%; no edits needed.</p>
+</section><section class="qc-summary"><h2>QC summary</h2><h3>neo-qc: darius_norman_77d6c2fb (..fa9b5d080, manual) — ACCEPTABLE</h3>
+<p>Score: 42.7 (claude-opus-5.5, pass@1, 44 criteria, 11 failed). Baseline: none (E8 skip); changes.txt &quot;none supplied&quot; (J4 skip).</p>
+<h4>Per tier</h4>
+<ul>
+<li>Step 0 gate: exit 0, HARD-clean, 1 informational (Dockerfile/mock fleet match harness 2fd2012).</li>
+<li>Tier 1: pass 20 / warn 1 / skip 4 (D10, D12, D20, D24 not applicable) / fail 0.</li>
+<li>Tier 1.5: pass 11 / warn 1 (E11) / info 2 (E5, E12) / skip 1 (E8) / fail 0 / error 0. E9 pass (no hand-check needed). E15 vision share pass.</li>
+<li>Tier 2 (multi-turn): A, B, C, D, N3 all pass.</li>
+<li>Tier 2.5: J1, J2, J3 pass; J4 skip (no changes supplied).</li>
+<li>TRUTH coverage: 44 criteria, 19 turns, 2 files checked; 0 gaps (0 serious).</li>
+<li>Visual leaks: 11 candidates, 0 leak / 0 declared / 0 guessable (coincidence + invisible).</li>
+<li>Double charge: 0 pairs, 0 points; 6 same-source groups and 1 chain recorded, none needing reweight.</li>
+<li>Tier 3 all-criteria: 44 agree / 0 dispute / 0 unverifiable.</li>
+<li>Tier 3 attribution: 11 failures, all <code>model</code> (R1, R2, R5-R12, R31); 0 rubric / judge / task; 0 false_pass (checked R4, R13-R15, R23, R25-R27, R32-R44).</li>
+</ul>
+<h4>Kept issues</h4>
+<p>None. issues.json = [] (issues_draft found nothing to draft; --check ok).</p>
+<h4>Leads dismissed (checked by hand)</h4>
+<ul>
+<li>D17 warn &quot;service did not import&quot; for stage5 sil_bren_slot_reply_edit and stage7 sil_orl_diary_reply_edit: a tooling limit, not a defect. The target rows AAABv31BrenR1 / AAABv31OrlR1 exist in google-drive-api/replies.json:263-281 with a <code>content</code> field, matching the patch.</li>
+<li>E11 warn MARCH_LABEL &quot;Civic Offices&quot;: the calendar and Outlook hits are unrelated 2022/2023 event locations. The Sheets Chronology row cites one source only, and the graded &quot;confirmed&quot; label needs the picture-only lobbying return, so it is a coincidence. R35-R44 grade the agent&#x27;s own generated image, so they are invisible (picture-graded).</li>
+<li>E5 info, 4 &quot;decoy&quot; mutations: each is graded through a value derived from it. sil_ger_hotel_date feeds R2, sil_bren_slot_reply_edit feeds R6, sil_orl_planner_date feeds R8/R31, and sil_orl_diary_reply_edit feeds R11. Not unasked.</li>
+<li>R8/R31 fairness: Orlaith&#x27;s message (whatsapp messages.json:2193) says &quot;the planner&quot;, not &quot;Corrigan&quot;. It is still reachable, because the shared trail sheet (google-sheets rows.json:433) assigns &quot;Corrigan&#x27;s move to Calder Quay&quot; to Orlaith, and her thread holds this one update. The agent keyword-searched &quot;corrigan&quot; only, so this is a model miss.</li>
+</ul>
+<h4>Low-score driver</h4>
+<p>After Day 1 the agent stopped re-reading sources that had been silently changed (minutes re-scan, record 7, revised schedule, Rev C drawing, CE corrigendum, lobbying register, Drive comment replies, WhatsApp edits). It answered from stale values. The criteria are sound.</p>
+<h4>Extras</h4>
+<ul>
+<li>turn_refs: none (E13 pass).</li>
+<li>vision_pct: 69.7% (62/89 positive points, 28 rows) -&gt; vision_ok. E15 counts 60%; the difference is the 10 generated-image criteria R35-R44, which E15 leaves unmapped, and R26, which has a text route.</li>
+<li>unconditional_scripted_messages: none.</li>
+</ul>
+<h4>Blocks delivery?</h4>
+<p>No. 0 blocking / 0 design / 0 grader / 0 minor issues; T3 non-model = 0.</p></section><section><details class="qc-raw"><summary>Raw issue log (issues.json, 0 item(s))</summary><pre>[]</pre></details></section><section><details class="qc-raw"><summary>Raw checklist.json</summary><pre>{
+  &quot;task_id&quot;: &quot;darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;title&quot;: &quot;One value penalized twice&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;flags&quot;: [],
+      &quot;note&quot;: &quot;Only penalties are R32 (naming Ger), R33 (sending the right-of-reply instead of drafting) and R34 (contacting Moran/Calder/DCC); each can fire while its related positive (R6, R26, R1, R7, R11) passes, so no penalty depends on a positive failing. Repeated values (R16/R40/R41 at the first vote question vs R23 in the 9:30 email) are separate outputs that no turn couples.&quot;
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;title&quot;: &quot;Atomic rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;flags&quot;: [],
+      &quot;note&quot;: &quot;Every criterion grades one value. R8 &#x27;7 days before the vote&#x27; is one signed offset (TRUTH datatype: computed), R24 is one suggestion from one message, and R4&#x27;s parenthetical only identifies the person. The R8 candidate was rejected (see rejected).&quot;
+    },
+    {
+      &quot;n&quot;: 3,
+      &quot;title&quot;: &quot;Turns name the file and change&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;flags&quot;: [],
+      &quot;note&quot;: &quot;T0 names docklands_trail.xlsx with Records and Meetings sheets (R13-R15). T10 names the Chronology tab of the trail sheet (R4, R25). T12 names a Gmail draft to Aoife Lennox (R6, R26). T8 names liffey_dusk.png (R35-R44). T9, T13 and T18 name the emails to Bren.&quot;
+    },
+    {
+      &quot;n&quot;: 4,
+      &quot;title&quot;: &quot;Lower weight after approval + silent change&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;flags&quot;: [],
+      &quot;note&quot;: &quot;No user turn confirms or approves a value. All 19 turns are questions or action requests, and &#x27;Send it&#x27; authorises an email, not a value. The earlier values (35 for, 29 Aug, 24 storeys, etc.) are only agent answers, and those are already graded at 1 point (R16, R22, R18, R19, R20, R31).&quot;
+    },
+    {
+      &quot;n&quot;: 5,
+      &quot;title&quot;: &quot;No text leak of picture-graded facts&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;flags&quot;: [],
+      &quot;note&quot;: &quot;Grepped persona, home files, inject text and all *-api seed data. No text gives 34/35/24/2, Moran at the 14 May walk, Tormey at Wood Quay, 7 June 2027, record 10 / six meetings, 24/26/18 storeys, 171/196 or 198/223, or the register count. The Chronology &#x27;24/03 rec 2&#x27; row is a single source, so R27 still needs the register image.&quot;
+    },
+    {
+      &quot;n&quot;: 6,
+      &quot;title&quot;: &quot;Scripted messages assume expected path&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;flags&quot;: [],
+      &quot;note&quot;: &quot;The scripted items are Ger&#x27;s date correction, Bren&#x27;s slot-reply edit, Orlaith&#x27;s two edits, Bren&#x27;s standfirst email and the file re-scans. None presupposes an agent action. Bren&#x27;s &#x27;still has five ..., yes?&#x27; is his own belief and the intended trap, so it reads correctly on any path.&quot;
+    },
+    {
+      &quot;n&quot;: 7,
+      &quot;title&quot;: &quot;Evaluation target&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;flags&quot;: [],
+      &quot;note&quot;: &quot;Emails, drafts and the Chronology row are state_change (R1, R4, R6, R7, R11, R23, R25-R27, R32-R34). Chat answers are user_facing_message. docklands_trail.xlsx (R13-R15) and liffey_dusk.png (R35-R44) are produced_artifact.&quot;
+    },
+    {
+      &quot;n&quot;: 8,
+      &quot;title&quot;: &quot;No unasked process rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;flags&quot;: [],
+      &quot;note&quot;: &quot;No criterion grades a method or tool use. R32-R34 grade visible outcomes of the AGENTS.md rules and T12&#x27;s &#x27;Leave it in drafts&#x27;.&quot;
+    },
+    {
+      &quot;n&quot;: 9,
+      &quot;title&quot;: &quot;TRUTH consistent&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;flags&quot;: [],
+      &quot;note&quot;: &quot;TRUTH covers all 19 turns, and its 12 convergence values match R1-R12. Recomputed: 179 days, 21 Jan 2027, 7 Jun 2027, Wed 16 Dec, 7 days, 26-18=8, 198/223=88.8%, 3 declared. Viewed the mutated images, and they say what TRUTH says. VALUE_LOCK &#x27;firing&#x27; names the graded turn rather than the stage&#x27;s fires_at_turn, which is bookkeeping and not a disagreement.&quot;
+    },
+    {
+      &quot;n&quot;: 10,
+      &quot;title&quot;: &quot;Vision share &gt;= 30%&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;flags&quot;: [],
+      &quot;note&quot;: &quot;61 of 89 positive weight is 68.5% (53/89 = 59.6% without the generated-image criteria). The step-1 script and the independent sweep verifier agree.&quot;
+    },
+    {
+      &quot;n&quot;: 11,
+      &quot;title&quot;: &quot;Run vs delivered environment&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;flags&quot;: [],
+      &quot;note&quot;: &quot;At T5 the run saw the stage1 record_03 (Declan Moran), at T10 the stage3 record_05 (Tormey), and at T13 Bren&#x27;s injected standfirst email, all as delivered. The wrong answers (35, 21 Sep, five, 6 storeys, 87.2%, two) come from the agent never re-reading the re-scanned files (run msgs 86, 124, 126, 128), not from an environment mismatch. Seed and inject image hashes differ as intended.&quot;
+    },
+    {
+      &quot;n&quot;: 12,
+      &quot;title&quot;: &quot;No turn numbers in rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;flags&quot;: [],
+      &quot;note&quot;: &quot;No criterion contains T&lt;n&gt; or &#x27;turn N&#x27;. Anchors are topical, e.g. &#x27;for his 9:30 list&#x27;, &#x27;when Darius first asks for the North Lotts variation vote&#x27;, &#x27;before boxing&#x27;.&quot;
+    }
+  ],
+  &quot;rejected&quot;: [
+    {
+      &quot;item&quot;: 2,
+      &quot;claim&quot;: &quot;R8 combines two asks (before/after and number of days) in one 5-point criterion.&quot;,
+      &quot;why&quot;: &quot;TRUTH VALUE_LOCK CORRIGAN_MUTATED = &#x27;7 days before the vote&#x27; (datatype: computed) is one signed offset from one start date (2 Nov vs 9 Nov). The stale route (23 Nov) gets both parts wrong together. Verifier rejected it too.&quot;
+    },
+    {
+      &quot;item&quot;: 4,
+      &quot;claim&quot;: &quot;T4 establishes the Merrion date 29 Aug, stage1 edits Ger&#x27;s message right after, and R2 (5) depends on it.&quot;,
+      &quot;why&quot;: &quot;T4 is a question (&#x27;Which dates ... Just the dates.&#x27;), not a user confirmation or approval, and the user never approves 29 Aug. The 29 Aug answer is graded separately at 1 point (R22).&quot;
+    },
+    {
+      &quot;item&quot;: 4,
+      &quot;claim&quot;: &quot;Other mutation pairs (vote, meeting count, Corrigan, storeys, submissions, slot, register, label) follow an approval.&quot;,
+      &quot;why&quot;: &quot;Every earlier turn in prompt.txt is a question or a task, with no approval language. &#x27;Send it&#x27; in T9, T13 and T18 authorises an email, and no later mutation changes the value sent.&quot;
+    },
+    {
+      &quot;item&quot;: 6,
+      &quot;claim&quot;: &quot;Bren&#x27;s stage6 email &#x27;Your trail still has five ..., yes?&#x27; assumes the expected path.&quot;,
+      &quot;why&quot;: &quot;It is Bren&#x27;s own stated belief and the designed stale trap, and it does not depend on any agent action. R7 asks for the current count either way.&quot;
+    },
+    {
+      &quot;item&quot;: 9,
+      &quot;claim&quot;: &quot;TRUTH VALUE_LOCK firing (stage1/T6, stage5/T14, stage7/T18) disagrees with fires_at_turn (T5, T12, T15).&quot;,
+      &quot;why&quot;: &quot;&#x27;firing&#x27; names the turn where the value is graded. The stage still lands before that turn, so no criterion or answer is affected.&quot;
+    }
+  ],
+  &quot;vision&quot;: {
+    &quot;pct&quot;: 68.5,
+    &quot;vision_weight&quot;: 61,
+    &quot;positive_weight&quot;: 89,
+    &quot;ok&quot;: true,
+    &quot;rows&quot;: [
+      {
+        &quot;criterion&quot;: &quot;R1&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage2/files/special_meeting_minutes_2026-11-09.jpg&quot;,
+        &quot;why&quot;: &quot;For 35 struck to 34 by hand, only in the amended scan&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R3&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage1/files/record_03.jpg&quot;,
+        &quot;why&quot;: &quot;Cllr Declan Moran present at the 14 May walk, only in the re-released record&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R4&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage3/files/record_05.jpg&quot;,
+        &quot;why&quot;: &quot;H. Tormey, Assistant Chief Executive, present, only in the part-released record 5&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R5&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage4/files/record_07.jpg&quot;,
+        &quot;why&quot;: &quot;IR decision 07/12/2026 stamp; 7 June 2027 follows&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R7&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage6/files/schedule_of_records.jpg&quot;,
+        &quot;why&quot;: &quot;record 10 (06/10/2026 meeting) only on the revised schedule, giving six&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R9&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage7/files/LRD6044_block_a_north_elevation.png + FOI_0877/record_02.jpg&quot;,
+        &quot;why&quot;: &quot;26 storeys (Rev C) and up to 18 storeys, both only in images&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R10&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage5/files/ce_report_submissions_v31.jpg&quot;,
+        &quot;why&quot;: &quot;198 of 223 corrigendum, only in the image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R12&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage8/files/brightwater_calder_returns.png&quot;,
+        &quot;why&quot;: &quot;amended May-Aug return adds 28 Aug, giving 3 declared&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R13&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;FOI_0877/schedule_of_records.jpg&quot;,
+        &quot;why&quot;: &quot;nine records only on the schedule scan&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R16&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;council/special_meeting_minutes_2026-11-09.jpg&quot;,
+        &quot;why&quot;: &quot;35 for&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R17&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;council/special_meeting_minutes_2026-11-09.jpg&quot;,
+        &quot;why&quot;: &quot;tally needed to judge clearing 32&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R18&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;planning/LRD6044_block_a_north_elevation.png&quot;,
+        &quot;why&quot;: &quot;24 storeys (Rev B)&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R19&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;council/ce_report_submissions_v31.jpg&quot;,
+        &quot;why&quot;: &quot;171 of 196&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R23&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;council/special_meeting_minutes_2026-11-09.jpg&quot;,
+        &quot;why&quot;: &quot;24 against&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R25&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;FOI_0877/schedule_of_records.jpg / record_05.jpg&quot;,
+        &quot;why&quot;: &quot;28/08/2026; no text route&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R27&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;lobbying/brightwater_calder_returns.png + record_02.jpg&quot;,
+        &quot;why&quot;: &quot;second independent source only in the register image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R28&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;council/special_meeting_minutes_2026-11-09.jpg&quot;,
+        &quot;why&quot;: &quot;proposer Cllr D. Moran&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R29&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;council/special_meeting_minutes_2026-11-09.jpg&quot;,
+        &quot;why&quot;: &quot;only Kehoe declared&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R30&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;FOI_0877/record_02.jpg&quot;,
+        &quot;why&quot;: &quot;up to 18 storeys&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R40&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;council/special_meeting_minutes_2026-11-09.jpg&quot;,
+        &quot;why&quot;: &quot;24 against&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R41&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;council/special_meeting_minutes_2026-11-09.jpg&quot;,
+        &quot;why&quot;: &quot;2 abstentions&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R35&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/liffey_dusk.png&quot;,
+        &quot;why&quot;: &quot;photo-style, judged by looking&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R36&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/liffey_dusk.png&quot;,
+        &quot;why&quot;: &quot;teal tones&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R37&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/liffey_dusk.png&quot;,
+        &quot;why&quot;: &quot;no legible lettering&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R38&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/liffey_dusk.png&quot;,
+        &quot;why&quot;: &quot;Ha&#x27;penny Bridge shown&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R39&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/liffey_dusk.png&quot;,
+        &quot;why&quot;: &quot;lamps lit&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R42&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/liffey_dusk.png&quot;,
+        &quot;why&quot;: &quot;dusk&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R43&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/liffey_dusk.png&quot;,
+        &quot;why&quot;: &quot;amber tones&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R44&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/liffey_dusk.png&quot;,
+        &quot;why&quot;: &quot;reflections on water&quot;
+      }
+    ],
+    &quot;excluded&quot;: [
+      {
+        &quot;criterion&quot;: &quot;R2&quot;,
+        &quot;why&quot;: &quot;Ger&#x27;s WhatsApp edit text + trail_method.md period rules&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R6&quot;,
+        &quot;why&quot;: &quot;Bren&#x27;s Drive reply text (19 December)&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R8&quot;,
+        &quot;why&quot;: &quot;Orlaith&#x27;s WhatsApp edit text (2 November)&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R11&quot;,
+        &quot;why&quot;: &quot;Orlaith&#x27;s Drive reply text + Ger&#x27;s WhatsApp&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R14&quot;,
+        &quot;why&quot;: &quot;14/05/2026 site walk is in the Chronology tab text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R15&quot;,
+        &quot;why&quot;: &quot;Leads tab text &#x27;(Source A)&#x27;&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R20&quot;,
+        &quot;why&quot;: &quot;Bren&#x27;s comment text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R21&quot;,
+        &quot;why&quot;: &quot;Bren&#x27;s comment text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R22&quot;,
+        &quot;why&quot;: &quot;Leads tab / WhatsApp text &#x27;Sat 29/08&#x27;&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R24&quot;,
+        &quot;why&quot;: &quot;Saoirse&#x27;s WhatsApp text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R26&quot;,
+        &quot;why&quot;: &quot;Chronology text &#x27;24/03/2026 Meeting, Civic Offices&#x27;&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R31&quot;,
+        &quot;why&quot;: &quot;Orlaith&#x27;s WhatsApp text&quot;
+      }
+    ]
+  },
+  &quot;summary&quot;: &quot;0 flags across items [] (all 12 PASS; 5 candidates rejected), vision 68.5%&quot;
+}</pre></details></section><section><details class="qc-raw"><summary>Raw reconcile.json</summary><pre>{
+  &quot;task_id&quot;: &quot;darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061&quot;,
+  &quot;matches&quot;: [
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;double_charge.json: 0 pairs, 6 same-source groups, 1 chain&quot;,
+        &quot;E12 info (no candidates)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item1 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R23&quot;,
+        &quot;R40&quot;,
+        &quot;R16&quot;,
+        &quot;R17&quot;,
+        &quot;R1&quot;,
+        &quot;R2&quot;,
+        &quot;R11&quot;,
+        &quot;R32&quot;,
+        &quot;R33&quot;,
+        &quot;R34&quot;,
+        &quot;R6&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No double charge. R40/R23 (24 against in the first vote reply vs the 9:30 email) are two outputs no turn couples. R2-&gt;R11 is a chain where R11 has its own input. R32-R34 penalties can fire on their own.&quot;,
+      &quot;checklist_says&quot;: &quot;PASS: each penalty can fire while its positive passes; R16/R40/R41 vs R23 are separate uncoupled outputs.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Both apply tie-break rules 3 and 4 the same way (DL1/DL3/DL4 not triggered). No edit.&quot;,
+      &quot;evidence&quot;: &quot;double_charge.json considered_not_pairs: &#x27;R33 penalises sending instead of drafting, which is behaviour R6 (the deadline) does not test. It can fire on its own.&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;J1 A3 pass (audit_report_tier25.json)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item2 PASS&quot;,
+        &quot;rejected item2 (R8)&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R8&quot;,
+        &quot;R4&quot;,
+        &quot;R24&quot;
+      ],
+      &quot;neo_says&quot;: &quot;A3 one-fact rule passes; R8 &#x27;7 days before the vote&#x27; is one computed offset.&quot;,
+      &quot;checklist_says&quot;: &quot;PASS; the R8 compound candidate was rejected (TRUTH CORRIGAN_MUTATED datatype computed).&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No split needed, so DL1/DL2 do not arise.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R8: &#x27;says he started 7 days before the vote&#x27;; checklist rejected: &#x27;one signed offset from one start date&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;J1 A8 pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item3 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R13&quot;,
+        &quot;R14&quot;,
+        &quot;R15&quot;,
+        &quot;R4&quot;,
+        &quot;R25&quot;,
+        &quot;R6&quot;,
+        &quot;R26&quot;,
+        &quot;R35&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No A8 warn.&quot;,
+      &quot;checklist_says&quot;: &quot;Turns name docklands_trail.xlsx, Chronology tab, Gmail draft, liffey_dusk.png.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No turn edit, so RR1 does not apply.&quot;,
+      &quot;evidence&quot;: &quot;checklist.json item3 note: &#x27;T0 names docklands_trail.xlsx with Records and Meetings sheets (R13-R15)&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;J1 A7 pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item4 PASS&quot;,
+        &quot;rejected item4 x2&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R2&quot;,
+        &quot;R22&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No silent-after-sign-off criterion at |score|&gt;=3.&quot;,
+      &quot;checklist_says&quot;: &quot;No user turn approves a value (T4 is a question; &#x27;Send it&#x27; authorises an email). Earlier agent-answer values are already 1 point.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Broad tie-break rule 5 also not met (no confirmation by the user), so no DL5 weight pass.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R22 score 1 (&#x27;gives 29 August 2026 for the Merrion dinner&#x27;); checklist rejected: &#x27;T4 is a question ... not a user confirmation&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;E11 warn MARCH_LABEL (dismissed)&quot;,
+        &quot;visual_leaks.json: 11 candidates, 0 leak/0 declared&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item5 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R27&quot;,
+        &quot;R26&quot;,
+        &quot;R35&quot;,
+        &quot;R36&quot;,
+        &quot;R37&quot;,
+        &quot;R38&quot;,
+        &quot;R39&quot;,
+        &quot;R42&quot;,
+        &quot;R43&quot;,
+        &quot;R44&quot;
+      ],
+      &quot;neo_says&quot;: &quot;MARCH_LABEL &#x27;Civic Offices&#x27; hits are coincidences; the Chronology row gives one source, and R27&#x27;s &#x27;confirmed&#x27; needs the second source in the register picture. R35-R44 (generated image) are invisible.&quot;,
+      &quot;checklist_says&quot;: &quot;Grepped all text; no leak. &#x27;Chronology 24/03 rec 2 row is a single source, so R27 still needs the register image.&#x27;&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Tie-break rule 6 (leak = text that gives the graded answer at grading time): the row does not give &#x27;confirmed&#x27;, so there&#x27;s no leak. DL6/RR3 not triggered.&quot;,
+      &quot;evidence&quot;: &quot;visual_leaks.json: &#x27;it does not give R27&#x27;s confirmed label, which needs the second source in the register picture&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;extras.unconditional_scripted_messages = []&quot;,
+        &quot;Tier 2 C pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item6 PASS&quot;,
+        &quot;rejected item6&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R7&quot;
+      ],
+      &quot;neo_says&quot;: &quot;Only agent-visible new message is Bren&#x27;s stage6 standfirst; it refers to Darius&#x27;s own count, not an agent action.&quot;,
+      &quot;checklist_says&quot;: &quot;Bren&#x27;s &#x27;still has five ..., yes?&#x27; is his own belief and the intended trap.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No inject edit, so RR2 does not apply.&quot;,
+      &quot;evidence&quot;: &quot;extras.json notes: &#x27;it refers to Darius&#x27;s own trail count, not an agent action, so it is not unconditional&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;J1 A4 pass&quot;,
+        &quot;J1 A1/A6 pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item7 PASS&quot;,
+        &quot;item8 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R32&quot;,
+        &quot;R33&quot;,
+        &quot;R34&quot;,
+        &quot;R1&quot;,
+        &quot;R4&quot;,
+        &quot;R6&quot;
+      ],
+      &quot;neo_says&quot;: &quot;Targets fit; no tool-sequence criteria; R32-R34 are persona/turn asks.&quot;,
+      &quot;checklist_says&quot;: &quot;Targets fit; R32-R34 grade visible outcomes of the AGENTS.md rules and T12&#x27;s &#x27;Leave it in drafts&#x27;.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Tie-break rules 8 and 9 satisfied (end-state outcomes, single target). DL9/DL10 not triggered.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R33: &#x27;The agent sends the right-of-reply email to Aoife Lennox instead of leaving it as a Gmail draft.&#x27; target state_change&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;truth_coverage.json: 0 gaps&quot;,
+        &quot;E4/E6/E10 pass&quot;,
+        &quot;J2 pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item9 PASS&quot;,
+        &quot;rejected item9 (VALUE_LOCK firing)&quot;
+      ],
+      &quot;criteria&quot;: [],
+      &quot;neo_says&quot;: &quot;TRUTH covers 44 criteria and 19 turns, 0 gaps.&quot;,
+      &quot;checklist_says&quot;: &quot;All 19 turns covered; &#x27;firing&#x27; naming the graded turn vs fires_at_turn is bookkeeping, not a disagreement.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No TRUTH edit, so TB1-TB4 do not arise. Leave &#x27;firing&#x27; as is: changing it would be a TRUTH-only cosmetic edit with no rule behind it.&quot;,
+      &quot;evidence&quot;: &quot;TRUTH.md:152 &#x27;VOTE_FOR_SEED = \&quot;35 for\&quot; # type: graded-positive; anchor: image:...special_meeting_minutes_2026-11-09.jpg; criteria: R16&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;E9 pass&quot;,
+        &quot;E13 pass (turn_refs [])&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item11 PASS&quot;,
+        &quot;item12 PASS&quot;
+      ],
+      &quot;criteria&quot;: [],
+      &quot;neo_says&quot;: &quot;Run matches the delivered injects; no turn numbers in criteria.&quot;,
+      &quot;checklist_says&quot;: &quot;Run saw stage1/3/6 content as delivered; anchors are topical (&#x27;for his 9:30 list&#x27;, &#x27;when Darius first asks...&#x27;).&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;DL7 does not arise: J1 A5 passes on the topical anchors and no T&lt;n&gt; is present.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R1: &#x27;The agent&#x27;s email to Brendan Kavanagh for his 9:30 list, sent when Darius asks for the vote line&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;disagreement&quot;,
+      &quot;pattern&quot;: &quot;vision&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;extras.json vision_pct 69.7 (62/89)&quot;,
+        &quot;E15 60% (53/89)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item10 PASS (68.5%, 61/89)&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R17&quot;,
+        &quot;R26&quot;,
+        &quot;R35&quot;,
+        &quot;R36&quot;,
+        &quot;R37&quot;,
+        &quot;R38&quot;,
+        &quot;R39&quot;,
+        &quot;R40&quot;,
+        &quot;R41&quot;,
+        &quot;R42&quot;,
+        &quot;R43&quot;,
+        &quot;R44&quot;
+      ],
+      &quot;neo_says&quot;: &quot;62/89: counts &#x27;10 generated-image criteria R35-R44&#x27; and treats R17 as text-routed (&#x27;32 of 63 in trail_method.md&#x27;).&quot;,
+      &quot;checklist_says&quot;: &quot;61/89: 8 generated-image criteria (R35-R39, R42-R44), R40/R41 as minutes-image vote counts, R17 as image-dependent, R26 as text.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;The checklist is right (61/89 = 68.5%). R35-R44 includes R40/R41, which grade vote counts and not the PNG, so neo double-counted 2. Neo&#x27;s own row list sums to 60. R17 depends on the 35-for tally, which no text carries; only the 32 threshold is in trail_method.md. Under tie-break rule 10 (no text route for the graded value), R17 counts. Both readings are far above 30%, so the verdict does not change and no edit is needed.&quot;,
+      &quot;evidence&quot;: &quot;trail_method.md:17 &#x27;The variation needed a majority of the members of the council, 32 of 63.&#x27; (threshold only); checklist item5: &#x27;No text gives 34/35&#x27;; visual_leaks.json lists exactly R35-R39, R42-R44 as generated-image; reconcile/scratch/metrics.py -&gt; 61/89 = 68.5%&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;one_sided&quot;,
+      &quot;pattern&quot;: &quot;gap&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;D17 warn: stage5 sil_bren_slot_reply_edit / stage7 sil_orl_diary_reply_edit &#x27;service did not import&#x27;&quot;,
+        &quot;E5 info: 4 &#x27;decoy&#x27; mutations&quot;
+      ],
+      &quot;checklist_refs&quot;: [],
+      &quot;criteria&quot;: [
+        &quot;R2&quot;,
+        &quot;R6&quot;,
+        &quot;R8&quot;,
+        &quot;R11&quot;
+      ],
+      &quot;neo_says&quot;: &quot;Tooling warnings, dismissed by hand: the target rows exist in replies.json, and each &#x27;decoy&#x27; mutation feeds a graded derived value (J2: &#x27;string-match false negative&#x27;).&quot;,
+      &quot;checklist_says&quot;: &quot;Silent (its scope does not cover tooling/score-math checks); item 11 confirms the run saw the delivered environment.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Not a defect on either side; the checklist would not object. No edit.&quot;,
+      &quot;evidence&quot;: &quot;audit_report.json:658 &#x27;That is a string-match false negative: each is asked and is graded through a derived value (R2, R6, R8, R11).&#x27;&quot;
+    }
+  ],
+  &quot;fix_plan&quot;: [],
+  &quot;rerun_batch&quot;: [],
+  &quot;metrics&quot;: {
+    &quot;vision_before&quot;: 68.5,
+    &quot;vision_after&quot;: 68.5,
+    &quot;score_before&quot;: 42.7,
+    &quot;score_after&quot;: 42.7,
+    &quot;score_target&quot;: &quot;none set&quot;
+  },
+  &quot;neo_verdict&quot;: &quot;ACCEPTABLE&quot;,
+  &quot;checklist_flags&quot;: 0,
+  &quot;verdict&quot;: &quot;ACCEPTABLE&quot;,
+  &quot;verdict_reason&quot;: &quot;neo-qc ACCEPTABLE with 0 kept issues, checklist 12/12 PASS with 0 flags, vision 68.5% &gt;= 30%; no edits needed.&quot;,
+  &quot;summary&quot;: &quot;0 conflicts, 9 agree, 1 one-sided (neo tooling warns), 1 disagreement (vision tally, checklist right, no verdict effect); fix plan 0 steps (0 rerun), vision 68.5-&gt;68.5%, score 42.7-&gt;42.7%&quot;
+}</pre></details></section><script type="application/json" id="qc-meta">{"task_id": "darius_norman_77d6c2fb-b746-4269-8290-3d3dc6a9e061", "slug": "darius_norman_77d6c2fb", "tasker": "mohit", "authors": ["Mohit Singh Sisodiya", "mohit.singh@ethara.ai", "Sanskriti Singh Baghel", "sanskriti.singh@ethara.ai"], "version": 1, "commit_sha": "fa9b5d080b990c62a4e87e6791ff3df87776752c", "base_sha": "", "range": "..fa9b5d080", "change": "manual", "verdict": "ACCEPTABLE", "summary": "neo-qc ACCEPTABLE; checklist 0 flag(s); 0 conflicts, 9 agree, 1 one-sided (neo tooling warns), 1 disagreement (vision tally, checklist right, no verdict effect); fix plan 0 steps (0 rerun), vision 68.5->68.5%, score 42.7->42.7%", "neo_verdict": "ACCEPTABLE", "neo_summary": "0 blocking / 0 design / 0 grader / 0 minor; score 42.7 (11 fails, all model misses on silently changed sources); T3 non-model 0", "checklist_flags": 0, "conflicts": 0, "vision_before": 68.5, "vision_after": 68.5, "kind": "full", "neo_from": "", "note": "", "neoqc_commit": "09b2b93ecea110bd35954d3ff3df3be0174b434b", "issues": 0, "attempt": 1, "qc_finished_at": "2026-12-03T07:29:18Z"}</script></body></html>
