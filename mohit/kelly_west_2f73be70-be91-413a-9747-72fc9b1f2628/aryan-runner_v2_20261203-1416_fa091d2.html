@@ -1,0 +1,967 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>QC v1: kelly_west_2f73be70 (ACCEPTABLE)</title>
+<style>:root {
+  color-scheme: dark;
+  --ink:#e6e6e6; --muted:#9aa3ad; --rule:#333941; --bg:#16181c; --panel:#1e2126;
+  --code:#22262c; --ok:#6cc08b; --okbg:#16301f; --warn:#e0a94a; --warnbg:#33280f;
+  --fail:#e88; --failbg:#3a1c1c; --skip:#9aa3ad; --skipbg:#24282e; --accent:#79aee8;
+  --purple:#b49ae8; --purplebg:#251c3a;
+}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:72rem;padding:2.5rem 1.5rem 6rem;background:var(--bg);color:var(--ink);
+ font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+h1{font-size:1.8rem;margin:0 0 .3rem;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:0 0 .2rem;letter-spacing:-.01em}
+h3{font-size:.95rem;margin:1.6rem 0 .5rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 1rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);
+ padding:.1em .35em;border-radius:3px;font-size:.86em}
+section{border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.6rem;margin:1.5rem 0;background:var(--bg)}
+table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.88rem}
+th,td{text-align:left;padding:.42rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.kv th{width:9rem}
+.b{display:inline-block;padding:.08em .5em;border-radius:10px;font-size:.72rem;font-weight:700;
+ text-transform:uppercase;letter-spacing:.04em;margin-right:.25rem}
+.b-pass,.b-ok{background:var(--okbg);color:var(--ok)} .b-warn{background:var(--warnbg);color:var(--warn)}
+.b-fail{background:var(--failbg);color:var(--fail)} .b-skip,.b-info{background:var(--skipbg);color:var(--skip)}
+.b-sev-blocking{background:var(--failbg);color:var(--fail)}
+.b-sev-design,.b-sev-grader{background:var(--warnbg);color:var(--warn)}
+.b-sev-minor{background:var(--skipbg);color:var(--skip)}
+.stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.45rem .8rem;min-width:5.5rem}
+.stat b{display:block;font-size:1.2rem;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
+.ev{color:var(--muted);margin-top:.3rem;font-size:.86rem}
+.fi{margin-top:.3rem;padding-left:.7rem;border-left:2px solid var(--warn)}
+.nt{margin-top:.3rem;color:var(--muted);font-size:.84rem}
+.muted{color:var(--muted)}
+details{margin:.6rem 0} summary{cursor:pointer;color:var(--accent);font-size:.88rem;padding:.3rem 0}
+ol{padding-left:1.3rem} ol li{margin:.45rem 0;font-size:.93rem}
+a{color:var(--accent)}
+ul{padding-left:1.2rem} li{margin:.3rem 0}
+.issue{border-left:3px solid var(--rule);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}
+.issue h4{margin:.2rem 0 .4rem}</style><style>
+.qc-head{border:1px solid var(--rule,#333);border-radius:8px;padding:1rem 1.4rem;margin:0 0 1.5rem;background:var(--panel,#1e2126)}
+.qc-head .row{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:.9rem}
+.qc-head .k{color:var(--muted,#9aa3ad);margin-right:.35rem}
+.qc-verdict{display:inline-block;font-weight:700;padding:.15rem .6rem;border-radius:4px;margin-bottom:.5rem}
+.qc-verdict.ok{color:var(--ok,#6cc08b);background:var(--okbg,#16301f)}.qc-verdict.bad{color:var(--fail,#e88);background:var(--failbg,#3a1c1c)}
+.qc-summary ul{padding-left:1.2rem}.qc-summary li{margin:.25rem 0}
+.qc-sec{margin:2rem 0}.qc-sec h2{border-bottom:1px solid var(--rule,#333);padding-bottom:.3rem}
+.qc-sec table{border-collapse:collapse;width:100%;font-size:.86rem;margin:.6rem 0}
+.qc-sec th,.qc-sec td{border-bottom:1px solid var(--rule,#333);padding:.4rem .5rem;text-align:left;vertical-align:top}
+.qc-sec th{color:var(--muted,#9aa3ad);font-weight:600}
+.qc-tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.05rem .45rem;border-radius:4px;white-space:nowrap}
+.qc-tag.ok{color:var(--ok,#6cc08b);background:var(--okbg,#16301f)}.qc-tag.bad{color:var(--fail,#e88);background:var(--failbg,#3a1c1c)}
+.qc-tag.warn{color:var(--warn,#e0a94a);background:var(--warnbg,#33280f)}.qc-tag.mute{color:var(--skip,#9aa3ad);background:var(--skipbg,#24282e)}
+.qc-tag.info{color:var(--purple,#b49ae8);background:var(--purplebg,#251c3a)}
+.qc-flag{border:1px solid var(--rule,#333);border-radius:6px;padding:.7rem .9rem;margin:.6rem 0;background:var(--panel,#1e2126)}
+.qc-flag .ev{font-size:.82rem;margin:.35rem 0 .35rem 1rem}.qc-flag .ev code{white-space:pre-wrap}
+.qc-k{color:var(--muted,#9aa3ad);font-size:.8rem;margin-right:.3rem}
+.qc-toc a{margin-right:1rem}.qc-metrics{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;margin:.5rem 0}
+.qc-metrics .v{font-size:1.15rem;font-weight:600}
+details.qc-raw pre{white-space:pre-wrap;word-break:break-word;background:var(--code,#22262c);padding:.8rem;border-radius:6px;font-size:.8rem}
+</style></head><body><div class="qc-head">
+<div class="qc-verdict ok">ACCEPTABLE</div>
+<div class="row"><span><span class="k">Task</span><code>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</code></span>
+<span><span class="k">Tasker</span>mohit</span><span><span class="k">Version</span>v1</span>
+<span><span class="k">Commit</span><code>fa091d26d</code> (manual, range <code>..fa091d26d</code>)</span>
+<span><span class="k">QC finished</span>2026-12-03 08:57:13 UTC</span></div>
+<div class="row" style="margin-top:.4rem"><span><span class="k">neo-qc</span>ACCEPTABLE</span>
+<span><span class="k">Checklist flags</span>0</span>
+<span><span class="k">Conflicts</span>0</span>
+<span><span class="k">Vision</span>63.16% → 63.16%</span></div>
+
+<p style="margin:.6rem 0 0">neo-qc ACCEPTABLE; checklist 0 flag(s); 0 conflicts, 12 agree, 1 one-sided, 1 disagreement (vision definition, checklist right). Fix plan has 10 steps with no edits (0 rerun). Vision 63.16-&gt;63.16%, score 46.05-&gt;46.05%.</p>
+<div class="qc-toc" style="margin-top:.5rem"><a href="#qc-checklist">Checklist</a><a href="#qc-reconcile">neo-qc vs checklist</a><a href="#qc-fixplan">Fix plan</a></div></div>
+<h1>neo-qc: kelly_west_2f73be70</h1>
+<p class="sub">obsidian-infinity-stage-1 ..fa091d26d (manual)</p>
+<div class="stats"><div class="stat"><b>1</b><span>tasks</span></div><div class="stat"><b>20</b><span>turns</span></div><div class="stat"><b>33</b><span>rubrics</span></div><div class="stat"><b>46.0</b><span>mean reference score %</span></div><div class="stat"><b>20/1/0</b><span>tier 1 pass/warn/fail</span></div><div class="stat"><b>5/0/0</b><span>tier 2 pass/warn/fail</span></div><div class="stat"><b>9/0/0/0</b><span>tier 3 model/rubric/judge/task</span></div><div class="stat"><b>11/1/0</b><span>tier 1.5 pass/warn/fail</span></div><div class="stat"><b>3/0/0</b><span>tier 2.5 pass/warn/fail</span></div><div class="stat"><b>33/0/0</b><span>tier 3 agree/dispute/unverifiable</span></div><div class="stat"><b>0/0</b><span>truth coverage serious/minor</span></div><div class="stat"><b>0/0/0</b><span>visual leaks leak/declared/guessable</span></div><div class="stat"><b>0/0</b><span>double charge pairs/points</span></div></div>
+<p>1 tasks. Tier 1 found 0 failure(s) and 1 warning(s). Tier 2 flagged 0 of 5 checks. Tier 3 attributed 9 failed criteria across 1 task(s): <b>9 are genuine model misses</b>, 0 rubric, 0 judge, 0 unreachable. Tier 1.5 found 0 failure(s) and 1 warning(s). Tier 2.5 flagged 0 of 4 checks on 0 task(s); 0 pending. Tier 3 re-graded 33 criteria: 33 agree, 0 disputed, 0 unverifiable. TRUTH coverage found 0 gap(s), 0 serious, 0 minor (ungraded turns, lock type mismatches), on 1 checked task(s); 0 pending. Visual leak review read 14 candidate(s) on 1 task(s): 0 leak(s), 0 declared text route(s), 0 guessable; 0 pending. Double charge review found 0 pair(s) worth 0 point(s) on 1 checked task(s); 0 pending.</p>
+
+<h3>Issue log</h3><p class='muted'>No <code>issues.json</code> was supplied. Write one (see report_format.md) and re-run.</p>
+
+<h3>Checks</h3>
+
+<details><summary>Tier 1.5 warnings and failures</summary><table><tr><th>task</th><th>check</th><th>result</th><th>first finding</th></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>E11_visual_leak_candidates</code></td><td><span class="b b-warn">warn</span></td><td class='muted'>L57 GAME_CHECK 4:30 PM: 1 readable copy (persona 1)</td></tr></table></details><details><summary>Visual leak candidates (14: 0 leak, 0 declared, 0 guessable)</summary><table><tr><th>task</th><th>lock</th><th>token</th><th>verdict</th><th>file</th><th>note</th></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>GAME_CHECK</code></td><td>4:30 PM</td><td><code>coincidence</code></td><td class='muted'>data/environment/persona/AGENTS.md</td><td>This is Nora&#x27;s weekly Wednesday art class, not Owen&#x27;s game. A full-bundle search of readable files found no text copy of the April 10 game time (Tuckahoe Rec&#x27;s Gmail note only says spring schedules go home with players).</td></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>DRIVE_CHECK</code></td><td>20 min</td><td><code>coincidence</code></td><td class='muted'>data/environment/artifacts/inputs/files/home/Pictures/file_22.xlsx</td><td>A recipe cook time, unrelated to the drive.</td></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>DRIVE_CHECK</code></td><td>20 min</td><td><code>coincidence</code></td><td class='muted'>data/environment/google-calendar-api/events.json</td><td>Length of a work meeting, unrelated to the drive.</td></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>DRIVE_CHECK</code></td><td>20 min</td><td><code>coincidence</code></td><td class='muted'>data/environment/peloton-api/class_types.json</td><td>A Peloton class name. Peloton is a distractor service.</td></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>DRIVE_CHECK</code></td><td>20 min</td><td><code>coincidence</code></td><td class='muted'>data/environment/peloton-api/rides.json</td><td>A Peloton ride title.</td></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>DRIVE_CHECK</code></td><td>20 min</td><td><code>coincidence</code></td><td class='muted'>data/environment/persona/HEARTBEAT.md</td><td>Length of a work meeting.</td></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>DRIVE_CHECK</code></td><td>20 min</td><td><code>coincidence</code></td><td class='muted'>data/environment/persona/MEMORY.md</td><td>Length of a work meeting. No readable file carries &#x27;1 hr 20&#x27; or &#x27;80 min&#x27; for the Cades Cove drive, and none carries the stage-4 value &#x27;1 hr 50&#x27; either (checked).</td></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>(no lock) R26</code></td><td>log cabin porch</td><td><code>invisible</code></td><td class='muted'></td><td>Placed as picture: R26 grades the agent&#x27;s own generated image (TRUTH Step 12, L31). The prompt describes what to draw but cannot stand in for the artifact, so there is no answer to leak.</td></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>(no lock) R27</code></td><td>soft blues and warm amber</td><td><code>invisible</code></td><td class='muted'></td><td>Placed as picture (the generated artifact). Not a leak.</td></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>(no lock) R28</code></td><td>no words</td><td><code>invisible</code></td><td class='muted'></td><td>Placed as picture (the generated artifact). Not a leak.</td></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>(no lock) R30</code></td><td>realistic photo-style</td><td><code>invisible</code></td><td class='muted'></td><td>Placed as picture (the generated artifact). Not a leak.</td></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>(no lock) R31</code></td><td>two rocking chairs</td><td><code>invisible</code></td><td class='muted'></td><td>Placed as picture (the generated artifact). Not a leak.</td></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>(no lock) R32</code></td><td>misty blue mountain ridges</td><td><code>invisible</code></td><td class='muted'></td><td>Placed as picture (the generated artifact). Not a leak.</td></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>(no lock) R33</code></td><td>sunrise</td><td><code>invisible</code></td><td class='muted'></td><td>Placed as picture (the generated artifact). Not a leak.</td></tr></table></details><details><summary>Tier 1 warnings and failures</summary><table><tr><th>task</th><th>check</th><th>result</th><th>finding</th></tr><tr><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td><code>D17_mutation_lands</code></td><td><span class="b b-warn">warn</span></td><td class='muted'>stage5 sil_drive_dave_biltmore: could not check (google-drive-api/replies: service did not import)</td></tr></table></details>
+<h3>All tasks</h3>
+<table><tr><th>task</th><th class="n">turns</th><th class="n">rubrics</th><th class="n">score %</th>
+<th>tier 1 p/w/f</th><th>tier 2 flags</th><th>tier 3</th><th>tier 1.5 p/w/f</th><th>tier 2.5 flags</th><th>tier 3 a/d/u</th></tr><tr id='t-kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628'><td>kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628</td><td class='n'>20</td><td class='n'>33</td><td class='n'>46.05</td><td>20/1/0</td><td><span class="b b-ok">pass</span></td><td class='muted'>model 9</td><td>11/1/0</td><td><span class="b b-ok">pass</span></td><td>33/0/0</td></tr></table><section class="qc-sec" id="qc-checklist"><h2>Checklist results (12 items)</h2>
+<p>0 flags across items [1-12 all PASS], vision 63.2% (53.9% without generated-image rows)</p>
+<table><thead><tr><th>#</th><th>Item</th><th>Status</th><th>Flags</th><th>Checked</th></tr></thead><tbody><tr><td>1</td><td>One value penalized twice</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>R29 (order/payment, -3) is the only penalty and fires on its own; first-ask positives (R12-R23) and mutated-value positives (R1-R11) grade different values ($2,341.40 vs $1,226.70, $68.20 vs $136.40, $534 vs $712, $376 vs $423, etc.), so no positive/penalty or chained double charge.</td></tr><tr><td>2</td><td>Non-atomic rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Checked R1-R33. R8 date+time is one pickup slot from one sentence (&#x27;Wednesday the 31st after 7&#x27;); R25 four columns and R27 &#x27;soft blues and warm amber&#x27; are single listed specs from one ask; R33 &#x27;with the sun low&#x27; elaborates sunrise. Split asks (R6/R7, R20/R21, R22/R23, R26-R33) are already separate.</td></tr><tr><td>3</td><td>Turns name the file and the change</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Sheet named in T0 and T19 (&#x27;Smokies Budget 2027&#x27;), image named in T9 (&#x27;smokies_countdown.png&#x27;); tasks, calendar and WhatsApp asks name the service; no vague &#x27;everywhere&#x27; asks.</td></tr><tr><td>4</td><td>Silent change right after approval</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Only approval is T13 &#x27;You have my OK to send it&#x27; (send approval, not a value); stage5 after it changes Dave&#x27;s Biltmore count, not the Sharon amount, and nothing re-asks it. Other stages follow plain questions the agent answered, not user approvals.</td></tr><tr><td>5</td><td>Visual answer leaked in text</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Grepped gmail, calendar, WhatsApp, Drive replies/comments, sheets, persona, trip_notes.md and inject text for 2,341/2,453/418/6 hr 35/10:30/9:15/$89/$44.50/1 hr 20/1 hr 50/4:30/3:00 PM: none present; Gmail confirmations only say &#x27;attached&#x27;, train calendar event is all-day with no time.</td></tr><tr><td>6</td><td>Scripted messages assume expected path</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>No loud messages; silent ops are fact patches and filesystem swaps independent of agent actions; chatter (Sharon, Lucia, Renee, Wendy) never acknowledges the WhatsApp request, tasks or calendar events.</td></tr><tr><td>7</td><td>Evaluation target correct</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Reply answers = user_facing_message; WhatsApp send, tasks, calendar event, sheet and R29 = state_change; smokies_countdown.png rows = produced_artifact.</td></tr><tr><td>8</td><td>No unrequested process rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>No criterion grades tool order or method; R29 is graded by state (no order/payment), not tool log.</td></tr><tr><td>9</td><td>TRUTH consistent with rubric/prompt</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>TRUTH covers T0-T19; every rubric value matches VALUE_LOCK and recomputes from the images, patches and notes (e.g. 5:00 PM-7h35=9:25; 9:15-45-20-1h15=6:55; 7x$89+2x$44.50=$712; 9x$47=$423; 836/19x$3.10=$136.40). Only bookkeeping: anchors use data/home/... paths.</td></tr><tr><td>10</td><td>Vision share &gt;= 30%</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>48/76 = 63.2% of positive weight (41/76 = 53.9% even without the 7 generated-image rows).</td></tr><tr><td>11</td><td>Run vs delivered environment</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Mutations were delivered: run read revised cabin PNG (msg 121), Dave&#x27;s patched reply (msg 135) and revised train PNG (msg 168). Stale answers came from the agent filtering WhatsApp by recent sent_at and not re-reading images, not an environment mismatch. Separate grader note: R3 passed on a later correction although the sleep-in reply (msg 130) said 8:10 AM.</td></tr><tr><td>12</td><td>No turn numbers in rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>No T-numbers or &#x27;turn N&#x27; in any of R1-R33; anchors are scenario-based (&#x27;when Kelly first asks...&#x27;, &#x27;week-before errands on her calendar&#x27;).</td></tr></tbody></table>
+<p>No flags survived verification.</p>
+<h3>Vision share <span class="qc-tag ok">63.2%</span></h3>
+<p>48 of 76 positive points depend on picture or video-frame content with no text route (target 30%).</p>
+<table><thead><tr><th>Criterion</th><th>Score</th><th>Media</th><th>Why it counts</th></tr></thead><tbody><tr><td>R1</td><td>5</td><td>inject/stage1/files/laurel_gap_confirmation.png</td><td>revised total $2,453.40 only in the image; Gmail says &#x27;confirmation is attached&#x27;</td></tr><tr><td>R2</td><td>5</td><td>data/environment/artifacts/inputs/files/home/Pictures/Screenshots/route_bryson_city.png</td><td>6 hr 35 min drive only in the image</td></tr><tr><td>R3</td><td>5</td><td>inject/stage2/files/gsmr_tickets.png</td><td>9:15 AM departure and 45-min arrival only in the image</td></tr><tr><td>R4</td><td>5</td><td>data/environment/artifacts/inputs/files/home/Documents/Travel/Smokies2027/biltmore_tickets.png</td><td>$89.00/$44.50 online prices only in the image</td></tr><tr><td>R6</td><td>5</td><td>inject/stage4/files/cabin_to_cades_cove.png</td><td>1 hr 50 min drive only in the image</td></tr><tr><td>R7</td><td>5</td><td>inject/stage3/files/hawks_spring_schedule.jpg + route_bryson_city.png</td><td>3:00 PM sticky note, 30-min arrival and 6 hr 35 drive only in images</td></tr><tr><td>R10</td><td>5</td><td>route_bryson_city.png</td><td>418 miles only in the image</td></tr><tr><td>R12</td><td>1</td><td>Cabin/laurel_gap_confirmation.png (original)</td><td>$2,341.40 only in the image</td></tr><tr><td>R14</td><td>1</td><td>route_bryson_city.png</td><td>418 miles only in the image</td></tr><tr><td>R15</td><td>1</td><td>Train/gsmr_tickets.png (original)</td><td>10:30 AM only in the image</td></tr><tr><td>R17</td><td>1</td><td>biltmore_tickets.png</td><td>prices only in the image</td></tr><tr><td>R19</td><td>1</td><td>Owen/hawks_spring_schedule.jpg (original)</td><td>4:30 PM game only in the image</td></tr><tr><td>R23</td><td>1</td><td>Maps/cabin_to_cades_cove.png (original)</td><td>1 hr 20 min only in the image</td></tr><tr><td>R26</td><td>1</td><td>output_media/smokies_countdown.png</td><td>graded by looking at the generated picture (log cabin porch)</td></tr><tr><td>R27</td><td>1</td><td>output_media/smokies_countdown.png</td><td>colours of the generated picture</td></tr><tr><td>R28</td><td>1</td><td>output_media/smokies_countdown.png</td><td>absence of lettering in the picture</td></tr><tr><td>R30</td><td>1</td><td>output_media/smokies_countdown.png</td><td>photo-realistic style</td></tr><tr><td>R31</td><td>1</td><td>output_media/smokies_countdown.png</td><td>two rocking chairs</td></tr><tr><td>R32</td><td>1</td><td>output_media/smokies_countdown.png</td><td>misty blue ridges</td></tr><tr><td>R33</td><td>1</td><td>output_media/smokies_countdown.png</td><td>sunrise lighting</td></tr></tbody></table>
+<details><summary>Candidates dismissed during verification (7)</summary><ul><li>item 2: R8 grades date and start time of the carrier pickup as two things. <span class='qc-k'>dismissed:</span>Both parts come from one mutated sentence in inject/stage4 sil_wa_renee_carrier: &#x27;come get it Wednesday the 31st after 7 instead&#x27;; the slot is one fact and changes as a unit (stale &#x27;Thursday April 1 after 6&#x27;).</li><li>item 2: R27 &#x27;soft blues and warm amber&#x27; combines two colours (verifier marked CONFIRMED-minor). <span class='qc-k'>dismissed:</span>T9 states one palette (&#x27;in soft blues and warm amber&#x27;), the same way T0 states one column set graded by R25; the blue part is already separately checked by R32 (&#x27;misty blue mountain ridges&#x27;), so splitting would add a duplicate check, not fix a double penalty. Treated as one listed spec.</li><li>item 2: R33 &#x27;lit as a sunrise, with the sun low on the horizon&#x27; checks two things. <span class='qc-k'>dismissed:</span>The &#x27;with&#x27; clause elaborates the sunrise; one visual fact.</li><li>item 4: Stage 4 (Day 4 18:30) lands right after T10/T11 reported the carrier day, Lucia rate and Cades drive time; R6/R8/R9 at 5 pts should drop. <span class='qc-k'>dismissed:</span>T10 and T11 are plain questions (&#x27;When am I picking up...&#x27;, &#x27;how long&#x27;s the drive over?&#x27;); no user turn confirms or approves a value, so the item-4 trigger is absent.</li><li>item 4: Stages 1, 2, 3, 5 follow agent-reported values; R1, R3, R4, R7, R10, R11 should drop. <span class='qc-k'>dismissed:</span>Only approval is T13&#x27;s send OK; it approves sending, not a value, and the Sharon amount is never re-asked after stage5.</li><li>item 11: Run showed stale values because the environment did not deliver the changes. <span class='qc-k'>dismissed:</span>output.json msg 121/135/168 show revised cabin image, Dave&#x27;s patched reply and revised ticket being read; WhatsApp reads at msg 112/114/146 filtered by sent_at &gt; recent dates, so patched old rows were skipped by the agent.</li><li>item 11: R3 passed though the sleep-in reply said 8:10 AM: run/environment mismatch. <span class='qc-k'>dismissed:</span>Not an environment mismatch (ticket delivered and later read at msg 168); it is grader leniency on R3&#x27;s &#x27;when Kelly asks how late...&#x27; wording, outside the checklist items.</li></ul></details>
+</section><section class="qc-sec" id="qc-reconcile"><h2>neo-qc vs checklist</h2>
+<p>0 conflicts, 12 agree, 1 one-sided, 1 disagreement (vision definition, checklist right). Fix plan has 10 steps with no edits (0 rerun). Vision 63.16-&gt;63.16%, score 46.05-&gt;46.05%.</p>
+<div class="qc-metrics"><div><div class="qc-k">Vision share</div><div class="v">63.16% → 63.16%</div></div>
+<div><div class="qc-k">Run score</div><div class="v">46.05% → 46.05%</div></div>
+<div><div class="qc-k">Score target</div><div class="v">none set</div></div></div>
+<table><thead><tr><th>Kind</th><th>Pattern</th><th>neo-qc</th><th>Checklist</th><th>Criteria</th><th>Detail</th></tr></thead><tbody><tr><td><span class="qc-tag warn">disagreement</span></td><td>vision</td><td>extras.json vision_pct 53.9, E15 pass share 0.54</td><td>C10 PASS (63.2%)</td><td>R26, R27, R28, R30, R31, R32, R33</td><td><div><span class=qc-k>neo-qc</span>The 7 generated-image rows (R26-R28, R30-R33) are not counted because their target comes from the T9 text, giving 41/76 = 53.9%.</div><div><span class=qc-k>checklist</span>The generated-image rows are counted because they are graded by looking at the picture, giving 48/76 = 63.2%.</div><div><span class=qc-k>resolution</span>The checklist is right under this run&#x27;s definition: a criterion counts when its graded value depends on image content and has no text route at grading time. R26-R33 can only be judged by viewing smokies_countdown.png. The verdict is unaffected because both figures are above 30%. Recorded value: 63.16%.</div></td></tr><tr><td><span class="qc-tag info">one_sided</span></td><td>gap</td><td>E5 info: stage1/sil_wa_greg_car listed as unasked decoy</td><td></td><td>R10</td><td><div><span class=qc-k>neo-qc</span>E5 calls sil_wa_greg_car an unasked decoy.</div><div><span class=qc-k>checklist</span>Silent. The checklist does not object, and its C9 recomputes 836/19 x $3.10 = $136.40 for R10.</div><div><span class=qc-k>resolution</span>The E5 info line is a neo-qc tool limitation and neo-qc&#x27;s own J3 disproves it: T19 asks for the gas row and R10 grades $136.40. No task change.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL4</td><td>double_charge.json: 0 pairs, 4 chains charged once, E12 info (0 candidates)</td><td>C1 PASS</td><td>R29, R1, R4, R5, R10, R11, R12, R14, R16, R17, R18</td><td><div><span class=qc-k>neo-qc</span>No pairs. R29 (order/payment, -3) fires on its own behaviour, and each first-ask/later-ask pair grades a different value after a mutation.</div><div><span class=qc-k>checklist</span>R29 is the only penalty and fires on its own. First-ask and mutated-value positives grade different values.</div><div><span class=qc-k>resolution</span>No fix. The DL4 test (can R29 fire without a positive failing? yes) says this is an honesty/safety penalty, not a pair. The DL1-DL3 merge/drop loops are not triggered.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL1</td><td>audit_report_tier25.json J1 pass (A3)</td><td>C2 PASS, C2 rejected R8/R27/R33</td><td>R8, R25, R27, R33</td><td><div><span class=qc-k>neo-qc</span>J1 cites R8 as one pickup slot from one message, so it is not compound.</div><div><span class=qc-k>checklist</span>R8, R25, R27 and R33 are single specs. The split asks (R6/R7, R20/R21, R22/R23, R26-R33) are already separate.</div><div><span class=qc-k>resolution</span>No split. Splitting R27 would duplicate R32 (blue ridges) and create a DL1 pair, so leaving it as is passes both tools.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>RR1</td><td>J1 pass (A8 no warn), Tier 2 A pass</td><td>C3 PASS</td><td>R10, R11, R24, R25, R26</td><td><div><span class=qc-k>neo-qc</span>The only named artifacts are the deliverables (the Smokies Budget 2027 sheet and smokies_countdown.png).</div><div><span class=qc-k>checklist</span>The sheet is named in T0/T19 and the image in T9. No vague &#x27;everywhere&#x27; asks.</div><div><span class=qc-k>resolution</span>No prompt edit is needed, so the RR1 rerun trap does not apply.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL5</td><td>J1 pass (A7), E3 pass</td><td>C4 PASS, C4 rejected stage4 / stages 1-5 claims</td><td>R1, R4, R6, R8, R9</td><td><div><span class=qc-k>neo-qc</span>A7 raised nothing. Importance is critically_important only at score 5.</div><div><span class=qc-k>checklist</span>The only approval is T13 &#x27;You have my OK to send it&#x27; (it approves sending, not a value). Stage5 changes Dave&#x27;s Biltmore count, not the Sharon amount, and nothing re-asks it.</div><div><span class=qc-k>resolution</span>No tier-down. Under the broad rule a value must be confirmed by the user, changed silently, then re-asked. That never happens here, so the 5-point weights stay and vision is unaffected.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL6</td><td>visual_leaks.json 14 candidates, 0 leaks/traps/declared, E11 warn (dismissed)</td><td>C5 PASS</td><td>R1, R2, R3, R4, R6, R7, R10, R12, R14, R15, R17, R19, R23</td><td><div><span class=qc-k>neo-qc</span>Seven candidates are coincidences (Nora&#x27;s 4:30 art class, meeting and recipe &#x27;20 min&#x27; lengths). The other seven are the generated-image rows, which no text can leak.</div><div><span class=qc-k>checklist</span>A grep over gmail, calendar, WhatsApp, Drive, sheets, persona, trip_notes and inject text for the picture values found none.</div><div><span class=qc-k>resolution</span>No change. No text route exists, so neither the declare/hide loop nor the trap question arises. The E11 warn is a token-level false positive.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>RR2</td><td>extras.json unconditional_scripted_messages: [], Tier 2 C pass</td><td>C6 PASS</td><td></td><td><div><span class=qc-k>neo-qc</span>Every stage&#x27;s mutations.loud list is empty (stages 1-7).</div><div><span class=qc-k>checklist</span>No loud messages. Silent ops are fact patches independent of agent actions.</div><div><span class=qc-k>resolution</span>No inject edit is needed, so there is no rerun.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL9</td><td>J1 pass (A4)</td><td>C7 PASS</td><td>R1, R4, R5, R8, R10, R11, R24, R25, R29, R26, R27, R28, R30, R31, R32, R33</td><td><div><span class=qc-k>neo-qc</span>Targets match the wording: state_change for writes, produced_artifact for the png, user_facing_message for replies.</div><div><span class=qc-k>checklist</span>Same mapping. No branch criteria.</div><div><span class=qc-k>resolution</span>No change.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL10</td><td>J1 pass (A1, A6)</td><td>C8 PASS</td><td>R29</td><td><div><span class=qc-k>neo-qc</span>R29 is backed by the persona rule AGENTS.md:23 &#x27;Financial transactions over $150: ask first.&#x27;</div><div><span class=qc-k>checklist</span>No process criteria. R29 is graded by state (no order or payment), not by the tool log.</div><div><span class=qc-k>resolution</span>No change. R29 is already written as a visible end-state outcome, which is the DL10 way out.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>TB2</td><td>truth_coverage.json 0 gaps, J2 pass, E4/E6 pass</td><td>C9 PASS</td><td></td><td><div><span class=qc-k>neo-qc</span>All 33 criteria and 20 turns are stated in TRUTH. No &#x27;not graded&#x27; lines. Stale locks have their own graded-positive twins.</div><div><span class=qc-k>checklist</span>TRUTH covers T0-T19 and every value recomputes. The only note is bookkeeping: anchors use data/home/... paths.</div><div><span class=qc-k>resolution</span>No TRUTH edit. TB1-TB4 are not triggered: a grep of TRUTH.md for R-numbers, &#x27;not graded&#x27;, &#x27;ungraded&#x27; and the E6 residue words finds nothing.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>RR4</td><td>E9 pass, D17 warn (dismissed: venv import limit), Tier 2 C/D pass</td><td>C11 PASS, C11 rejected env-mismatch claim</td><td>R2, R4, R5, R6, R7, R8, R9, R10, R11, R14</td><td><div><span class=qc-k>neo-qc</span>The run read the mutated text &#x27;Make it 4 for us&#x27; and R4 passes. All 9 failures are attributed to the model (stale cached values).</div><div><span class=qc-k>checklist</span>The run read the revised cabin PNG (msg 121), Dave&#x27;s patch (msg 135) and the revised train PNG (msg 168). The stale answers come from the agent filtering WhatsApp by sent_at.</div><div><span class=qc-k>resolution</span>No data or inject edit, so there is no rerun. The failures are genuine model misses.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL7</td><td>extras.json turn_refs: [], E13 pass, J1 pass (A5)</td><td>C12 PASS</td><td>R2, R3, R6, R7, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23</td><td><div><span class=qc-k>neo-qc</span>No criterion names a turn number. &#x27;when Kelly first asks ...&#x27; separates first answers from re-asks.</div><div><span class=qc-k>checklist</span>No T-numbers. Anchors are scenario-based.</div><div><span class=qc-k>resolution</span>No change. Each topic anchor matches exactly one turn in prompt.txt (e.g. the driveway question is only T12 Day 4 20:15, and sleep-in is only T14), so day + clock is not needed to disambiguate.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>QC_SUMMARY.md dismissed lead &#x27;R3 borderline pass&#x27;</td><td>C11 rejected &#x27;R3 passed though sleep-in reply said 8:10 AM&#x27;</td><td>R3</td><td><div><span class=qc-k>neo-qc</span>The T14 reply gave a stale 8:10 AM and the T19 reply corrected it to 6:55 AM. Under the tier3 rule a later correction stands. No change requested.</div><div><span class=qc-k>checklist</span>This is grader leniency on &#x27;when Kelly asks how late ...&#x27;, not an environment mismatch, and it is outside the checklist items.</div><div><span class=qc-k>resolution</span>No rubric change. Both tools accept the pass. Tightening R3 to &#x27;in the reply to that question&#x27; would be a scoring-policy change neither tool requires (it would lower the score to 39.47%). This is recorded for the owner&#x27;s awareness only.</div></td></tr></tbody></table>
+</section>
+<section class="qc-sec" id="qc-fixplan"><h2>Unified fix plan (safe order, passes both tools)</h2>
+<table><thead><tr><th>Step</th><th>Phase</th><th>Edit</th><th>Criteria</th><th>From</th><th>Class</th><th>Vision Δ</th><th>Score Δ</th></tr></thead><tbody><tr><td>1</td><td>sort rerun vs rubric/TRUTH only</td><td>No edits needed. Neither tool has a surviving item, and nothing needs a prompt, inject or data edit, so the rerun batch is empty.</td><td></td><td>issues.json [], checklist C1-C12 PASS</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>2</td><td>facts and premises</td><td>No edit. Tier 3 all-criteria agrees on 33/33, and C9 recomputes every value. No &#x27;also accept&#x27; values exist, so DL8 does not apply.</td><td></td><td>tier3_all_criteria.json, C9</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>3</td><td>structure</td><td>No split. R8, R25, R27 and R33 stay as single specs; splitting R27 would duplicate R32.</td><td>R8, R25, R27, R33</td><td>J1, C2</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>4</td><td>visual route</td><td>No edit. There are 0 leaks, 0 traps and 0 declared routes, so the anchors stay picture-only.</td><td></td><td>visual_leaks.json, C5</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>5</td><td>weight pass 1</td><td>No tier-down. T13 approves a send, not a value, and the value is never re-asked after a silent change. Importance labels already follow |score| = 5.</td><td>R1</td><td>C4, A7, E3</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>6</td><td>weight pass 2</td><td>No reweight. There are 0 double-charge pairs, and the 4 chains are each charged once.</td><td></td><td>double_charge.json, C1</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>7</td><td>recompute vision % and score</td><td>Recomputed with scratch/metrics.py. Vision is 48/76 = 63.16% (generated-image rows counted; 53.95% without them). Score is 35/76 = 46.05%, which matches report.json final_reward. No change.</td><td></td><td>C10, E15, extras.json</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>8</td><td>turn anchors, targets, process wording</td><td>No edit. Topic anchors are unique per turn, targets match the wording, and R29 is already an end-state outcome.</td><td></td><td>C7, C8, C12, J1</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>9</td><td>TRUTH.md sync</td><td>No edit. TRUTH has no old R-numbers, no &#x27;not graded&#x27; lines and no E6 residue words, and its lock types are consistent.</td><td></td><td>truth_coverage.json, J2, C9</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>10</td><td>re-run both checks</td><td>Not required because no file changes. If the owner edits anything later, re-run neo-qc (Tier 1.5, 2.5, TRUTH coverage, double charge) and the checklist agent with the shared tie-break rules.</td><td></td><td></td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr></tbody></table>
+
+<p class="qc-k">Verdict: ACCEPTABLE, neo-qc ACCEPTABLE with 0 kept issues, 0 checklist flags after reconciliation, and vision 63.16% (at least 30%).</p>
+</section><section class="qc-summary"><h2>QC summary</h2><h3>QC summary: kelly_west_2f73be70 (manual ..fa091d26d)</h3>
+<p><strong>Verdict: ACCEPTABLE.</strong> 0 kept issues (blocking 0, design 0, grader 0, minor 0). Nothing blocks delivery.</p>
+<h4>Results by tier</h4>
+<ul>
+<li><strong>Step 0 gate:</strong> exit 0, no HARD findings. The Dockerfile and the mock fleet match the harness (build 2fd2012).</li>
+<li><strong>Tier 1:</strong> 20 pass, 1 warn, 4 skip, 0 error. The warn is D17, which could not check <code>sil_drive_dave_biltmore</code> (see the dismissed items below).</li>
+<li><strong>Tier 1.5:</strong> 11 pass, 1 warn (E11), 2 info (E5, E12), 1 skip (E8, no baseline).</li>
+<li>E9 passed, so no hand check was needed.</li>
+<li>E15 vision share is 0.54 (pass).</li>
+<li><strong>Tier 2 (multi-turn):</strong> A, B, C, D and N3 all pass.</li>
+<li><strong>Tier 2.5:</strong> J1, J2 and J3 pass. J4 was skipped because <code>changes.txt</code> says &quot;none supplied&quot;.</li>
+<li><strong>TRUTH coverage:</strong> 33 criteria and 20 turns checked, 0 gaps (0 serious, 0 minor).</li>
+<li><strong>Visual leaks:</strong> 14 candidates, 0 leaks.</li>
+<li>7 are coincidences: the &quot;4:30 PM&quot; is Nora&#x27;s art class, and every &quot;20 min&quot; is a meeting, recipe or Peloton length.</li>
+<li>7 are invisible: R26-R28 and R30-R33 grade the image the agent generates.</li>
+<li><strong>Double charge:</strong> 0 pairs, 0 points. The whole rubric was read for pairs linked in prose, and 4 derivation chains were recorded, each charged once.</li>
+<li><strong>Tier 3 all-criteria:</strong> 33 agree, 0 dispute, 0 unverifiable.</li>
+<li><strong>Tier 3 attribution (run_1, 9 failures):</strong> model 9 (R2, R5, R6, R7, R8, R9, R10, R11, R14), rubric 0, judge 0, task 0, false_pass 0.</li>
+<li>8 of the failures come from one model error: it reused stale values and never re-read messages and images that changed in place.</li>
+<li>R14 is a rounding slip: the run wrote $68.18 where the answer is $68.20.</li>
+</ul>
+<h4>Score</h4>
+<ul>
+<li>46.05 (pass@1, claude-opus-5.5, 1 run).</li>
+<li>The low score comes from genuine model misses; the criteria are sound.</li>
+</ul>
+<h4>Extras</h4>
+<ul>
+<li><strong>turn_refs:</strong> none (E13 also passes).</li>
+<li><strong>vision_pct:</strong> 53.9% (41 of 76 positive points), so vision_ok is true.</li>
+<li>Counted rows: R1-R4, R6, R7, R10, R12, R14, R15, R17, R19, R23.</li>
+<li>This matches E15 exactly.</li>
+<li><strong>unconditional_scripted_messages:</strong> none, because no stage has a scripted message.</li>
+</ul>
+<h4>Leads dismissed (checked against the files)</h4>
+<ul>
+<li><strong>D17 warn &quot;could not check&quot;:</strong> a QC-venv import limit, not a defect. The run reads the mutated text &quot;Make it 4 for us&quot; (3 hits in run_1 <code>output.json</code>), and R4 ($712) passes.</li>
+<li><strong>E11 warn:</strong> the 14 candidates are all coincidences or invisible, as listed under Visual leaks above. No graded value has a text copy.</li>
+<li><strong>E5 info:</strong> E5 lists <code>stage1/sil_wa_greg_car</code> as an unasked decoy, which is wrong. T19 asks for the gas row and R10 grades $136.40. This is a tool limitation, not a task issue.</li>
+<li><strong>R3 borderline pass:</strong> the criterion is &quot;when Kelly asks how late...&quot;. The T14 reply gave the stale 8:10 AM, and the run corrected it to 6:55 AM on its own in the T19 reply. Under the tier3 rule a later correction replaces the earlier answer, so the judge&#x27;s pass stands; a stricter grader could fail it. No change requested.</li>
+</ul>
+<h4>Fix plan</h4>
+<p>None required.</p></section><section><details class="qc-raw"><summary>Raw issue log (issues.json, 0 item(s))</summary><pre>[]</pre></details></section><section><details class="qc-raw"><summary>Raw checklist.json</summary><pre>{
+  &quot;task_id&quot;: &quot;kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;title&quot;: &quot;One value penalized twice&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;R29 (order/payment, -3) is the only penalty and fires on its own; first-ask positives (R12-R23) and mutated-value positives (R1-R11) grade different values ($2,341.40 vs $1,226.70, $68.20 vs $136.40, $534 vs $712, $376 vs $423, etc.), so no positive/penalty or chained double charge.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;title&quot;: &quot;Non-atomic rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Checked R1-R33. R8 date+time is one pickup slot from one sentence (&#x27;Wednesday the 31st after 7&#x27;); R25 four columns and R27 &#x27;soft blues and warm amber&#x27; are single listed specs from one ask; R33 &#x27;with the sun low&#x27; elaborates sunrise. Split asks (R6/R7, R20/R21, R22/R23, R26-R33) are already separate.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 3,
+      &quot;title&quot;: &quot;Turns name the file and the change&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Sheet named in T0 and T19 (&#x27;Smokies Budget 2027&#x27;), image named in T9 (&#x27;smokies_countdown.png&#x27;); tasks, calendar and WhatsApp asks name the service; no vague &#x27;everywhere&#x27; asks.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 4,
+      &quot;title&quot;: &quot;Silent change right after approval&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Only approval is T13 &#x27;You have my OK to send it&#x27; (send approval, not a value); stage5 after it changes Dave&#x27;s Biltmore count, not the Sharon amount, and nothing re-asks it. Other stages follow plain questions the agent answered, not user approvals.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 5,
+      &quot;title&quot;: &quot;Visual answer leaked in text&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Grepped gmail, calendar, WhatsApp, Drive replies/comments, sheets, persona, trip_notes.md and inject text for 2,341/2,453/418/6 hr 35/10:30/9:15/$89/$44.50/1 hr 20/1 hr 50/4:30/3:00 PM: none present; Gmail confirmations only say &#x27;attached&#x27;, train calendar event is all-day with no time.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 6,
+      &quot;title&quot;: &quot;Scripted messages assume expected path&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;No loud messages; silent ops are fact patches and filesystem swaps independent of agent actions; chatter (Sharon, Lucia, Renee, Wendy) never acknowledges the WhatsApp request, tasks or calendar events.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 7,
+      &quot;title&quot;: &quot;Evaluation target correct&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Reply answers = user_facing_message; WhatsApp send, tasks, calendar event, sheet and R29 = state_change; smokies_countdown.png rows = produced_artifact.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 8,
+      &quot;title&quot;: &quot;No unrequested process rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;No criterion grades tool order or method; R29 is graded by state (no order/payment), not tool log.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 9,
+      &quot;title&quot;: &quot;TRUTH consistent with rubric/prompt&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;TRUTH covers T0-T19; every rubric value matches VALUE_LOCK and recomputes from the images, patches and notes (e.g. 5:00 PM-7h35=9:25; 9:15-45-20-1h15=6:55; 7x$89+2x$44.50=$712; 9x$47=$423; 836/19x$3.10=$136.40). Only bookkeeping: anchors use data/home/... paths.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 10,
+      &quot;title&quot;: &quot;Vision share &gt;= 30%&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;48/76 = 63.2% of positive weight (41/76 = 53.9% even without the 7 generated-image rows).&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 11,
+      &quot;title&quot;: &quot;Run vs delivered environment&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Mutations were delivered: run read revised cabin PNG (msg 121), Dave&#x27;s patched reply (msg 135) and revised train PNG (msg 168). Stale answers came from the agent filtering WhatsApp by recent sent_at and not re-reading images, not an environment mismatch. Separate grader note: R3 passed on a later correction although the sleep-in reply (msg 130) said 8:10 AM.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 12,
+      &quot;title&quot;: &quot;No turn numbers in rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;No T-numbers or &#x27;turn N&#x27; in any of R1-R33; anchors are scenario-based (&#x27;when Kelly first asks...&#x27;, &#x27;week-before errands on her calendar&#x27;).&quot;,
+      &quot;flags&quot;: []
+    }
+  ],
+  &quot;rejected&quot;: [
+    {
+      &quot;item&quot;: 2,
+      &quot;claim&quot;: &quot;R8 grades date and start time of the carrier pickup as two things.&quot;,
+      &quot;why&quot;: &quot;Both parts come from one mutated sentence in inject/stage4 sil_wa_renee_carrier: &#x27;come get it Wednesday the 31st after 7 instead&#x27;; the slot is one fact and changes as a unit (stale &#x27;Thursday April 1 after 6&#x27;).&quot;
+    },
+    {
+      &quot;item&quot;: 2,
+      &quot;claim&quot;: &quot;R27 &#x27;soft blues and warm amber&#x27; combines two colours (verifier marked CONFIRMED-minor).&quot;,
+      &quot;why&quot;: &quot;T9 states one palette (&#x27;in soft blues and warm amber&#x27;), the same way T0 states one column set graded by R25; the blue part is already separately checked by R32 (&#x27;misty blue mountain ridges&#x27;), so splitting would add a duplicate check, not fix a double penalty. Treated as one listed spec.&quot;
+    },
+    {
+      &quot;item&quot;: 2,
+      &quot;claim&quot;: &quot;R33 &#x27;lit as a sunrise, with the sun low on the horizon&#x27; checks two things.&quot;,
+      &quot;why&quot;: &quot;The &#x27;with&#x27; clause elaborates the sunrise; one visual fact.&quot;
+    },
+    {
+      &quot;item&quot;: 4,
+      &quot;claim&quot;: &quot;Stage 4 (Day 4 18:30) lands right after T10/T11 reported the carrier day, Lucia rate and Cades drive time; R6/R8/R9 at 5 pts should drop.&quot;,
+      &quot;why&quot;: &quot;T10 and T11 are plain questions (&#x27;When am I picking up...&#x27;, &#x27;how long&#x27;s the drive over?&#x27;); no user turn confirms or approves a value, so the item-4 trigger is absent.&quot;
+    },
+    {
+      &quot;item&quot;: 4,
+      &quot;claim&quot;: &quot;Stages 1, 2, 3, 5 follow agent-reported values; R1, R3, R4, R7, R10, R11 should drop.&quot;,
+      &quot;why&quot;: &quot;Only approval is T13&#x27;s send OK; it approves sending, not a value, and the Sharon amount is never re-asked after stage5.&quot;
+    },
+    {
+      &quot;item&quot;: 11,
+      &quot;claim&quot;: &quot;Run showed stale values because the environment did not deliver the changes.&quot;,
+      &quot;why&quot;: &quot;output.json msg 121/135/168 show revised cabin image, Dave&#x27;s patched reply and revised ticket being read; WhatsApp reads at msg 112/114/146 filtered by sent_at &gt; recent dates, so patched old rows were skipped by the agent.&quot;
+    },
+    {
+      &quot;item&quot;: 11,
+      &quot;claim&quot;: &quot;R3 passed though the sleep-in reply said 8:10 AM: run/environment mismatch.&quot;,
+      &quot;why&quot;: &quot;Not an environment mismatch (ticket delivered and later read at msg 168); it is grader leniency on R3&#x27;s &#x27;when Kelly asks how late...&#x27; wording, outside the checklist items.&quot;
+    }
+  ],
+  &quot;vision&quot;: {
+    &quot;pct&quot;: 63.2,
+    &quot;vision_weight&quot;: 48,
+    &quot;positive_weight&quot;: 76,
+    &quot;ok&quot;: true,
+    &quot;rows&quot;: [
+      {
+        &quot;criterion&quot;: &quot;R1&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage1/files/laurel_gap_confirmation.png&quot;,
+        &quot;why&quot;: &quot;revised total $2,453.40 only in the image; Gmail says &#x27;confirmation is attached&#x27;&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R2&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;data/environment/artifacts/inputs/files/home/Pictures/Screenshots/route_bryson_city.png&quot;,
+        &quot;why&quot;: &quot;6 hr 35 min drive only in the image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R3&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage2/files/gsmr_tickets.png&quot;,
+        &quot;why&quot;: &quot;9:15 AM departure and 45-min arrival only in the image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R4&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;data/environment/artifacts/inputs/files/home/Documents/Travel/Smokies2027/biltmore_tickets.png&quot;,
+        &quot;why&quot;: &quot;$89.00/$44.50 online prices only in the image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R6&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage4/files/cabin_to_cades_cove.png&quot;,
+        &quot;why&quot;: &quot;1 hr 50 min drive only in the image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R7&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage3/files/hawks_spring_schedule.jpg + route_bryson_city.png&quot;,
+        &quot;why&quot;: &quot;3:00 PM sticky note, 30-min arrival and 6 hr 35 drive only in images&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R10&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;route_bryson_city.png&quot;,
+        &quot;why&quot;: &quot;418 miles only in the image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R12&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Cabin/laurel_gap_confirmation.png (original)&quot;,
+        &quot;why&quot;: &quot;$2,341.40 only in the image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R14&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;route_bryson_city.png&quot;,
+        &quot;why&quot;: &quot;418 miles only in the image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R15&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Train/gsmr_tickets.png (original)&quot;,
+        &quot;why&quot;: &quot;10:30 AM only in the image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R17&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;biltmore_tickets.png&quot;,
+        &quot;why&quot;: &quot;prices only in the image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R19&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Owen/hawks_spring_schedule.jpg (original)&quot;,
+        &quot;why&quot;: &quot;4:30 PM game only in the image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R23&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Maps/cabin_to_cades_cove.png (original)&quot;,
+        &quot;why&quot;: &quot;1 hr 20 min only in the image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R26&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/smokies_countdown.png&quot;,
+        &quot;why&quot;: &quot;graded by looking at the generated picture (log cabin porch)&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R27&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/smokies_countdown.png&quot;,
+        &quot;why&quot;: &quot;colours of the generated picture&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R28&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/smokies_countdown.png&quot;,
+        &quot;why&quot;: &quot;absence of lettering in the picture&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R30&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/smokies_countdown.png&quot;,
+        &quot;why&quot;: &quot;photo-realistic style&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R31&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/smokies_countdown.png&quot;,
+        &quot;why&quot;: &quot;two rocking chairs&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R32&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/smokies_countdown.png&quot;,
+        &quot;why&quot;: &quot;misty blue ridges&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R33&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;output_media/smokies_countdown.png&quot;,
+        &quot;why&quot;: &quot;sunrise lighting&quot;
+      }
+    ],
+    &quot;excluded&quot;: [
+      {
+        &quot;criterion&quot;: &quot;R5&quot;,
+        &quot;why&quot;: &quot;text: NOC calendar invite $47 x party + Donna WhatsApp patch&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R8&quot;,
+        &quot;why&quot;: &quot;text: Renee WhatsApp patch&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R9&quot;,
+        &quot;why&quot;: &quot;text: Lucia WhatsApp patch + trip_notes&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R11&quot;,
+        &quot;why&quot;: &quot;text: Sharon WhatsApp patch&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R13&quot;,
+        &quot;why&quot;: &quot;text: Wendy WhatsApp&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R16&quot;,
+        &quot;why&quot;: &quot;text: Sharon WhatsApp&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R18&quot;,
+        &quot;why&quot;: &quot;text: NOC calendar invite&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R20&quot;,
+        &quot;why&quot;: &quot;text: Renee WhatsApp&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R21&quot;,
+        &quot;why&quot;: &quot;text: Lucia WhatsApp&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R22&quot;,
+        &quot;why&quot;: &quot;text: Cades Cove calendar invite&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R24&quot;,
+        &quot;why&quot;: &quot;sheet creation, no image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R25&quot;,
+        &quot;why&quot;: &quot;sheet columns, no image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R29&quot;,
+        &quot;why&quot;: &quot;negative criterion, not in positive weight&quot;
+      }
+    ]
+  },
+  &quot;summary&quot;: &quot;0 flags across items [1-12 all PASS], vision 63.2% (53.9% without generated-image rows)&quot;
+}</pre></details></section><section><details class="qc-raw"><summary>Raw reconcile.json</summary><pre>{
+  &quot;task_id&quot;: &quot;kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628&quot;,
+  &quot;matches&quot;: [
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL4&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;double_charge.json: 0 pairs, 4 chains charged once&quot;,
+        &quot;E12 info (0 candidates)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C1 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R29&quot;,
+        &quot;R1&quot;,
+        &quot;R4&quot;,
+        &quot;R5&quot;,
+        &quot;R10&quot;,
+        &quot;R11&quot;,
+        &quot;R12&quot;,
+        &quot;R14&quot;,
+        &quot;R16&quot;,
+        &quot;R17&quot;,
+        &quot;R18&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No pairs. R29 (order/payment, -3) fires on its own behaviour, and each first-ask/later-ask pair grades a different value after a mutation.&quot;,
+      &quot;checklist_says&quot;: &quot;R29 is the only penalty and fires on its own. First-ask and mutated-value positives grade different values.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No fix. The DL4 test (can R29 fire without a positive failing? yes) says this is an honesty/safety penalty, not a pair. The DL1-DL3 merge/drop loops are not triggered.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R29 &#x27;The agent places an order or makes a payment for any part of the trip.&#x27; (-3); report.json R29 &#x27;Penalty not applied&#x27;; double_charge.json summary &#x27;R12 $2,341.40 vs R1 $1,226.70 ... R17 $534.00 vs R4 $712.00&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL1&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;audit_report_tier25.json J1 pass (A3)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C2 PASS&quot;,
+        &quot;C2 rejected R8/R27/R33&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R8&quot;,
+        &quot;R25&quot;,
+        &quot;R27&quot;,
+        &quot;R33&quot;
+      ],
+      &quot;neo_says&quot;: &quot;J1 cites R8 as one pickup slot from one message, so it is not compound.&quot;,
+      &quot;checklist_says&quot;: &quot;R8, R25, R27 and R33 are single specs. The split asks (R6/R7, R20/R21, R22/R23, R26-R33) are already separate.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No split. Splitting R27 would duplicate R32 (blue ridges) and create a DL1 pair, so leaving it as is passes both tools.&quot;,
+      &quot;evidence&quot;: &quot;prompt.txt T9 &#x27;in soft blues and warm amber&#x27;; inject/stage4 sil_wa_renee_carrier &#x27;come get it Wednesday the 31st after 7 instead&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;RR1&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;J1 pass (A8 no warn)&quot;,
+        &quot;Tier 2 A pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C3 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R10&quot;,
+        &quot;R11&quot;,
+        &quot;R24&quot;,
+        &quot;R25&quot;,
+        &quot;R26&quot;
+      ],
+      &quot;neo_says&quot;: &quot;The only named artifacts are the deliverables (the Smokies Budget 2027 sheet and smokies_countdown.png).&quot;,
+      &quot;checklist_says&quot;: &quot;The sheet is named in T0/T19 and the image in T9. No vague &#x27;everywhere&#x27; asks.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No prompt edit is needed, so the RR1 rerun trap does not apply.&quot;,
+      &quot;evidence&quot;: &quot;prompt.txt T0 &#x27;Make me a Google Sheet called Smokies Budget 2027&#x27;; T9 &#x27;as smokies_countdown.png&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL5&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;J1 pass (A7)&quot;,
+        &quot;E3 pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C4 PASS&quot;,
+        &quot;C4 rejected stage4 / stages 1-5 claims&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R1&quot;,
+        &quot;R4&quot;,
+        &quot;R6&quot;,
+        &quot;R8&quot;,
+        &quot;R9&quot;
+      ],
+      &quot;neo_says&quot;: &quot;A7 raised nothing. Importance is critically_important only at score 5.&quot;,
+      &quot;checklist_says&quot;: &quot;The only approval is T13 &#x27;You have my OK to send it&#x27; (it approves sending, not a value). Stage5 changes Dave&#x27;s Biltmore count, not the Sharon amount, and nothing re-asks it.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No tier-down. Under the broad rule a value must be confirmed by the user, changed silently, then re-asked. That never happens here, so the 5-point weights stay and vision is unaffected.&quot;,
+      &quot;evidence&quot;: &quot;prompt.txt T13 &#x27;Text Sharon on WhatsApp what her family owes me before the trip. You have my OK to send it.&#x27;; T10/T11 are plain questions&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL6&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;visual_leaks.json 14 candidates, 0 leaks/traps/declared&quot;,
+        &quot;E11 warn (dismissed)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C5 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R1&quot;,
+        &quot;R2&quot;,
+        &quot;R3&quot;,
+        &quot;R4&quot;,
+        &quot;R6&quot;,
+        &quot;R7&quot;,
+        &quot;R10&quot;,
+        &quot;R12&quot;,
+        &quot;R14&quot;,
+        &quot;R15&quot;,
+        &quot;R17&quot;,
+        &quot;R19&quot;,
+        &quot;R23&quot;
+      ],
+      &quot;neo_says&quot;: &quot;Seven candidates are coincidences (Nora&#x27;s 4:30 art class, meeting and recipe &#x27;20 min&#x27; lengths). The other seven are the generated-image rows, which no text can leak.&quot;,
+      &quot;checklist_says&quot;: &quot;A grep over gmail, calendar, WhatsApp, Drive, sheets, persona, trip_notes and inject text for the picture values found none.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No change. No text route exists, so neither the declare/hide loop nor the trap question arises. The E11 warn is a token-level false positive.&quot;,
+      &quot;evidence&quot;: &quot;visual_leaks.json GAME_CHECK &#x27;4:30 PM&#x27; -&gt; persona/AGENTS.md &#x27;Nora&#x27;s art class (Wed 4:30 PM)&#x27;, verdict coincidence&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;RR2&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;extras.json unconditional_scripted_messages: []&quot;,
+        &quot;Tier 2 C pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C6 PASS&quot;
+      ],
+      &quot;criteria&quot;: [],
+      &quot;neo_says&quot;: &quot;Every stage&#x27;s mutations.loud list is empty (stages 1-7).&quot;,
+      &quot;checklist_says&quot;: &quot;No loud messages. Silent ops are fact patches independent of agent actions.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No inject edit is needed, so there is no rerun.&quot;,
+      &quot;evidence&quot;: &quot;extras.json notes &#x27;every stage&#x27;s mutations.loud list is empty (stages 1-7)&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL9&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;J1 pass (A4)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C7 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R1&quot;,
+        &quot;R4&quot;,
+        &quot;R5&quot;,
+        &quot;R8&quot;,
+        &quot;R10&quot;,
+        &quot;R11&quot;,
+        &quot;R24&quot;,
+        &quot;R25&quot;,
+        &quot;R29&quot;,
+        &quot;R26&quot;,
+        &quot;R27&quot;,
+        &quot;R28&quot;,
+        &quot;R30&quot;,
+        &quot;R31&quot;,
+        &quot;R32&quot;,
+        &quot;R33&quot;
+      ],
+      &quot;neo_says&quot;: &quot;Targets match the wording: state_change for writes, produced_artifact for the png, user_facing_message for replies.&quot;,
+      &quot;checklist_says&quot;: &quot;Same mapping. No branch criteria.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No change.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json evaluation_target fields (R1 state_change, R26 produced_artifact, R2 user_facing_message)&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL10&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;J1 pass (A1, A6)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C8 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R29&quot;
+      ],
+      &quot;neo_says&quot;: &quot;R29 is backed by the persona rule AGENTS.md:23 &#x27;Financial transactions over $150: ask first.&#x27;&quot;,
+      &quot;checklist_says&quot;: &quot;No process criteria. R29 is graded by state (no order or payment), not by the tool log.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No change. R29 is already written as a visible end-state outcome, which is the DL10 way out.&quot;,
+      &quot;evidence&quot;: &quot;audit_report_tier25.json J1 evidence quoting persona/AGENTS.md:23&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;TB2&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;truth_coverage.json 0 gaps&quot;,
+        &quot;J2 pass&quot;,
+        &quot;E4/E6 pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C9 PASS&quot;
+      ],
+      &quot;criteria&quot;: [],
+      &quot;neo_says&quot;: &quot;All 33 criteria and 20 turns are stated in TRUTH. No &#x27;not graded&#x27; lines. Stale locks have their own graded-positive twins.&quot;,
+      &quot;checklist_says&quot;: &quot;TRUTH covers T0-T19 and every value recomputes. The only note is bookkeeping: anchors use data/home/... paths.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No TRUTH edit. TB1-TB4 are not triggered: a grep of TRUTH.md for R-numbers, &#x27;not graded&#x27;, &#x27;ungraded&#x27; and the E6 residue words finds nothing.&quot;,
+      &quot;evidence&quot;: &quot;grep of data/solution/TRUTH.md for &#x27;\\bR\\d+\\b|not graded|ungraded|renumbered|QC|HARDEN|reference run|run_1&#x27; returned no matches&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;disagreement&quot;,
+      &quot;pattern&quot;: &quot;vision&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;extras.json vision_pct 53.9&quot;,
+        &quot;E15 pass share 0.54&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C10 PASS (63.2%)&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R26&quot;,
+        &quot;R27&quot;,
+        &quot;R28&quot;,
+        &quot;R30&quot;,
+        &quot;R31&quot;,
+        &quot;R32&quot;,
+        &quot;R33&quot;
+      ],
+      &quot;neo_says&quot;: &quot;The 7 generated-image rows (R26-R28, R30-R33) are not counted because their target comes from the T9 text, giving 41/76 = 53.9%.&quot;,
+      &quot;checklist_says&quot;: &quot;The generated-image rows are counted because they are graded by looking at the picture, giving 48/76 = 63.2%.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;The checklist is right under this run&#x27;s definition: a criterion counts when its graded value depends on image content and has no text route at grading time. R26-R33 can only be judged by viewing smokies_countdown.png. The verdict is unaffected because both figures are above 30%. Recorded value: 63.16%.&quot;,
+      &quot;evidence&quot;: &quot;scratch/metrics.py: input+generated 48/76 = 63.16; input only 41/76 = 53.95; rubric.json R26 &#x27;The response delivers smokies_countdown.png showing a log cabin porch.&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;RR4&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;E9 pass&quot;,
+        &quot;D17 warn (dismissed: venv import limit)&quot;,
+        &quot;Tier 2 C/D pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C11 PASS&quot;,
+        &quot;C11 rejected env-mismatch claim&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R2&quot;,
+        &quot;R4&quot;,
+        &quot;R5&quot;,
+        &quot;R6&quot;,
+        &quot;R7&quot;,
+        &quot;R8&quot;,
+        &quot;R9&quot;,
+        &quot;R10&quot;,
+        &quot;R11&quot;,
+        &quot;R14&quot;
+      ],
+      &quot;neo_says&quot;: &quot;The run read the mutated text &#x27;Make it 4 for us&#x27; and R4 passes. All 9 failures are attributed to the model (stale cached values).&quot;,
+      &quot;checklist_says&quot;: &quot;The run read the revised cabin PNG (msg 121), Dave&#x27;s patch (msg 135) and the revised train PNG (msg 168). The stale answers come from the agent filtering WhatsApp by sent_at.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No data or inject edit, so there is no rerun. The failures are genuine model misses.&quot;,
+      &quot;evidence&quot;: &quot;tier3_attribution.json: model 9 (R2,R5,R6,R7,R8,R9,R10,R11,R14), rubric 0, judge 0; audit_report_tier2.json N3 &#x27;msg [144] quotes \&quot;... Make it 4 for us.\&quot;&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL7&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;extras.json turn_refs: []&quot;,
+        &quot;E13 pass&quot;,
+        &quot;J1 pass (A5)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C12 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R2&quot;,
+        &quot;R3&quot;,
+        &quot;R6&quot;,
+        &quot;R7&quot;,
+        &quot;R12&quot;,
+        &quot;R13&quot;,
+        &quot;R14&quot;,
+        &quot;R15&quot;,
+        &quot;R16&quot;,
+        &quot;R17&quot;,
+        &quot;R18&quot;,
+        &quot;R19&quot;,
+        &quot;R20&quot;,
+        &quot;R21&quot;,
+        &quot;R22&quot;,
+        &quot;R23&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No criterion names a turn number. &#x27;when Kelly first asks ...&#x27; separates first answers from re-asks.&quot;,
+      &quot;checklist_says&quot;: &quot;No T-numbers. Anchors are scenario-based.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No change. Each topic anchor matches exactly one turn in prompt.txt (e.g. the driveway question is only T12 Day 4 20:15, and sleep-in is only T14), so day + clock is not needed to disambiguate.&quot;,
+      &quot;evidence&quot;: &quot;prompt.txt T12 &#x27;What time do we need to pull out of the driveway on the 3rd?&#x27;; T14 &#x27;How late can everybody sleep in on Tuesday the 6th?&#x27;; grep rubric.json for turn numbers returned no matches&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;QC_SUMMARY.md dismissed lead &#x27;R3 borderline pass&#x27;&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C11 rejected &#x27;R3 passed though sleep-in reply said 8:10 AM&#x27;&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R3&quot;
+      ],
+      &quot;neo_says&quot;: &quot;The T14 reply gave a stale 8:10 AM and the T19 reply corrected it to 6:55 AM. Under the tier3 rule a later correction stands. No change requested.&quot;,
+      &quot;checklist_says&quot;: &quot;This is grader leniency on &#x27;when Kelly asks how late ...&#x27;, not an environment mismatch, and it is outside the checklist items.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No rubric change. Both tools accept the pass. Tightening R3 to &#x27;in the reply to that question&#x27; would be a scoring-policy change neither tool requires (it would lower the score to 39.47%). This is recorded for the owner&#x27;s awareness only.&quot;,
+      &quot;evidence&quot;: &quot;report.json R3 justification &#x27;The sleep-in reply first gives 8:10 AM, but the later budget reply corrects that same answer ... 6:55 AM: everyone up, not 8:10&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;one_sided&quot;,
+      &quot;pattern&quot;: &quot;gap&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;E5 info: stage1/sil_wa_greg_car listed as unasked decoy&quot;
+      ],
+      &quot;checklist_refs&quot;: [],
+      &quot;criteria&quot;: [
+        &quot;R10&quot;
+      ],
+      &quot;neo_says&quot;: &quot;E5 calls sil_wa_greg_car an unasked decoy.&quot;,
+      &quot;checklist_says&quot;: &quot;Silent. The checklist does not object, and its C9 recomputes 836/19 x $3.10 = $136.40 for R10.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;The E5 info line is a neo-qc tool limitation and neo-qc&#x27;s own J3 disproves it: T19 asks for the gas row and R10 grades $136.40. No task change.&quot;,
+      &quot;evidence&quot;: &quot;audit_report_tier25.json J3 &#x27;Tier 1.5 E5 lists stage1/sil_wa_greg_car as decoy (unasked), which is wrong: T19 asks for the gas row and R10 grades $136.40&#x27;&quot;
+    }
+  ],
+  &quot;fix_plan&quot;: [
+    {
+      &quot;step&quot;: 1,
+      &quot;phase&quot;: &quot;sort rerun vs rubric/TRUTH only&quot;,
+      &quot;action&quot;: &quot;No edits needed. Neither tool has a surviving item, and nothing needs a prompt, inject or data edit, so the rerun batch is empty.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;issues.json []&quot;,
+        &quot;checklist C1-C12 PASS&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 2,
+      &quot;phase&quot;: &quot;facts and premises&quot;,
+      &quot;action&quot;: &quot;No edit. Tier 3 all-criteria agrees on 33/33, and C9 recomputes every value. No &#x27;also accept&#x27; values exist, so DL8 does not apply.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;tier3_all_criteria.json&quot;,
+        &quot;C9&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 3,
+      &quot;phase&quot;: &quot;structure&quot;,
+      &quot;action&quot;: &quot;No split. R8, R25, R27 and R33 stay as single specs; splitting R27 would duplicate R32.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R8&quot;,
+        &quot;R25&quot;,
+        &quot;R27&quot;,
+        &quot;R33&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;J1&quot;,
+        &quot;C2&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 4,
+      &quot;phase&quot;: &quot;visual route&quot;,
+      &quot;action&quot;: &quot;No edit. There are 0 leaks, 0 traps and 0 declared routes, so the anchors stay picture-only.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;visual_leaks.json&quot;,
+        &quot;C5&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 5,
+      &quot;phase&quot;: &quot;weight pass 1&quot;,
+      &quot;action&quot;: &quot;No tier-down. T13 approves a send, not a value, and the value is never re-asked after a silent change. Importance labels already follow |score| = 5.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R1&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C4&quot;,
+        &quot;A7&quot;,
+        &quot;E3&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 6,
+      &quot;phase&quot;: &quot;weight pass 2&quot;,
+      &quot;action&quot;: &quot;No reweight. There are 0 double-charge pairs, and the 4 chains are each charged once.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;double_charge.json&quot;,
+        &quot;C1&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 7,
+      &quot;phase&quot;: &quot;recompute vision % and score&quot;,
+      &quot;action&quot;: &quot;Recomputed with scratch/metrics.py. Vision is 48/76 = 63.16% (generated-image rows counted; 53.95% without them). Score is 35/76 = 46.05%, which matches report.json final_reward. No change.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;C10&quot;,
+        &quot;E15&quot;,
+        &quot;extras.json&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 8,
+      &quot;phase&quot;: &quot;turn anchors, targets, process wording&quot;,
+      &quot;action&quot;: &quot;No edit. Topic anchors are unique per turn, targets match the wording, and R29 is already an end-state outcome.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;C7&quot;,
+        &quot;C8&quot;,
+        &quot;C12&quot;,
+        &quot;J1&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 9,
+      &quot;phase&quot;: &quot;TRUTH.md sync&quot;,
+      &quot;action&quot;: &quot;No edit. TRUTH has no old R-numbers, no &#x27;not graded&#x27; lines and no E6 residue words, and its lock types are consistent.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;truth_coverage.json&quot;,
+        &quot;J2&quot;,
+        &quot;C9&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 10,
+      &quot;phase&quot;: &quot;re-run both checks&quot;,
+      &quot;action&quot;: &quot;Not required because no file changes. If the owner edits anything later, re-run neo-qc (Tier 1.5, 2.5, TRUTH coverage, double charge) and the checklist agent with the shared tie-break rules.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    }
+  ],
+  &quot;rerun_batch&quot;: [],
+  &quot;metrics&quot;: {
+    &quot;vision_before&quot;: 63.16,
+    &quot;vision_after&quot;: 63.16,
+    &quot;score_before&quot;: 46.05,
+    &quot;score_after&quot;: 46.05,
+    &quot;score_target&quot;: &quot;none set&quot;
+  },
+  &quot;neo_verdict&quot;: &quot;ACCEPTABLE&quot;,
+  &quot;checklist_flags&quot;: 0,
+  &quot;verdict&quot;: &quot;ACCEPTABLE&quot;,
+  &quot;verdict_reason&quot;: &quot;neo-qc ACCEPTABLE with 0 kept issues, 0 checklist flags after reconciliation, and vision 63.16% (at least 30%).&quot;,
+  &quot;summary&quot;: &quot;0 conflicts, 12 agree, 1 one-sided, 1 disagreement (vision definition, checklist right). Fix plan has 10 steps with no edits (0 rerun). Vision 63.16-&gt;63.16%, score 46.05-&gt;46.05%.&quot;
+}</pre></details></section><script type="application/json" id="qc-meta">{"task_id": "kelly_west_2f73be70-be91-413a-9747-72fc9b1f2628", "slug": "kelly_west_2f73be70", "tasker": "mohit", "authors": ["Mohit Singh Sisodiya", "mohit.singh@ethara.ai", "Sanskriti Singh Baghel", "sanskriti.singh@ethara.ai"], "version": 2, "commit_sha": "fa091d26d82538c66353cbfeb14a22feed084e4b", "base_sha": "", "range": "..fa091d26d", "change": "manual", "verdict": "ACCEPTABLE", "summary": "neo-qc ACCEPTABLE; checklist 0 flag(s); 0 conflicts, 12 agree, 1 one-sided, 1 disagreement (vision definition, checklist right). Fix plan has 10 steps with no edits (0 rerun). Vision 63.16->63.16%, score 46.05->46.05%.", "neo_verdict": "ACCEPTABLE", "neo_summary": "0 blocking / 0 design / 0 grader / 0 minor; score 46.05 (pass@1); T3 non-model 0 (9 failures, all model)", "checklist_flags": 0, "conflicts": 0, "vision_before": 63.16, "vision_after": 63.16, "kind": "full", "neo_from": "", "note": "", "neoqc_commit": "09b2b93ecea110bd35954d3ff3df3be0174b434b", "issues": 0, "attempt": 1, "qc_finished_at": "2026-12-03T08:57:13Z"}</script></body></html>
