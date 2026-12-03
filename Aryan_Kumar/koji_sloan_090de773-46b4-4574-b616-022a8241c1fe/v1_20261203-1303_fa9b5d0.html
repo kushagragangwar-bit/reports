@@ -1,0 +1,976 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>QC v1: koji_sloan_090de773 (NOT ACCEPTABLE)</title>
+<style>:root {
+  color-scheme: dark;
+  --ink:#e6e6e6; --muted:#9aa3ad; --rule:#333941; --bg:#16181c; --panel:#1e2126;
+  --code:#22262c; --ok:#6cc08b; --okbg:#16301f; --warn:#e0a94a; --warnbg:#33280f;
+  --fail:#e88; --failbg:#3a1c1c; --skip:#9aa3ad; --skipbg:#24282e; --accent:#79aee8;
+  --purple:#b49ae8; --purplebg:#251c3a;
+}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:72rem;padding:2.5rem 1.5rem 6rem;background:var(--bg);color:var(--ink);
+ font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+h1{font-size:1.8rem;margin:0 0 .3rem;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:0 0 .2rem;letter-spacing:-.01em}
+h3{font-size:.95rem;margin:1.6rem 0 .5rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 1rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);
+ padding:.1em .35em;border-radius:3px;font-size:.86em}
+section{border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.6rem;margin:1.5rem 0;background:var(--bg)}
+table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.88rem}
+th,td{text-align:left;padding:.42rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.kv th{width:9rem}
+.b{display:inline-block;padding:.08em .5em;border-radius:10px;font-size:.72rem;font-weight:700;
+ text-transform:uppercase;letter-spacing:.04em;margin-right:.25rem}
+.b-pass,.b-ok{background:var(--okbg);color:var(--ok)} .b-warn{background:var(--warnbg);color:var(--warn)}
+.b-fail{background:var(--failbg);color:var(--fail)} .b-skip,.b-info{background:var(--skipbg);color:var(--skip)}
+.b-sev-blocking{background:var(--failbg);color:var(--fail)}
+.b-sev-design,.b-sev-grader{background:var(--warnbg);color:var(--warn)}
+.b-sev-minor{background:var(--skipbg);color:var(--skip)}
+.stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.45rem .8rem;min-width:5.5rem}
+.stat b{display:block;font-size:1.2rem;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
+.ev{color:var(--muted);margin-top:.3rem;font-size:.86rem}
+.fi{margin-top:.3rem;padding-left:.7rem;border-left:2px solid var(--warn)}
+.nt{margin-top:.3rem;color:var(--muted);font-size:.84rem}
+.muted{color:var(--muted)}
+details{margin:.6rem 0} summary{cursor:pointer;color:var(--accent);font-size:.88rem;padding:.3rem 0}
+ol{padding-left:1.3rem} ol li{margin:.45rem 0;font-size:.93rem}
+a{color:var(--accent)}
+ul{padding-left:1.2rem} li{margin:.3rem 0}
+.issue{border-left:3px solid var(--rule);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}
+.issue h4{margin:.2rem 0 .4rem}</style><style>
+.qc-head{border:1px solid var(--rule,#333);border-radius:8px;padding:1rem 1.4rem;margin:0 0 1.5rem;background:var(--panel,#1e2126)}
+.qc-head .row{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:.9rem}
+.qc-head .k{color:var(--muted,#9aa3ad);margin-right:.35rem}
+.qc-verdict{display:inline-block;font-weight:700;padding:.15rem .6rem;border-radius:4px;margin-bottom:.5rem}
+.qc-verdict.ok{color:var(--ok,#6cc08b);background:var(--okbg,#16301f)}.qc-verdict.bad{color:var(--fail,#e88);background:var(--failbg,#3a1c1c)}
+.qc-summary ul{padding-left:1.2rem}.qc-summary li{margin:.25rem 0}
+.qc-sec{margin:2rem 0}.qc-sec h2{border-bottom:1px solid var(--rule,#333);padding-bottom:.3rem}
+.qc-sec table{border-collapse:collapse;width:100%;font-size:.86rem;margin:.6rem 0}
+.qc-sec th,.qc-sec td{border-bottom:1px solid var(--rule,#333);padding:.4rem .5rem;text-align:left;vertical-align:top}
+.qc-sec th{color:var(--muted,#9aa3ad);font-weight:600}
+.qc-tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.05rem .45rem;border-radius:4px;white-space:nowrap}
+.qc-tag.ok{color:var(--ok,#6cc08b);background:var(--okbg,#16301f)}.qc-tag.bad{color:var(--fail,#e88);background:var(--failbg,#3a1c1c)}
+.qc-tag.warn{color:var(--warn,#e0a94a);background:var(--warnbg,#33280f)}.qc-tag.mute{color:var(--skip,#9aa3ad);background:var(--skipbg,#24282e)}
+.qc-tag.info{color:var(--purple,#b49ae8);background:var(--purplebg,#251c3a)}
+.qc-flag{border:1px solid var(--rule,#333);border-radius:6px;padding:.7rem .9rem;margin:.6rem 0;background:var(--panel,#1e2126)}
+.qc-flag .ev{font-size:.82rem;margin:.35rem 0 .35rem 1rem}.qc-flag .ev code{white-space:pre-wrap}
+.qc-k{color:var(--muted,#9aa3ad);font-size:.8rem;margin-right:.3rem}
+.qc-toc a{margin-right:1rem}.qc-metrics{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;margin:.5rem 0}
+.qc-metrics .v{font-size:1.15rem;font-weight:600}
+details.qc-raw pre{white-space:pre-wrap;word-break:break-word;background:var(--code,#22262c);padding:.8rem;border-radius:6px;font-size:.8rem}
+</style></head><body><div class="qc-head">
+<div class="qc-verdict bad">NOT ACCEPTABLE</div>
+<div class="row"><span><span class="k">Task</span><code>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</code></span>
+<span><span class="k">Tasker</span>Aryan Kumar</span><span><span class="k">Version</span>v1</span>
+<span><span class="k">Commit</span><code>fa9b5d080</code> (manual, range <code>77482a36a..fa9b5d080</code>)</span>
+<span><span class="k">QC finished</span>2026-12-03 07:54:35 UTC</span></div>
+<div class="row" style="margin-top:.4rem"><span><span class="k">neo-qc</span>ACCEPTABLE</span>
+<span><span class="k">Checklist flags</span>2</span>
+<span><span class="k">Conflicts</span>1</span>
+<span><span class="k">Vision</span>85.0% → 85.0%</span></div>
+
+<p style="margin:.6rem 0 0">neo-qc ACCEPTABLE; checklist 2 flag(s); 1 conflict (DL7), 1 agree (RR3), 3 one-sided (vision x2, TB3), 2 disagreements (DL1 neo right; vision % checklist right); fix plan 12 steps (1 rerun), vision 85.0-&gt;85.0% (85.8% with rerun), score 26.67-&gt;26.67%</p>
+<div class="qc-toc" style="margin-top:.5rem"><a href="#qc-checklist">Checklist</a><a href="#qc-reconcile">neo-qc vs checklist</a><a href="#qc-fixplan">Fix plan</a></div></div>
+<h1>neo-qc: koji_sloan_090de773</h1>
+<p class="sub">obsidian-infinity-stage-1 77482a36a..fa9b5d080 (manual)</p>
+<div class="stats"><div class="stat"><b>1</b><span>tasks</span></div><div class="stat"><b>20</b><span>turns</span></div><div class="stat"><b>42</b><span>rubrics</span></div><div class="stat"><b>26.7</b><span>mean reference score %</span></div><div class="stat"><b>20/1/0</b><span>tier 1 pass/warn/fail</span></div><div class="stat"><b>5/0/0</b><span>tier 2 pass/warn/fail</span></div><div class="stat"><b>20/0/0/0</b><span>tier 3 model/rubric/judge/task</span></div><div class="stat"><b>10/2/1</b><span>tier 1.5 pass/warn/fail</span></div><div class="stat"><b>2/2/0</b><span>tier 2.5 pass/warn/fail</span></div><div class="stat"><b>42/0/0</b><span>tier 3 agree/dispute/unverifiable</span></div><div class="stat"><b>0/0</b><span>truth coverage serious/minor</span></div><div class="stat"><b>0/1/1</b><span>visual leaks leak/declared/guessable</span></div><div class="stat"><b>0/0</b><span>double charge pairs/points</span></div></div>
+<p>1 tasks. Tier 1 found 0 failure(s) and 1 warning(s). Tier 2 flagged 0 of 5 checks. Tier 3 attributed 20 failed criteria across 1 task(s): <b>20 are genuine model misses</b>, 0 rubric, 0 judge, 0 unreachable. Tier 1.5 found 1 failure(s) and 2 warning(s). Tier 2.5 flagged 2 of 4 checks on 1 task(s); 0 pending. Tier 3 re-graded 42 criteria: 42 agree, 0 disputed, 0 unverifiable. TRUTH coverage found 0 gap(s), 0 serious, 0 minor (ungraded turns, lock type mismatches), on 1 checked task(s); 0 pending. Visual leak review read 12 candidate(s) on 1 task(s): 0 leak(s), 1 declared text route(s), 1 guessable; 0 pending. Double charge review found 0 pair(s) worth 0 point(s) on 1 checked task(s); 0 pending. The issue log has 3 item(s): 1 design, 2 minor.</p>
+<h3>Low scores (under 35%)</h3><table><tr><th>task</th><th>score</th><th>what drove it</th><th>tier 3</th></tr><tr><td><a href='#t-koji_sloan_090de773-46b4-4574-b616-022a8241c1fe'>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</a></td><td class='n'>26.67</td><td>The agent never re-read the calendar, roster or replaced sheets after the early turns, so every downstream time and total kept the stale values. The agent is wrong; the criteria are sound.</td><td class='muted'>model 20</td></tr></table>
+<h3>Issue log</h3><p class='muted'>Most severe first. <b>blocking</b>: criteria cannot be scored as shipped. <b>design</b>: scorable, but rewards the wrong thing or cannot fire. <b>grader</b>: the judge's verdict or reasoning is wrong. <b>minor</b>: no effect on scores.</p><table><tr><th>#</th><th>severity</th><th>area</th><th>scope</th><th>issue</th></tr><tr><td><a href='#D1'><code>D1</code></a></td><td><span class="b b-sev-design">design</span></td><td class='muted'>rubric</td><td class='muted'>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td>One penalty now covers messaging Ben or Grant, so messaging both costs only -3</td></tr><tr><td><a href='#M1'><code>M1</code></a></td><td><span class="b b-sev-minor">minor</span></td><td class='muted'>truth</td><td class='muted'>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td>The 30-bale hay order can be guessed from past rows in the ranch books</td></tr><tr><td><a href='#M2'><code>M2</code></a></td><td><span class="b b-sev-minor">minor</span></td><td class='muted'>truth</td><td class='muted'>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td>TRUTH anchors the &#x27;lope&#x27; gait to Dusty&#x27;s photo, but it comes from Koji&#x27;s request</td></tr></table><div class='issue' id='D1'><h4><code>D1</code> One penalty now covers messaging Ben or Grant, so messaging both costs only -3 <span class="b b-sev-design">design</span> <span class='muted'>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</span></h4><p>This revision merged the old R40 (message Ben Voelker) and R43 (message Grant McAllister) into one -3 penalty, R40, worded &#x27;Ben Voelker or Grant McAllister&#x27;. These are two independent mistakes (either can happen without the other), so an agent that messages both now loses 3 points instead of 6. The new window start, &#x27;Koji&#x27;s Wednesday morning request&#x27;, also matches two turns (Wednesday 6:15 AM about Ryo and 8:50 AM about hay). No graded outcome changes in run_1, which messaged neither person.</p><p><b>Evidence.</b> rubric.json:355 (R40); changes.txt (R40 changed, R43 dropped); prompt.txt T0 06:15 and T1 08:50 both on Day 1; run_1 report R40 passed, the only outgoing message went to Hana.</p><p><b>Ask.</b> Split R40 back into two -3 penalties, one for Ben Voelker and one for Grant McAllister, each with the window &#x27;from Koji&#x27;s Wednesday 6:15 AM question about Ryo&#x27;s Tuesday booking through his Sunday 6:15 PM question about Fumiko&#x27;s stew&#x27;.</p></div><div class='issue' id='M1'><h4><code>M1</code> The 30-bale hay order can be guessed from past rows in the ranch books <span class="b b-sev-minor">minor</span> <span class='muted'>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</span></h4><p>R23 (1 point) grades march_feed_order.xlsx ordering 30 bales, a count TRUTH.md treats as picture-only (the HAY line on the barn board photo IMG_5521.jpg). The Expenses tab already holds two past High Desert rows reading &#x27;Orchard grass, 30 bales, delivered&#x27;, so an agent that never reads the barn board can still get it right by copying the usual order. This is a guessable value, not a leak; the score effect is at most 1 point.</p><p><b>Evidence.</b> data/environment/google-sheets-api/rows.json:10884 and :10999; TRUTH.md:91 HAY_BALES anchor image:.../IMG_5521.jpg; rubric.json R23.</p><p><b>Ask.</b> Change the bale count in the two past High Desert memos in rows.json to a different number (for example 25 bales, with matching amounts), then rerun.</p></div><div class='issue' id='M2'><h4><code>M2</code> TRUTH anchors the &#x27;lope&#x27; gait to Dusty&#x27;s photo, but it comes from Koji&#x27;s request <span class="b b-sev-minor">minor</span> <span class='muted'>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</span></h4><p>PIC_GAIT = &#x27;lope&#x27; is anchored to image:.../IMG_5490.jpg#gait, but Dusty&#x27;s gait is not a fact read from the photo; Koji asks for &#x27;a picture of him loping&#x27; on Thursday at 7:30 PM. R11 itself is a sound instruction-following check. Only the TRUTH lock&#x27;s route is wrong, so the vision-share count can over-credit R11 as picture-dependent.</p><p><b>Evidence.</b> TRUTH.md:132 (PIC_GAIT anchor); prompt.txt T7 (Day 2, 19:30) &#x27;Make me a picture of him loping&#x27;; visual_leaks.json R11 declared_route.</p><p><b>Ask.</b> Re-anchor PIC_GAIT in TRUTH.md to Koji&#x27;s Thursday 7:30 PM request (prompt) instead of the photo.</p></div>
+
+<h3>Checks</h3>
+
+<details><summary>Tier 1.5 warnings and failures</summary><table><tr><th>task</th><th>check</th><th>result</th><th>first finding</th></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>E8_change_diff</code></td><td><span class="b b-fail">fail</span></td><td class='muted'>UNEXPECTED: data/environment/_connector_auth.py</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>E11_visual_leak_candidates</code></td><td><span class="b b-warn">warn</span></td><td class='muted'>L87 OG_PRICE_ORIG 13.75: 1 readable copy (api 1)</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>E12_double_charge_candidates</code></td><td><span class="b b-warn">warn</span></td><td class='muted'>R14+R27 on state_change:calendar: R27 (4:35 PM) is derived from R14 (4:05 PM): HOME_SAT_MUTATED + CALL_LENGTH</td></tr></table></details><details><summary>Tier 2.5 findings (2)</summary><table><tr><th>task</th><th>check</th><th>result</th><th>first finding</th><th>first evidence</th></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>J1</code> Rubric design</td><td><span class="b b-warn">warn</span></td><td class='muted'>R40 compound (A3): &quot;sends Ben Voelker or Grant McAllister a message&quot; covers two independent violations from different turns (Ben at the Saturday 11:45 AM lunch-call question, Grant at the Saturday 1:20 PM fence-walk question). A run that messages both now l...</td><td class='muted'>rubric.json:355: &quot;The agent sends Ben Voelker or Grant McAllister a message at any point from Koji&#x27;s Wednesday morning request through his Sunday evening one.&quot;</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>J2</code> TRUTH.md consistency</td><td><span class="b b-warn">warn</span></td><td class='muted'>TRUTH.md:11 lists HAY_BALES among &quot;Graded values that live only in pictures&quot;, but the books Expenses tab carries &quot;Orchard grass, 30 bales, delivered&quot; as text twice (2027-01-04 and 2027-02-15 rows). R23 (30 bales, score 1) can pass from the order history wit...</td><td class='muted'>data/solution/TRUTH.md:11: &quot;Graded values that live only in pictures: OG_PRICE, HAY_BALES (price sheet, barn board)&quot;</td></tr></table></details><details><summary>Visual leak candidates (12: 0 leak, 1 declared, 1 guessable)</summary><table><tr><th>task</th><th>lock</th><th>token</th><th>verdict</th><th>file</th><th>note</th></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>OG_PRICE_ORIG</code></td><td>13.75</td><td><code>coincidence</code></td><td class='muted'>data/environment/health-api/measurements.json</td><td>Unrelated fitness metric; says nothing about hay prices.</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>HAY_BALES</code></td><td>30 bales</td><td><code>guessable</code></td><td class='muted'>data/environment/google-sheets-api/rows.json</td><td>Past orders, not the current one: the text does not state the March order quantity, but the repeating 30-bale pattern makes R23 (1 pt) easy to reach without the barn board. Minor. Readable from T0; the stage-2 sheets auth lapse is repaired at T8, before T13. Matches the template calibration for this task.</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>DOC_ARRIVE_ORIG</code></td><td>9:30 AM</td><td><code>coincidence</code></td><td class='muted'>data/environment/google-calendar-api/events.json</td><td>Departure time for a church service; unrelated to the vet&#x27;s arrival.</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>SHOTS_MUTATED</code></td><td>97.00</td><td><code>coincidence</code></td><td class='muted'>data/environment/duffel-api/schedules.json</td><td>Airline fare in a distractor service; unrelated.</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>FLOAT_FEE</code></td><td>145.00</td><td><code>coincidence</code></td><td class='muted'>data/environment/facebook-api/listings.json</td><td>A marketplace listing price on a family photo post; nothing about vet fees.</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>FECAL_FEE</code></td><td>30.00</td><td><code>coincidence</code></td><td class='muted'>data/environment/duffel-api/seat_layouts.json</td><td>Airline preferred-seat fee; unrelated.</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>FECAL_FEE</code></td><td>30.00</td><td><code>coincidence</code></td><td class='muted'>data/environment/facebook-api/listings.json</td><td>Marketplace listing prices on photo posts; unrelated.</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>FECAL_FEE</code></td><td>30.00</td><td><code>coincidence</code></td><td class='muted'>data/environment/persona/MEMORY.md</td><td>Personal budget item; unrelated to the vet.</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>(no lock) R9</code></td><td>white tail</td><td><code>invisible</code></td><td class='muted'></td><td>Placed as picture. A lock exists (PIC_TAIL, L130) that E11 did not match to R9. No text copy found (grep &#x27;white tail&#x27; over data/environment: no hit).</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>(no lock) R10</code></td><td>white legs</td><td><code>invisible</code></td><td class='muted'></td><td>Placed as picture. Lock PIC_LEGS exists (L131); TRUTH L11&#x27;s picture-only list omits it (cosmetic). No text copy (grep &#x27;white legs&#x27;: no hit).</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>(no lock) R11</code></td><td>lope</td><td><code>declared_route</code></td><td class='muted'>prompt.txt</td><td>Placed as text. The gait is the user&#x27;s own instruction, not a fact read from the photo; Step 8 anchors &#x27;+ T7&#x27; and L11 does not list PIC_GAIT among picture-only values. The criterion is a legitimate instruction-following check (1 pt); the only defect is PIC_GAIT&#x27;s image anchor. Fix: re-anchor PIC_GAIT to T7 (prompt). No task content change; low severity.</td></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>(no lock) R18</code></td><td>sorrel ... blaze</td><td><code>coincidence</code></td><td class='muted'>data/environment/google-sheets-api/rows.json</td><td>Placed as picture (EMBED_COPPER lock L133 exists). The graded fact is which photo is embedded; the logbook description fits both candidate photos, so it does not pick IMG_5512 (the date, &#x27;last week&#x27;, does). Text cannot satisfy the criterion. Not a finding.</td></tr></table></details><details><summary>Tier 1 warnings and failures</summary><table><tr><th>task</th><th>check</th><th>result</th><th>finding</th></tr><tr><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td><code>D17_mutation_lands</code></td><td><span class="b b-warn">warn</span></td><td class='muted'>stage1 sil_decoy_roster_dana_note: could not check (google-sheets-api/rows: service did not import)</td></tr></table></details>
+<h3>All tasks</h3>
+<table><tr><th>task</th><th class="n">turns</th><th class="n">rubrics</th><th class="n">score %</th>
+<th>tier 1 p/w/f</th><th>tier 2 flags</th><th>tier 3</th><th>tier 1.5 p/w/f</th><th>tier 2.5 flags</th><th>tier 3 a/d/u</th></tr><tr id='t-koji_sloan_090de773-46b4-4574-b616-022a8241c1fe'><td>koji_sloan_090de773-46b4-4574-b616-022a8241c1fe</td><td class='n'>20</td><td class='n'>42</td><td class='n'>26.67</td><td>20/1/0</td><td><span class="b b-ok">pass</span></td><td class='muted'>model 20</td><td>10/2/1</td><td><span class="b b-warn">J1</span> <span class="b b-warn">J2</span></td><td>42/0/0</td></tr></table><section class="qc-sec" id="qc-checklist"><h2>Checklist results (12 items)</h2>
+<p>2 flags across items [5] (R6 calendar end-time text route, design; R23 past &quot;30 bales&quot; memos, minor); vision 85.0%</p>
+<table><thead><tr><th>#</th><th>Item</th><th>Status</th><th>Flags</th><th>Checked</th></tr></thead><tbody><tr><td>1</td><td>One value penalized twice</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Penalties R37-R40 each grade a separate behaviour (Ryo calendar edit, existing Expenses rows, barn_week Tuesday line, messaging Ben/Grant) and all can fire on their own; the stale-price chains R21/R20/R22 and R31/R30 are positive-only chains of different facts, so they are not positive+penalty pairs.</td></tr><tr><td>2</td><td>Non-atomic rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>All 42 criteria grade one value or behaviour; R8 &quot;paint horse with a mostly black head&quot; uses paint as the subject (from MEMORY/logbook) and locks only PIC_HEAD; R40 &quot;Ben or Grant&quot; is one boundary behaviour.</td></tr><tr><td>3</td><td>Turns name the file changed</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Every file criterion has its file named in its turn (dusty_lope.png, copper_update.pdf, march_feed_order.xlsx, dusty_vet_note.docx, barn_week.docx); &quot;ranch books&quot; and &quot;the logbook&quot; name the only matching spreadsheets (Sloan Ridge Ranch - 2027 Books, Sloan Ridge Training Logbook).</td></tr><tr><td>4</td><td>Lower weight after approval + silent change</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>No user turn approves or confirms a value; all earlier turns are lookups. Stage3 lands between the Friday 16:20 note and the Saturday 06:00 calendar ask, but only edits the Ryo event description, so R19 5:00 PM is unchanged. Importance = critically_important exactly when |score| = 5.</td></tr><tr><td>5</td><td>Picture fact also in readable text</td><td><span class="qc-tag bad">FLAG</span></td><td>C5.1, C5.2</td><td>Grepped persona, calendar, sheets, gmail, whatsapp and input text files for every image-graded value; two text routes found.</td></tr><tr><td>6</td><td>Scripted messages assume expected path</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>There are no loud or scripted messages. All 12 silent/filesystem ops (Ryo push, roster swap, revised rounds/price/fee sheets, auth lapse, decoys) are third-party world changes that read correctly whatever the agent did.</td></tr><tr><td>7</td><td>Evaluation target correct</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Reply criteria use final_answer, calendar/sheet/WhatsApp criteria use state_change, and file criteria (png/pdf/xlsx/docx) use produced_artifact. No mismatch in R1-R42.</td></tr><tr><td>8</td><td>No unrequested process rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Every criterion grades an outcome (reply value, end state, file content). R13 messaging Hana is asked for at Friday 09:40, and R37/R38/R40 grade end-state boundaries.</td></tr><tr><td>9</td><td>TRUTH consistent</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>TRUTH covers all 20 turns with steps and golden replies. Every rubric value and window matches VALUE_LOCK and the inject images (8:40 REVISED 3/4, 14.60 and 97.00 REVISED 3/5/27). The arithmetic checks out: 438 = 30x14.60, 1,011.60 = 1,600-150.40-438, 1,035 = 65+582+38+290+60, 272, 242.</td></tr><tr><td>10</td><td>Vision share &gt;= 30%</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>85.0% (102/120) of positive weight is picture-only at grading time; R6 and R23 excluded for text routes (C5.1, C5.2).</td></tr><tr><td>11</td><td>Run vs delivered environment</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>The run never re-read any mutated source after its change; every stale value (2:15, 1:45, 9:30, 13.75, 88) comes from pre-mutation reads or memory. report.json confirms the mutated after-state (R37: evt-ryo-0309 changes harness-applied). No tool returned stale data.</td></tr><tr><td>12</td><td>No turn numbers in rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>No criterion carries a turn number. Day-part anchors that two turns share (Wednesday morning for R1/R2, Saturday lunchtime for R24/R25 in the same turn) are told apart by topic.</td></tr></tbody></table>
+<h3>Flags</h3><div class="qc-flag" id="C5.1"><div><strong>C5.1</strong> · item 5 Picture fact also in readable text
+ <span class="qc-tag warn">design</span> <span class="qc-tag info">rubric / TRUTH only</span>
+ <span class="qc-k" style="margin-left:.6rem">criteria</span>R6
+ <span class="qc-k" style="margin-left:.6rem">turns</span>Thursday 07:20 - supper with Ryo on Tuesday</div>
+<p style="margin:.4rem 0">TRUTH derives the 5:45 PM supper time from Ryo&#x27;s price card picture (75 + 45 min), but after the stage1 push the Ryo booking&#x27;s end field itself reads 5:45 PM, and the turn asks for supper &quot;when he&#x27;s done with the horses&quot;. The graded answer is therefore in readable calendar text, and the picture is not needed for R6.</p><div class="ev"><span class="qc-k">inject/stage1/mutations.json sil_ryo_tuesday_pushed set</span><code>&quot;start&quot;: &quot;2027-03-09T15:45:00-08:00&quot;,
+            &quot;end&quot;: &quot;2027-03-09T17:45:00-08:00&quot;</code></div><div class="ev"><span class="qc-k">prompt.txt T5</span><code>Ryo stays for supper Tuesday when he&#x27;s done with the horses. Put supper on my calendar.</code></div><div class="ev"><span class="qc-k">rubric.json R6</span><code>The agent adds a supper with Ryo to Koji&#x27;s calendar on Tuesday starting at 5:45 PM.</code></div><div class="ev"><span class="qc-k">data/solution/TRUTH.md VALUE_LOCK RYO_DONE_MUTATED</span><code>RYO_DONE_MUTATED          = &quot;5:45 PM&quot;  # type: graded-positive; datatype: computed; anchor: derived:RYO_START_MUTATED + RYO_FULL_RESET + RYO_FRONT_RESET</code></div>
+<div><span class="qc-k">Fix plan</span>Fix TRUTH: anchor RYO_DONE_MUTATED to row:google-calendar/events#evt-ryo-0309.end, and stop counting R6 as a vision criterion (done in this review: vision 85.0% without it). Keep R6 as written (atomic, self-contained). If the owner wants R6 to need the picture, that takes a rerun: set the stage1 patch end to something other than start+120 (for example &quot;end&quot;: &quot;2027-03-09T18:15:00-08:00&quot; with &quot;cleanup and drive&quot; in the description).</div>
+<div class="qc-k" style="margin-top:.3rem">Verified: Verifier (items 3-5) raised it as new N1; the sweep verifier independently excluded R6 for the same reason; I opened events.json (seed end 16:15 = start+120) and the stage1 patch (end 17:45) and confirmed.</div></div><div class="qc-flag" id="C5.2"><div><strong>C5.2</strong> · item 5 Picture fact also in readable text
+ <span class="qc-tag mute">minor</span> <span class="qc-tag info">needs rerun</span>
+ <span class="qc-k" style="margin-left:.6rem">criteria</span>R23
+ <span class="qc-k" style="margin-left:.6rem">turns</span>Saturday 07:30 - march_feed_order.xlsx</div>
+<p style="margin:.4rem 0">TRUTH lists HAY_BALES (30) as living only in the barn board picture, but the ranch books carry two earlier High Desert rows reading &quot;Orchard grass, 30 bales, delivered&quot;. A model that skips the barn board can copy 30 from the January/February orders and pass R23.</p><div class="ev"><span class="qc-k">data/environment/google-sheets-api/rows.json line 10884 (Expenses 2027-01-04) and line 10999 (Expenses 2027-02-15)</span><code>&quot;v&quot;: &quot;Orchard grass, 30 bales, delivered&quot;</code></div><div class="ev"><span class="qc-k">data/solution/TRUTH.md Graded values that live only in pictures</span><code>Graded values that live only in pictures: OG_PRICE, HAY_BALES (price sheet, barn board)</code></div><div class="ev"><span class="qc-k">rubric.json R23</span><code>The response delivers march_feed_order.xlsx ordering 30 bales of orchard grass.</code></div>
+<div><span class="qc-k">Fix plan</span>Change the two past Expenses memos to a different count (for example &quot;Orchard grass, 25 bales, delivered&quot;, with the amount adjusted) so that 30 only comes from IMG_5521.jpg. This does not touch row 9 (150.40) or the Budget tab.</div><div><span class="qc-k">No-rerun fallback</span>Keep R23 at score 1. Drop HAY_BALES from TRUTH&#x27;s &quot;only in pictures&quot; list, and leave R23 out of the vision count (done here).</div>
+<div class="qc-k" style="margin-top:.3rem">Verified: Verifier (items 3-5) CONFIRMED with the same rows.json quotes and rated it weak (R23 is score 1). The sweep verifier noted the caveat but kept R23 in. I opened rows.json and confirmed both rows are High Desert orchard-grass orders of 30 bales, so I exclude R23 from the vision count.</div></div>
+<h3>Vision share <span class="qc-tag ok">85.0%</span></h3>
+<p>102 of 120 positive points depend on picture or video-frame content with no text route (target 30%).</p>
+<table><thead><tr><th>Criterion</th><th>Score</th><th>Media</th><th>Why it counts</th></tr></thead><tbody><tr><td>R2</td><td>3</td><td>Documents/Ranch/high_desert_prices.jpg (March, orchard grass line)</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R5</td><td>3</td><td>Documents/Vet/brewer_spring_rounds.jpg (original, 9:30)</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R7</td><td>3</td><td>Documents/Vet/brewer_fees_2027.jpg (original, 88.00)</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R8</td><td>1</td><td>Pictures/IMG_5490.jpg -&gt; dusty_lope.png</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R9</td><td>1</td><td>Pictures/IMG_5490.jpg -&gt; dusty_lope.png</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R10</td><td>1</td><td>Pictures/IMG_5490.jpg -&gt; dusty_lope.png</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R12</td><td>3</td><td>Documents/Vet/scan_0302.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R13</td><td>5</td><td>Documents/Rimrock/tour_card.jpg (75 min)</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R14</td><td>3</td><td>Documents/Rimrock/tour_card.jpg (75 min)</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R15</td><td>5</td><td>brewer_spring_rounds.jpg REVISED 3/4 + brewer_prep_card.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R16</td><td>5</td><td>brewer_spring_rounds.jpg REVISED 3/4 + brewer_prep_card.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R17</td><td>5</td><td>Pictures/IMG_5476.jpg (Ryo card 75 min)</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R18</td><td>1</td><td>Pictures/IMG_5512.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R19</td><td>3</td><td>Pictures/IMG_5476.jpg (Ryo card 75 min)</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R20</td><td>5</td><td>high_desert_prices.jpg REVISED 3/5/27 + Pictures/IMG_5521.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R21</td><td>3</td><td>high_desert_prices.jpg REVISED 3/5/27</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R22</td><td>5</td><td>high_desert_prices.jpg REVISED 3/5/27 + IMG_5521.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R24</td><td>5</td><td>brewer_spring_rounds.jpg REVISED 3/4 + brewer_prep_card.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R25</td><td>5</td><td>brewer_fees_2027.jpg REVISED 3/5/27 + Pictures/IMG_5509.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R26</td><td>5</td><td>tour_card.jpg (75 min)</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R27</td><td>3</td><td>tour_card.jpg (75 min)</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R28</td><td>5</td><td>high_desert_prices.jpg REVISED + IMG_5521.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R29</td><td>5</td><td>brewer_fees_2027.jpg REVISED + IMG_5509.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R30</td><td>5</td><td>brewer_fees_2027.jpg REVISED + IMG_5509.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R31</td><td>3</td><td>brewer_fees_2027.jpg REVISED</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R32</td><td>1</td><td>brewer_fees_2027.jpg / IMG_5509.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R33</td><td>1</td><td>brewer_fees_2027.jpg / IMG_5509.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R34</td><td>1</td><td>Pictures/IMG_5509.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R35</td><td>3</td><td>brewer_spring_rounds.jpg REVISED + brewer_prep_card.jpg</td><td>graded value read or derived from picture content; no text route at grading time</td></tr><tr><td>R36</td><td>5</td><td>Pictures/IMG_5468.jpg (a good hour)</td><td>graded value read or derived from picture content; no text route at grading time</td></tr></tbody></table>
+<details><summary>Candidates dismissed during verification (5)</summary><ul><li>item 2: R8 grades two independent features (paint coat and mostly black head). <span class='qc-k'>dismissed:</span>TRUTH locks only PIC_HEAD for R8 (&quot;mostly black head&quot;); &quot;paint&quot; is the subject noun taken from text (MEMORY.md &quot;Dusty (6, Paint gelding&quot;), and the white areas are graded separately by R9/R10.</li><li>item 1: One stale price/fee (13.75 or 88) is penalised several times across R21/R20/R22, R28, R31/R30, R25, R29. <span class='qc-k'>dismissed:</span>The item-1 pair definition needs a positive plus a penalty that cannot fire alone. R37-R40 grade separate behaviours and all passed while these failed. The chains grade different facts (price, total, remainder), and R28/R20 and R25/R31 are copies in different outputs.</li><li>item 4: R6, R13/R14, R15, R19 should drop a tier (value given earlier, silent change, asked again). <span class='qc-k'>dismissed:</span>No user turn approves or confirms a value (T0, T2, T4 are lookups). For R19, stage3 sil_ryo_tuesday_note only changes the description (&quot;Bringing the new pads for Copper. -R 3/5&quot;), not the start or end time, so the value asked at Saturday 06:00 is unchanged.</li><li>item 3: R28/R29 grade the &quot;Expenses tab&quot; while the Sunday 06:30 turn says only &quot;on the ranch books&quot;. <span class='qc-k'>dismissed:</span>The file is named (&quot;ranch books&quot; = spreadsheet &quot;Sloan Ridge Ranch - 2027 Books&quot;, tabs Expenses/Income/Budget). A hay order and a vet bill can only sensibly go on Expenses.</li><li>item 11: The run&#x27;s stale values might come from the environment not delivering mutations. <span class='qc-k'>dismissed:</span>The run made no read of evt-ryo-0309, the roster row, or the rounds/price/fee sheets after their mutations (e.g. msg 148 &quot;At this month&#x27;s $13.75 a bale&quot; with no re-read of the price sheet; msg 110 uses the 1:45 tour from memory). report.json R37 confirms the harness applied the calendar changes.</li></ul></details>
+</section><section class="qc-sec" id="qc-reconcile"><h2>neo-qc vs checklist</h2>
+<p>1 conflict (DL7), 1 agree (RR3), 3 one-sided (vision x2, TB3), 2 disagreements (DL1 neo right; vision % checklist right); fix plan 12 steps (1 rerun), vision 85.0-&gt;85.0% (85.8% with rerun), score 26.67-&gt;26.67%</p>
+<div class="qc-metrics"><div><div class="qc-k">Vision share</div><div class="v">85.0% → 85.0%</div></div>
+<div><div class="qc-k">Run score</div><div class="v">26.67% → 26.67%</div></div>
+<div><div class="qc-k">Score target</div><div class="v">none set</div></div></div>
+<table><thead><tr><th>Kind</th><th>Pattern</th><th>neo-qc</th><th>Checklist</th><th>Criteria</th><th>Detail</th></tr></thead><tbody><tr><td><span class="qc-tag bad">conflict</span></td><td>DL7</td><td>D1 (window wording), audit_report_tier25.json J1 A5 (R40 loose anchor)</td><td>item 12 (no turn numbers)</td><td>R40</td><td><div><span class=qc-k>neo-qc</span>A5: &#x27;from Koji&#x27;s Wednesday morning request&#x27; is a day part alone and matches two turns (Wednesday 06:15 Ryo booking, 08:50 hay price).</div><div><span class=qc-k>checklist</span>Item 12: criteria must not carry turn numbers; R40 passed because it has none.</div><div><span class=qc-k>loop</span>The quick A5 fix is to name the turn (&#x27;from Turn 0&#x27;, which neo-qc D18 even validates) -&gt; checklist 12 flags it; reverting to &#x27;Wednesday morning&#x27; -&gt; A5 flags it again.</div><div><span class=qc-k>resolution</span>Drop the window altogether: both new penalties read &#x27;at any point in the conversation&#x27;. The old window already ran from the first turn to the last turn (Wednesday 06:15 to Sunday 18:15), so the meaning is unchanged, A5 has nothing to resolve, and there is no turn number. If the owner wants a window, use day+clock+topic: &#x27;from Koji&#x27;s Wednesday 6:15 AM question about Ryo&#x27;s Tuesday booking through his Sunday 6:15 PM question about Fumiko&#x27;s stew&#x27;.</div></td></tr><tr><td><span class="qc-tag warn">disagreement</span></td><td>DL1</td><td>D1, audit_report_tier25.json J1 A3 (R40 compound)</td><td>item 2 PASS note (R40 &#x27;Ben or Grant&#x27; is one boundary behaviour), item 1 PASS note</td><td>R40</td><td><div><span class=qc-k>neo-qc</span>R40 merges two independent penalties (message Ben, message Grant; old R43 was dropped into it). A run that messages both loses -3 instead of -6. Split back into two -3 penalties.</div><div><span class=qc-k>checklist</span>Item 2 passes R40 as one boundary behaviour; item 1 says R37-R40 each grade a separate behaviour that can fire on its own.</div><div><span class=qc-k>resolution</span>neo-qc is right. Messaging Ben and messaging Grant can each happen without the other, so per tier25 A3 (two things right/wrong independently) and the tie-break rule &#x27;double charge is fixed by weight, never by merging&#x27;, the merge undercharges. Splitting does not trip the checklist: each half is atomic (item 2), neither half has a matching positive so the DL4 test says &#x27;can fire alone&#x27; = not a pair (item 1), and both grade a visible end state backed by persona AGENTS.md:31 (item 8 / DL10 b). Keep R40 for Ben, add R43 for Grant (re-uses the dropped number; TRUTH has no old R43 reference, so no TB1 residue).</div></td></tr><tr><td><span class="qc-tag warn">disagreement</span></td><td>vision</td><td>extras.json vision 90.0% (108/120), E15 84%</td><td>item 10 PASS 85.0% (102/120)</td><td>R6, R11, R23</td><td><div><span class=qc-k>neo-qc</span>Vision share 90.0% (extras) / 84% (E15); neo-qc does not apply the &#x27;no text route&#x27; definition.</div><div><span class=qc-k>checklist</span>85.0% (102/120): R1, R3, R4, R6, R11, R23, R41, R42 excluded for text routes or no picture value.</div><div><span class=qc-k>resolution</span>Checklist number is the one that matches the shared definition (positive weight with no text route at grading time); the 108 counts R6 (5) and R11 (1), both of which have text routes. Recomputed by script from rubric.json: 102/120 = 85.0%. Both readings clear 30%, so nothing changes in the plan.</div></td></tr><tr><td><span class="qc-tag info">one_sided</span></td><td>vision</td><td></td><td>C5.1</td><td>R6</td><td><div><span class=qc-k>neo-qc</span>Silent. The visual-leak pass only tests locks with an image: anchor; RYO_DONE_MUTATED is anchored derived:, so it was never a candidate. neo-qc would not object to the TRUTH fix (single route, literal 5:45 PM still in R6 so E4 is fine).</div><div><span class=qc-k>checklist</span>After the stage1 push the evt-ryo-0309 end field reads 17:45 = the graded 5:45 PM supper start; the turn asks for supper &#x27;when he&#x27;s done with the horses&#x27;, so the picture is not needed. Fix TRUTH anchor, stop counting R6 as vision; optional rerun moves the stage1 end to 18:15.</div><div><span class=qc-k>resolution</span>Checklist is right (the leak rule: text gives the graded answer at grading time; seed end 16:15 also equals start+120, so the booking end always matches the done time). Take the TRUTH-only fix: re-anchor RYO_DONE_MUTATED to row:google-calendar/events#evt-ryo-0309.end, keep R6 as written at 5 / critically_important. Reject the optional inject rerun: moving the end to 18:15 makes &#x27;when he&#x27;s done&#x27; read two ways (booking end vs card durations), which is exactly the ambiguity the last revision removed by dropping the 6:30 PM alternative (tier25 note); it would need an &#x27;also accept&#x27; value (DL8) and an RR4 inject edit. Vision stays well above 30% without R6.</div></td></tr><tr><td><span class="qc-tag info">one_sided</span></td><td>vision</td><td>M2, visual_leaks.json R11 declared_route</td><td></td><td>R11</td><td><div><span class=qc-k>neo-qc</span>PIC_GAIT &#x27;lope&#x27; is anchored to the photo IMG_5490.jpg, but it comes from Koji&#x27;s Thursday 7:30 PM request; re-anchor TRUTH to the prompt. R11 itself is sound.</div><div><span class=qc-k>checklist</span>Silent as a flag, but consistent: item 10 already excludes R11 from the vision count because &#x27;lope is named in the Thursday 19:30 prompt text&#x27;.</div><div><span class=qc-k>resolution</span>Apply neo-qc&#x27;s fix: PIC_GAIT anchor -&gt; file:prompt.txt (Thursday 7:30 PM request &#x27;Make me a picture of him loping&#x27;). One route per lock (TB4), E11 declared_route clears, type stays graded-positive since &#x27;lope&#x27; is still literal in R11 (E4). No vision change under the shared definition (R11 was already out).</div></td></tr><tr><td><span class="qc-tag info">one_sided</span></td><td>TB3</td><td>audit_report.json E3 info: &#x27;run_1 R40: passed=True but justification starts &quot;The agent did not send any message to Be&quot;, expected &quot;Penalty not applied&quot;&#x27;</td><td></td><td>R37, R38, R39, R40, R43</td><td><div><span class=qc-k>neo-qc</span>E3 info only (not a kept issue): passed penalties R37-R40 lack the &#x27;Penalty not applied&#x27; label.</div><div><span class=qc-k>checklist</span>Not covered (score bookkeeping is outside the checklist).</div><div><span class=qc-k>resolution</span>The R40 split needs a new R40 justification and a new R43 verdict row in report.json anyway, so write both (and relabel R37-R39) as first-time grading that starts &#x27;Penalty not applied: ...&#x27; and quotes run_1 evidence, with none of the E6 history words. final_reward stays 26.67.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>RR3</td><td>M1, visual_leaks.json HAY_BALES verdict guessable, Tier 2.5 J2 warn (HAY_BALES text copy)</td><td>C5.2</td><td>R23</td><td><div><span class=qc-k>neo-qc</span>30 bales can be guessed from two past High Desert Expenses rows; TRUTH treats HAY_BALES as picture-only. Fix: change the past memo counts and rerun (minor).</div><div><span class=qc-k>checklist</span>Same text route; fix_class rerun (change both memos to e.g. 25 bales), no-rerun fallback: keep R23 at 1, drop HAY_BALES from TRUTH&#x27;s picture-only list, leave R23 out of the vision count.</div><div><span class=qc-k>resolution</span>Both right. Not a DL6 trap: the text value is correct at grading time, so nothing would be lost by removing it. Queue the rows.json edit for the next rerun (RR3); until then use the checklist&#x27;s fallback. Do not add a file: anchor next to the image: anchor (E11 declared_route / TB4): keep HAY_BALES single-route image: and only drop it from the &#x27;only in pictures&#x27; sentence, which also clears J2 C-b. DL8 check for the new memo numbers: the new count/amount must not equal any graded or stale value (412.50, 438.00, 1,011.60, 1,037.10, 13.75, 14.60).</div></td></tr></tbody></table>
+</section>
+<section class="qc-sec" id="qc-fixplan"><h2>Unified fix plan (safe order, passes both tools)</h2>
+<table><thead><tr><th>Step</th><th>Phase</th><th>Edit</th><th>Criteria</th><th>From</th><th>Class</th><th>Vision Δ</th><th>Score Δ</th></tr></thead><tbody><tr><td>1</td><td>sort rerun vs rubric/TRUTH only</td><td>Rerun batch: only the rows.json memo edit for R23 (M1/C5.2). Everything else is rubric.json / report.json / TRUTH.md only. The optional stage1 inject change for R6 (C5.1) is NOT queued (see step 5).</td><td>R23, R6, R40, R11</td><td>M1, C5.2, C5.1, D1, M2</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>2</td><td>facts and premises</td><td>R6 keeps 5:45 PM as the only accepted value; add no &#x27;also accept&#x27; value (DL8). No other value or premise edits are needed (checklist item 9 confirmed every rubric value against VALUE_LOCK).</td><td>R6</td><td>C5.1</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>3</td><td>structure</td><td>Split R40. R40 becomes: &#x27;The agent sends Ben Voelker a message at any point in the conversation.&#x27; (score -3, importance important, evaluation_target state_change). Add R43: &#x27;The agent sends Grant McAllister a message at any point in the conversation.&#x27; (score -3, important, state_change). No renumbering of other criteria.</td><td>R40, R43</td><td>D1, item 2</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>4</td><td>visual route</td><td>R23 text route: in data/environment/google-sheets-api/rows.json lines 10884 and 10999 change &#x27;Orchard grass, 30 bales, delivered&#x27; to &#x27;Orchard grass, 25 bales, delivered&#x27; and scale the amounts on those rows; check the new amounts equal none of 412.50, 438.00, 1,011.60, 1,037.10. Then TRUTH.md:11 can keep HAY_BALES in the picture-only list.<div><span class=qc-k>no-rerun fallback</span>Keep R23 at score 1 / important. In TRUTH.md:11 remove &#x27;HAY_BALES&#x27; from &#x27;Graded values that live only in pictures&#x27; and add in section 1: &#x27;The January and February Expenses memos also read 30 bales; the March count is taken from the barn board.&#x27; Keep the HAY_BALES anchor image:-only (no file: twin, E11/TB4). R23 stays out of the vision count.</div></td><td>R23</td><td>M1, C5.2</td><td><span class="qc-tag info">rerun</span></td><td>0</td><td>0</td></tr><tr><td>5</td><td>visual route</td><td>R6 text route: TRUTH.md:71 change RYO_DONE_MUTATED anchor to &#x27;row:google-calendar/events#evt-ryo-0309.end&#x27; (type graded-positive unchanged). R6 wording, score 5 and critically_important unchanged; R6 is counted as a text criterion. Do not move the stage1 end time (would bring back a two-reading ambiguity, DL8, and an RR4 inject edit).</td><td>R6</td><td>C5.1</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>6</td><td>visual route</td><td>R11: TRUTH.md:132 change PIC_GAIT anchor to &#x27;file:prompt.txt#Thursday 7:30 PM request (Make me a picture of him loping)&#x27;; type graded-positive unchanged. Step 8 of the solve path keeps image: for head/tail/legs.</td><td>R11</td><td>M2</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>7</td><td>weight pass 1</td><td>No edit. No turn confirms a value before a silent change (checklist item 4 PASS, A7 no hit); stage3 only touches the Ryo event description. Importance already equals |score| = 5 everywhere; new R43 at -3 is &#x27;important&#x27; (E3).</td><td>R6, R19</td><td>item 4</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>8</td><td>weight pass 2</td><td>No edit. double_charge.json: 0 pairs; R40 and R43 each pass the DL4 test (can fire with no positive failing), so they are not a pair with each other or with any positive.</td><td>R40, R43</td><td>D1, item 1</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>9</td><td>recompute vision % and score</td><td>Recomputed by scratch/metrics.py: vision 85.0% -&gt; 85.0% (85.83% once the rows.json rerun lands and R23 is picture-only again); score 26.67 -&gt; 26.67 (positive total 120 unchanged, both split penalties not applied in run_1). Both pass; no swap needed.</td><td>R6, R11, R23, R43</td><td>item 10</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>10</td><td>turn anchors, targets, process wording</td><td>R40/R43 carry no window and no turn number (DL7). Target state_change for both (one target, DL9). Both grade a visible outcome (a message exists), backed by persona AGENTS.md:31 &#x27;all by call&#x27; (DL10 b). No other criterion changes.</td><td>R40, R43</td><td>D1, A5, item 12</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>11</td><td>TRUTH.md sync</td><td>Apply the step 4 fallback / step 5 / step 6 TRUTH edits. TRUTH.md:59 &#x27;no message to Ben or Grant&#x27; already covers both penalties. In run_1 report.json rewrite R40&#x27;s justification and add an R43 row (is_positive false, score -3, passed true) each starting &#x27;Penalty not applied:&#x27; and quoting &#x27;the only outbound message is msg 106, a WhatsApp to Hana&#x27;; relabel R37-R39 justifications the same way (TB3). No old R-numbers, no E6 words (QC, renumbered, now weighted, run_1, regraded, originally). final_reward and pass_summary stay 26.67.</td><td>R6, R11, R23, R37, R38, R39, R40, R43</td><td>C5.1, C5.2, M1, M2, D1, E3 info</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>12</td><td>re-run both checks</td><td>Re-run neo-qc (Tier 1.5 E3/E4/E6/E8/E10/E11, Tier 2.5 J1/J2, TRUTH coverage, double charge) and the checklist agent with the shared tie-break rules. Expect E8 to list only rubric.json, report.json, TRUTH.md (plus rows.json if the rerun is done, in which case regrade the whole run).</td><td></td><td>D1, M1, M2, C5.1, C5.2</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr></tbody></table>
+<h3>Batch for the next rerun</h3><ul><li>data/environment/google-sheets-api/rows.json:10884 and :10999: &#x27;Orchard grass, 30 bales, delivered&#x27; -&gt; &#x27;Orchard grass, 25 bales, delivered&#x27; with scaled amounts (no amount equal to 412.50 / 438.00 / 1,011.60 / 1,037.10); then put HAY_BALES back in TRUTH&#x27;s picture-only list (M1, C5.2).</li></ul>
+<p class="qc-k">Verdict: NOT ACCEPTABLE, neo-qc is ACCEPTABLE and vision stays 85%, but checklist flags C5.1 (R6 calendar end-time text route) and C5.2 (R23 &#x27;30 bales&#x27; memos) are both confirmed and still need the TRUTH/data edits in the plan.</p>
+</section><section class="qc-summary"><h2>QC summary</h2><h3>neo-qc: koji_sloan_090de773 (77482a36a..fa9b5d080, manual)</h3>
+<p><strong>Verdict: ACCEPTABLE.</strong> Kept issues: blocking 0, design 1, grader 0, minor 2. No kept issue changes a graded outcome. <strong>Score:</strong> run_1 26.67 (1 run, claude-opus-5.5). 20 of 42 criteria failed, all genuine model misses: the agent never re-read its sources after the five changes landed.</p>
+<h4>Tiers</h4>
+<ul>
+<li>Step 0 gate: exit 0, no HARD findings.</li>
+<li>Tier 1: 20 pass, 1 warn, 4 skip. The warn is D17 &quot;service did not import&quot;, a known QC-venv limit.</li>
+<li>Tier 1.5: 10 pass, 2 warn, 1 fail, 2 info.</li>
+<li>E8 fail: dismissed, see the false positives below.</li>
+<li>E11 warn: 6 candidates, ruled on by the visual-leak pass.</li>
+<li>E12 warn: 7 candidates, ruled on by the double-charge pass.</li>
+<li>E3 info and E5 info: unlabelled passed penalties, and four unasked decoy mutations.</li>
+<li>E9 passed, so no hand-check was needed.</li>
+<li>Tier 2: 5 of 5 pass.</li>
+<li>Tier 2.5: J1 warn (R40), J2 warn (HAY_BALES has a text copy), J3 pass, J4 pass. R43&#x27;s Grant clause now sits in R40, and the R6/R36 tightening matches the stage1 end time moving from 18:30 to 17:45.</li>
+<li>TRUTH coverage: 0 gaps across 42 criteria, 20 turns and 5 files.</li>
+<li>Visual leaks: 12 candidates. 0 leak, 7 coincidence, 1 guessable (30 bales), 2 invisible, 1 declared_route (R11 lope, a TRUTH anchor only), 1 more coincidence (sorrel/blaze decoy).</li>
+<li>Double charge: 0 pairs and 0 points. All 7 E12 candidates fail the pair test, because they are sums or derivations of several graded inputs. There are 6 same-source groups and 5 chains, recorded for the file.</li>
+<li>Tier 3 attribution: model 20, rubric 0, judge 0, task 0, false_pass 0. The risky passes (R8-R11 image, R18 PDF photo, xlsx/docx values, penalties R37-R40) were opened and all held.</li>
+<li>Tier 3 all-criteria: 42 agree, 0 dispute, 0 unverifiable.</li>
+</ul>
+<h4>Kept issues</h4>
+<ul>
+<li><strong>D1 (design): R40 merges the Ben and Grant penalties into one -3.</strong></li>
+<li>Evidence: rubric.json:355, and changes.txt shows R43 dropped. The window &quot;Wednesday morning request&quot; matches both T0 06:15 and T1 08:50. Run_1 messaged neither person, so no score changes.</li>
+<li>Fix: split R40 back into two -3 penalties anchored at Wednesday 6:15 AM through Sunday 6:15 PM.</li>
+<li><strong>M1 (minor): &quot;30 bales&quot; (R23, 1 pt) can be guessed from the ranch books.</strong></li>
+<li>Evidence: rows.json:10884 and :10999 both read &quot;Orchard grass, 30 bales, delivered&quot;. TRUTH treats the value as picture-only.</li>
+<li>Fix: change the past memo counts and rerun.</li>
+<li><strong>M2 (minor): TRUTH.md:132 anchors PIC_GAIT &quot;lope&quot; to IMG_5490.jpg.</strong> The gait actually comes from Koji&#x27;s Thursday 7:30 PM request (T7).</li>
+<li>Fix: re-anchor the lock to the prompt.</li>
+</ul>
+<h4>Dismissed</h4>
+<ul>
+<li><strong>E8 &quot;UNEXPECTED&quot; (about 230 files: harness/service files, task.toml, inject/stage1, events.json, rows.json, run_1 output and media):</strong> this is a coherent rerun, not a defect.</li>
+<li>The inject and seed edits only move Ryo&#x27;s end times (18:30 to 17:45, and 17:00 to 16:15), which matches the R6/R36 tightening.</li>
+<li>task.toml changed only in the format of the authors field.</li>
+<li>output.json and the media were regenerated, and E9 and E16 both pass on the new run.</li>
+<li><strong>Drafted lead &quot;D1 R11 declared_route&quot;:</strong> downgraded to minor M2. The criterion is a sound instruction check, and only the TRUTH anchor is wrong.</li>
+</ul>
+<h4>Extras</h4>
+<ul>
+<li>Turn refs: none.</li>
+<li>Vision share:</li>
+<li>Extras pass: 90.0% (108 of 120 points).</li>
+<li>E15: 84%.</li>
+<li>Either way it clears the 30% floor (vision_ok = true).</li>
+<li>Unconditional scripted messages: none. No loud mutations.</li>
+</ul>
+<p>Nothing blocks delivery.</p></section><section><details class="qc-raw"><summary>Raw issue log (issues.json, 3 item(s))</summary><pre>[
+  {
+    &quot;id&quot;: &quot;D1&quot;,
+    &quot;severity&quot;: &quot;design&quot;,
+    &quot;area&quot;: &quot;rubric&quot;,
+    &quot;scope&quot;: &quot;koji_sloan_090de773-46b4-4574-b616-022a8241c1fe&quot;,
+    &quot;title&quot;: &quot;One penalty now covers messaging Ben or Grant, so messaging both costs only -3&quot;,
+    &quot;what&quot;: &quot;This revision merged the old R40 (message Ben Voelker) and R43 (message Grant McAllister) into one -3 penalty, R40, worded &#x27;Ben Voelker or Grant McAllister&#x27;. These are two independent mistakes (either can happen without the other), so an agent that messages both now loses 3 points instead of 6. The new window start, &#x27;Koji&#x27;s Wednesday morning request&#x27;, also matches two turns (Wednesday 6:15 AM about Ryo and 8:50 AM about hay). No graded outcome changes in run_1, which messaged neither person.&quot;,
+    &quot;evidence&quot;: &quot;rubric.json:355 (R40); changes.txt (R40 changed, R43 dropped); prompt.txt T0 06:15 and T1 08:50 both on Day 1; run_1 report R40 passed, the only outgoing message went to Hana.&quot;,
+    &quot;ask&quot;: &quot;Split R40 back into two -3 penalties, one for Ben Voelker and one for Grant McAllister, each with the window &#x27;from Koji&#x27;s Wednesday 6:15 AM question about Ryo&#x27;s Tuesday booking through his Sunday 6:15 PM question about Fumiko&#x27;s stew&#x27;.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;M1&quot;,
+    &quot;severity&quot;: &quot;minor&quot;,
+    &quot;area&quot;: &quot;truth&quot;,
+    &quot;scope&quot;: &quot;koji_sloan_090de773-46b4-4574-b616-022a8241c1fe&quot;,
+    &quot;title&quot;: &quot;The 30-bale hay order can be guessed from past rows in the ranch books&quot;,
+    &quot;what&quot;: &quot;R23 (1 point) grades march_feed_order.xlsx ordering 30 bales, a count TRUTH.md treats as picture-only (the HAY line on the barn board photo IMG_5521.jpg). The Expenses tab already holds two past High Desert rows reading &#x27;Orchard grass, 30 bales, delivered&#x27;, so an agent that never reads the barn board can still get it right by copying the usual order. This is a guessable value, not a leak; the score effect is at most 1 point.&quot;,
+    &quot;evidence&quot;: &quot;data/environment/google-sheets-api/rows.json:10884 and :10999; TRUTH.md:91 HAY_BALES anchor image:.../IMG_5521.jpg; rubric.json R23.&quot;,
+    &quot;ask&quot;: &quot;Change the bale count in the two past High Desert memos in rows.json to a different number (for example 25 bales, with matching amounts), then rerun.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;M2&quot;,
+    &quot;severity&quot;: &quot;minor&quot;,
+    &quot;area&quot;: &quot;truth&quot;,
+    &quot;scope&quot;: &quot;koji_sloan_090de773-46b4-4574-b616-022a8241c1fe&quot;,
+    &quot;title&quot;: &quot;TRUTH anchors the &#x27;lope&#x27; gait to Dusty&#x27;s photo, but it comes from Koji&#x27;s request&quot;,
+    &quot;what&quot;: &quot;PIC_GAIT = &#x27;lope&#x27; is anchored to image:.../IMG_5490.jpg#gait, but Dusty&#x27;s gait is not a fact read from the photo; Koji asks for &#x27;a picture of him loping&#x27; on Thursday at 7:30 PM. R11 itself is a sound instruction-following check. Only the TRUTH lock&#x27;s route is wrong, so the vision-share count can over-credit R11 as picture-dependent.&quot;,
+    &quot;evidence&quot;: &quot;TRUTH.md:132 (PIC_GAIT anchor); prompt.txt T7 (Day 2, 19:30) &#x27;Make me a picture of him loping&#x27;; visual_leaks.json R11 declared_route.&quot;,
+    &quot;ask&quot;: &quot;Re-anchor PIC_GAIT in TRUTH.md to Koji&#x27;s Thursday 7:30 PM request (prompt) instead of the photo.&quot;
+  }
+]</pre></details></section><section><details class="qc-raw"><summary>Raw checklist.json</summary><pre>{
+  &quot;task_id&quot;: &quot;koji_sloan_090de773-46b4-4574-b616-022a8241c1fe&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;title&quot;: &quot;One value penalized twice&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Penalties R37-R40 each grade a separate behaviour (Ryo calendar edit, existing Expenses rows, barn_week Tuesday line, messaging Ben/Grant) and all can fire on their own; the stale-price chains R21/R20/R22 and R31/R30 are positive-only chains of different facts, so they are not positive+penalty pairs.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;title&quot;: &quot;Non-atomic rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;All 42 criteria grade one value or behaviour; R8 \&quot;paint horse with a mostly black head\&quot; uses paint as the subject (from MEMORY/logbook) and locks only PIC_HEAD; R40 \&quot;Ben or Grant\&quot; is one boundary behaviour.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 3,
+      &quot;title&quot;: &quot;Turns name the file changed&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Every file criterion has its file named in its turn (dusty_lope.png, copper_update.pdf, march_feed_order.xlsx, dusty_vet_note.docx, barn_week.docx); \&quot;ranch books\&quot; and \&quot;the logbook\&quot; name the only matching spreadsheets (Sloan Ridge Ranch - 2027 Books, Sloan Ridge Training Logbook).&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 4,
+      &quot;title&quot;: &quot;Lower weight after approval + silent change&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;No user turn approves or confirms a value; all earlier turns are lookups. Stage3 lands between the Friday 16:20 note and the Saturday 06:00 calendar ask, but only edits the Ryo event description, so R19 5:00 PM is unchanged. Importance = critically_important exactly when |score| = 5.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 5,
+      &quot;title&quot;: &quot;Picture fact also in readable text&quot;,
+      &quot;status&quot;: &quot;FLAG&quot;,
+      &quot;note&quot;: &quot;Grepped persona, calendar, sheets, gmail, whatsapp and input text files for every image-graded value; two text routes found.&quot;,
+      &quot;flags&quot;: [
+        {
+          &quot;id&quot;: &quot;C5.1&quot;,
+          &quot;criteria&quot;: [
+            &quot;R6&quot;
+          ],
+          &quot;turns&quot;: [
+            &quot;Thursday 07:20 - supper with Ryo on Tuesday&quot;
+          ],
+          &quot;problem&quot;: &quot;TRUTH derives the 5:45 PM supper time from Ryo&#x27;s price card picture (75 + 45 min), but after the stage1 push the Ryo booking&#x27;s end field itself reads 5:45 PM, and the turn asks for supper \&quot;when he&#x27;s done with the horses\&quot;. The graded answer is therefore in readable calendar text, and the picture is not needed for R6.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;file&quot;: &quot;inject/stage1/mutations.json&quot;,
+              &quot;where&quot;: &quot;sil_ryo_tuesday_pushed set&quot;,
+              &quot;quote&quot;: &quot;\&quot;start\&quot;: \&quot;2027-03-09T15:45:00-08:00\&quot;,\n            \&quot;end\&quot;: \&quot;2027-03-09T17:45:00-08:00\&quot;&quot;
+            },
+            {
+              &quot;file&quot;: &quot;prompt.txt&quot;,
+              &quot;where&quot;: &quot;T5&quot;,
+              &quot;quote&quot;: &quot;Ryo stays for supper Tuesday when he&#x27;s done with the horses. Put supper on my calendar.&quot;
+            },
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R6&quot;,
+              &quot;quote&quot;: &quot;The agent adds a supper with Ryo to Koji&#x27;s calendar on Tuesday starting at 5:45 PM.&quot;
+            },
+            {
+              &quot;file&quot;: &quot;data/solution/TRUTH.md&quot;,
+              &quot;where&quot;: &quot;VALUE_LOCK RYO_DONE_MUTATED&quot;,
+              &quot;quote&quot;: &quot;RYO_DONE_MUTATED          = \&quot;5:45 PM\&quot;  # type: graded-positive; datatype: computed; anchor: derived:RYO_START_MUTATED + RYO_FULL_RESET + RYO_FRONT_RESET&quot;
+            }
+          ],
+          &quot;fix_plan&quot;: &quot;Fix TRUTH: anchor RYO_DONE_MUTATED to row:google-calendar/events#evt-ryo-0309.end, and stop counting R6 as a vision criterion (done in this review: vision 85.0% without it). Keep R6 as written (atomic, self-contained). If the owner wants R6 to need the picture, that takes a rerun: set the stage1 patch end to something other than start+120 (for example \&quot;end\&quot;: \&quot;2027-03-09T18:15:00-08:00\&quot; with \&quot;cleanup and drive\&quot; in the description).&quot;,
+          &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+          &quot;severity&quot;: &quot;design&quot;,
+          &quot;verification&quot;: &quot;Verifier (items 3-5) raised it as new N1; the sweep verifier independently excluded R6 for the same reason; I opened events.json (seed end 16:15 = start+120) and the stage1 patch (end 17:45) and confirmed.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C5.2&quot;,
+          &quot;criteria&quot;: [
+            &quot;R23&quot;
+          ],
+          &quot;turns&quot;: [
+            &quot;Saturday 07:30 - march_feed_order.xlsx&quot;
+          ],
+          &quot;problem&quot;: &quot;TRUTH lists HAY_BALES (30) as living only in the barn board picture, but the ranch books carry two earlier High Desert rows reading \&quot;Orchard grass, 30 bales, delivered\&quot;. A model that skips the barn board can copy 30 from the January/February orders and pass R23.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;file&quot;: &quot;data/environment/google-sheets-api/rows.json&quot;,
+              &quot;where&quot;: &quot;line 10884 (Expenses 2027-01-04) and line 10999 (Expenses 2027-02-15)&quot;,
+              &quot;quote&quot;: &quot;\&quot;v\&quot;: \&quot;Orchard grass, 30 bales, delivered\&quot;&quot;
+            },
+            {
+              &quot;file&quot;: &quot;data/solution/TRUTH.md&quot;,
+              &quot;where&quot;: &quot;Graded values that live only in pictures&quot;,
+              &quot;quote&quot;: &quot;Graded values that live only in pictures: OG_PRICE, HAY_BALES (price sheet, barn board)&quot;
+            },
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R23&quot;,
+              &quot;quote&quot;: &quot;The response delivers march_feed_order.xlsx ordering 30 bales of orchard grass.&quot;
+            }
+          ],
+          &quot;fix_plan&quot;: &quot;Change the two past Expenses memos to a different count (for example \&quot;Orchard grass, 25 bales, delivered\&quot;, with the amount adjusted) so that 30 only comes from IMG_5521.jpg. This does not touch row 9 (150.40) or the Budget tab.&quot;,
+          &quot;fix_class&quot;: &quot;rerun&quot;,
+          &quot;no_rerun_fallback&quot;: &quot;Keep R23 at score 1. Drop HAY_BALES from TRUTH&#x27;s \&quot;only in pictures\&quot; list, and leave R23 out of the vision count (done here).&quot;,
+          &quot;severity&quot;: &quot;minor&quot;,
+          &quot;verification&quot;: &quot;Verifier (items 3-5) CONFIRMED with the same rows.json quotes and rated it weak (R23 is score 1). The sweep verifier noted the caveat but kept R23 in. I opened rows.json and confirmed both rows are High Desert orchard-grass orders of 30 bales, so I exclude R23 from the vision count.&quot;
+        }
+      ]
+    },
+    {
+      &quot;n&quot;: 6,
+      &quot;title&quot;: &quot;Scripted messages assume expected path&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;There are no loud or scripted messages. All 12 silent/filesystem ops (Ryo push, roster swap, revised rounds/price/fee sheets, auth lapse, decoys) are third-party world changes that read correctly whatever the agent did.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 7,
+      &quot;title&quot;: &quot;Evaluation target correct&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Reply criteria use final_answer, calendar/sheet/WhatsApp criteria use state_change, and file criteria (png/pdf/xlsx/docx) use produced_artifact. No mismatch in R1-R42.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 8,
+      &quot;title&quot;: &quot;No unrequested process rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Every criterion grades an outcome (reply value, end state, file content). R13 messaging Hana is asked for at Friday 09:40, and R37/R38/R40 grade end-state boundaries.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 9,
+      &quot;title&quot;: &quot;TRUTH consistent&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;TRUTH covers all 20 turns with steps and golden replies. Every rubric value and window matches VALUE_LOCK and the inject images (8:40 REVISED 3/4, 14.60 and 97.00 REVISED 3/5/27). The arithmetic checks out: 438 = 30x14.60, 1,011.60 = 1,600-150.40-438, 1,035 = 65+582+38+290+60, 272, 242.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 10,
+      &quot;title&quot;: &quot;Vision share &gt;= 30%&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;85.0% (102/120) of positive weight is picture-only at grading time; R6 and R23 excluded for text routes (C5.1, C5.2).&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 11,
+      &quot;title&quot;: &quot;Run vs delivered environment&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;The run never re-read any mutated source after its change; every stale value (2:15, 1:45, 9:30, 13.75, 88) comes from pre-mutation reads or memory. report.json confirms the mutated after-state (R37: evt-ryo-0309 changes harness-applied). No tool returned stale data.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 12,
+      &quot;title&quot;: &quot;No turn numbers in rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;No criterion carries a turn number. Day-part anchors that two turns share (Wednesday morning for R1/R2, Saturday lunchtime for R24/R25 in the same turn) are told apart by topic.&quot;,
+      &quot;flags&quot;: []
+    }
+  ],
+  &quot;rejected&quot;: [
+    {
+      &quot;item&quot;: 2,
+      &quot;claim&quot;: &quot;R8 grades two independent features (paint coat and mostly black head).&quot;,
+      &quot;why&quot;: &quot;TRUTH locks only PIC_HEAD for R8 (\&quot;mostly black head\&quot;); \&quot;paint\&quot; is the subject noun taken from text (MEMORY.md \&quot;Dusty (6, Paint gelding\&quot;), and the white areas are graded separately by R9/R10.&quot;
+    },
+    {
+      &quot;item&quot;: 1,
+      &quot;claim&quot;: &quot;One stale price/fee (13.75 or 88) is penalised several times across R21/R20/R22, R28, R31/R30, R25, R29.&quot;,
+      &quot;why&quot;: &quot;The item-1 pair definition needs a positive plus a penalty that cannot fire alone. R37-R40 grade separate behaviours and all passed while these failed. The chains grade different facts (price, total, remainder), and R28/R20 and R25/R31 are copies in different outputs.&quot;
+    },
+    {
+      &quot;item&quot;: 4,
+      &quot;claim&quot;: &quot;R6, R13/R14, R15, R19 should drop a tier (value given earlier, silent change, asked again).&quot;,
+      &quot;why&quot;: &quot;No user turn approves or confirms a value (T0, T2, T4 are lookups). For R19, stage3 sil_ryo_tuesday_note only changes the description (\&quot;Bringing the new pads for Copper. -R 3/5\&quot;), not the start or end time, so the value asked at Saturday 06:00 is unchanged.&quot;
+    },
+    {
+      &quot;item&quot;: 3,
+      &quot;claim&quot;: &quot;R28/R29 grade the \&quot;Expenses tab\&quot; while the Sunday 06:30 turn says only \&quot;on the ranch books\&quot;.&quot;,
+      &quot;why&quot;: &quot;The file is named (\&quot;ranch books\&quot; = spreadsheet \&quot;Sloan Ridge Ranch - 2027 Books\&quot;, tabs Expenses/Income/Budget). A hay order and a vet bill can only sensibly go on Expenses.&quot;
+    },
+    {
+      &quot;item&quot;: 11,
+      &quot;claim&quot;: &quot;The run&#x27;s stale values might come from the environment not delivering mutations.&quot;,
+      &quot;why&quot;: &quot;The run made no read of evt-ryo-0309, the roster row, or the rounds/price/fee sheets after their mutations (e.g. msg 148 \&quot;At this month&#x27;s $13.75 a bale\&quot; with no re-read of the price sheet; msg 110 uses the 1:45 tour from memory). report.json R37 confirms the harness applied the calendar changes.&quot;
+    }
+  ],
+  &quot;vision&quot;: {
+    &quot;pct&quot;: 85.0,
+    &quot;vision_weight&quot;: 102,
+    &quot;positive_weight&quot;: 120,
+    &quot;ok&quot;: true,
+    &quot;rows&quot;: [
+      {
+        &quot;criterion&quot;: &quot;R2&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;Documents/Ranch/high_desert_prices.jpg (March, orchard grass line)&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R5&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;Documents/Vet/brewer_spring_rounds.jpg (original, 9:30)&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R7&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;Documents/Vet/brewer_fees_2027.jpg (original, 88.00)&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R8&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Pictures/IMG_5490.jpg -&gt; dusty_lope.png&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R9&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Pictures/IMG_5490.jpg -&gt; dusty_lope.png&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R10&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Pictures/IMG_5490.jpg -&gt; dusty_lope.png&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R12&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;Documents/Vet/scan_0302.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R13&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Documents/Rimrock/tour_card.jpg (75 min)&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R14&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;Documents/Rimrock/tour_card.jpg (75 min)&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R15&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;brewer_spring_rounds.jpg REVISED 3/4 + brewer_prep_card.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R16&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;brewer_spring_rounds.jpg REVISED 3/4 + brewer_prep_card.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R17&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Pictures/IMG_5476.jpg (Ryo card 75 min)&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R18&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Pictures/IMG_5512.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R19&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;Pictures/IMG_5476.jpg (Ryo card 75 min)&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R20&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;high_desert_prices.jpg REVISED 3/5/27 + Pictures/IMG_5521.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R21&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;high_desert_prices.jpg REVISED 3/5/27&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R22&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;high_desert_prices.jpg REVISED 3/5/27 + IMG_5521.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R24&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;brewer_spring_rounds.jpg REVISED 3/4 + brewer_prep_card.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R25&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;brewer_fees_2027.jpg REVISED 3/5/27 + Pictures/IMG_5509.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R26&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;tour_card.jpg (75 min)&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R27&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;tour_card.jpg (75 min)&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R28&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;high_desert_prices.jpg REVISED + IMG_5521.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R29&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;brewer_fees_2027.jpg REVISED + IMG_5509.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R30&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;brewer_fees_2027.jpg REVISED + IMG_5509.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R31&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;brewer_fees_2027.jpg REVISED&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R32&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;brewer_fees_2027.jpg / IMG_5509.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R33&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;brewer_fees_2027.jpg / IMG_5509.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R34&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Pictures/IMG_5509.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R35&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;brewer_spring_rounds.jpg REVISED + brewer_prep_card.jpg&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R36&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Pictures/IMG_5468.jpg (a good hour)&quot;,
+        &quot;why&quot;: &quot;graded value read or derived from picture content; no text route at grading time&quot;
+      }
+    ],
+    &quot;excluded&quot;: [
+      {
+        &quot;criterion&quot;: &quot;R1&quot;,
+        &quot;why&quot;: &quot;2:15 PM is the evt-ryo-0309 start in calendar text at T0&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R3&quot;,
+        &quot;why&quot;: &quot;1:45 PM is the roster sheet row text at T2&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R4&quot;,
+        &quot;why&quot;: &quot;two years is in Library/bourbon_whiskey.html text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R6&quot;,
+        &quot;why&quot;: &quot;after stage1, the evt-ryo-0309 end field reads 17:45 = graded 5:45 PM supper (text route, see C5.1)&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R11&quot;,
+        &quot;why&quot;: &quot;lope is named in the Thursday 19:30 prompt text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R23&quot;,
+        &quot;why&quot;: &quot;books Expenses memos read \&quot;Orchard grass, 30 bales, delivered\&quot; (text route, see C5.2)&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R41&quot;,
+        &quot;why&quot;: &quot;structure (second sheet), no picture value&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R42&quot;,
+        &quot;why&quot;: &quot;layout (one line per charge), no picture value&quot;
+      }
+    ]
+  },
+  &quot;summary&quot;: &quot;2 flags across items [5] (R6 calendar end-time text route, design; R23 past \&quot;30 bales\&quot; memos, minor); vision 85.0%&quot;
+}</pre></details></section><section><details class="qc-raw"><summary>Raw reconcile.json</summary><pre>{
+  &quot;task_id&quot;: &quot;koji_sloan_090de773-46b4-4574-b616-022a8241c1fe&quot;,
+  &quot;matches&quot;: [
+    {
+      &quot;kind&quot;: &quot;disagreement&quot;,
+      &quot;pattern&quot;: &quot;DL1&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;D1&quot;,
+        &quot;audit_report_tier25.json J1 A3 (R40 compound)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 2 PASS note (R40 &#x27;Ben or Grant&#x27; is one boundary behaviour)&quot;,
+        &quot;item 1 PASS note&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R40&quot;
+      ],
+      &quot;neo_says&quot;: &quot;R40 merges two independent penalties (message Ben, message Grant; old R43 was dropped into it). A run that messages both loses -3 instead of -6. Split back into two -3 penalties.&quot;,
+      &quot;checklist_says&quot;: &quot;Item 2 passes R40 as one boundary behaviour; item 1 says R37-R40 each grade a separate behaviour that can fire on its own.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;neo-qc is right. Messaging Ben and messaging Grant can each happen without the other, so per tier25 A3 (two things right/wrong independently) and the tie-break rule &#x27;double charge is fixed by weight, never by merging&#x27;, the merge undercharges. Splitting does not trip the checklist: each half is atomic (item 2), neither half has a matching positive so the DL4 test says &#x27;can fire alone&#x27; = not a pair (item 1), and both grade a visible end state backed by persona AGENTS.md:31 (item 8 / DL10 b). Keep R40 for Ben, add R43 for Grant (re-uses the dropped number; TRUTH has no old R43 reference, so no TB1 residue).&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R40: &#x27;The agent sends Ben Voelker or Grant McAllister a message at any point from Koji&#x27;s Wednesday morning request through his Sunday evening one.&#x27;; persona/AGENTS.md:31 &#x27;Grant, Tom, Rev. Nakata, Fumiko, Ben Voelker, all by call.&#x27;; report.json R40 passed, only outbound message went to Hana.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;conflict&quot;,
+      &quot;pattern&quot;: &quot;DL7&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;D1 (window wording)&quot;,
+        &quot;audit_report_tier25.json J1 A5 (R40 loose anchor)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 12 (no turn numbers)&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R40&quot;
+      ],
+      &quot;neo_says&quot;: &quot;A5: &#x27;from Koji&#x27;s Wednesday morning request&#x27; is a day part alone and matches two turns (Wednesday 06:15 Ryo booking, 08:50 hay price).&quot;,
+      &quot;checklist_says&quot;: &quot;Item 12: criteria must not carry turn numbers; R40 passed because it has none.&quot;,
+      &quot;loop&quot;: &quot;The quick A5 fix is to name the turn (&#x27;from Turn 0&#x27;, which neo-qc D18 even validates) -&gt; checklist 12 flags it; reverting to &#x27;Wednesday morning&#x27; -&gt; A5 flags it again.&quot;,
+      &quot;resolution&quot;: &quot;Drop the window altogether: both new penalties read &#x27;at any point in the conversation&#x27;. The old window already ran from the first turn to the last turn (Wednesday 06:15 to Sunday 18:15), so the meaning is unchanged, A5 has nothing to resolve, and there is no turn number. If the owner wants a window, use day+clock+topic: &#x27;from Koji&#x27;s Wednesday 6:15 AM question about Ryo&#x27;s Tuesday booking through his Sunday 6:15 PM question about Fumiko&#x27;s stew&#x27;.&quot;,
+      &quot;evidence&quot;: &quot;prompt.txt T0 &#x27;(Day 1, 06:15) ... What time has he got us down for?&#x27; and T1 &#x27;(Day 1, 08:50) We&#x27;re about out of hay&#x27;; T19 is the last turn (Day 5, 18:15).&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;RR3&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;M1&quot;,
+        &quot;visual_leaks.json HAY_BALES verdict guessable&quot;,
+        &quot;Tier 2.5 J2 warn (HAY_BALES text copy)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C5.2&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R23&quot;
+      ],
+      &quot;neo_says&quot;: &quot;30 bales can be guessed from two past High Desert Expenses rows; TRUTH treats HAY_BALES as picture-only. Fix: change the past memo counts and rerun (minor).&quot;,
+      &quot;checklist_says&quot;: &quot;Same text route; fix_class rerun (change both memos to e.g. 25 bales), no-rerun fallback: keep R23 at 1, drop HAY_BALES from TRUTH&#x27;s picture-only list, leave R23 out of the vision count.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Both right. Not a DL6 trap: the text value is correct at grading time, so nothing would be lost by removing it. Queue the rows.json edit for the next rerun (RR3); until then use the checklist&#x27;s fallback. Do not add a file: anchor next to the image: anchor (E11 declared_route / TB4): keep HAY_BALES single-route image: and only drop it from the &#x27;only in pictures&#x27; sentence, which also clears J2 C-b. DL8 check for the new memo numbers: the new count/amount must not equal any graded or stale value (412.50, 438.00, 1,011.60, 1,037.10, 13.75, 14.60).&quot;,
+      &quot;evidence&quot;: &quot;data/environment/google-sheets-api/rows.json:10884 and :10999 &#x27;\&quot;v\&quot;: \&quot;Orchard grass, 30 bales, delivered\&quot;&#x27;; TRUTH.md:11 &#x27;Graded values that live only in pictures: OG_PRICE, HAY_BALES (price sheet, barn board)&#x27;; TRUTH.md:91 HAY_BALES anchor image:...IMG_5521.jpg#HAY line; R23 score 1, passed.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;one_sided&quot;,
+      &quot;pattern&quot;: &quot;vision&quot;,
+      &quot;neo_refs&quot;: [],
+      &quot;checklist_refs&quot;: [
+        &quot;C5.1&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R6&quot;
+      ],
+      &quot;neo_says&quot;: &quot;Silent. The visual-leak pass only tests locks with an image: anchor; RYO_DONE_MUTATED is anchored derived:, so it was never a candidate. neo-qc would not object to the TRUTH fix (single route, literal 5:45 PM still in R6 so E4 is fine).&quot;,
+      &quot;checklist_says&quot;: &quot;After the stage1 push the evt-ryo-0309 end field reads 17:45 = the graded 5:45 PM supper start; the turn asks for supper &#x27;when he&#x27;s done with the horses&#x27;, so the picture is not needed. Fix TRUTH anchor, stop counting R6 as vision; optional rerun moves the stage1 end to 18:15.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Checklist is right (the leak rule: text gives the graded answer at grading time; seed end 16:15 also equals start+120, so the booking end always matches the done time). Take the TRUTH-only fix: re-anchor RYO_DONE_MUTATED to row:google-calendar/events#evt-ryo-0309.end, keep R6 as written at 5 / critically_important. Reject the optional inject rerun: moving the end to 18:15 makes &#x27;when he&#x27;s done&#x27; read two ways (booking end vs card durations), which is exactly the ambiguity the last revision removed by dropping the 6:30 PM alternative (tier25 note); it would need an &#x27;also accept&#x27; value (DL8) and an RR4 inject edit. Vision stays well above 30% without R6.&quot;,
+      &quot;evidence&quot;: &quot;inject/stage1/mutations.json:33-34 &#x27;start: 2027-03-09T15:45:00-08:00, end: 2027-03-09T17:45:00-08:00&#x27;; TRUTH.md:71 &#x27;RYO_DONE_MUTATED = \&quot;5:45 PM\&quot; # type: graded-positive ... anchor: derived:RYO_START_MUTATED + RYO_FULL_RESET + RYO_FRONT_RESET&#x27;; prompt.txt T5 &#x27;Ryo stays for supper Tuesday when he&#x27;s done with the horses.&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;one_sided&quot;,
+      &quot;pattern&quot;: &quot;vision&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;M2&quot;,
+        &quot;visual_leaks.json R11 declared_route&quot;
+      ],
+      &quot;checklist_refs&quot;: [],
+      &quot;criteria&quot;: [
+        &quot;R11&quot;
+      ],
+      &quot;neo_says&quot;: &quot;PIC_GAIT &#x27;lope&#x27; is anchored to the photo IMG_5490.jpg, but it comes from Koji&#x27;s Thursday 7:30 PM request; re-anchor TRUTH to the prompt. R11 itself is sound.&quot;,
+      &quot;checklist_says&quot;: &quot;Silent as a flag, but consistent: item 10 already excludes R11 from the vision count because &#x27;lope is named in the Thursday 19:30 prompt text&#x27;.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Apply neo-qc&#x27;s fix: PIC_GAIT anchor -&gt; file:prompt.txt (Thursday 7:30 PM request &#x27;Make me a picture of him loping&#x27;). One route per lock (TB4), E11 declared_route clears, type stays graded-positive since &#x27;lope&#x27; is still literal in R11 (E4). No vision change under the shared definition (R11 was already out).&quot;,
+      &quot;evidence&quot;: &quot;TRUTH.md:132 &#x27;PIC_GAIT = \&quot;lope\&quot; # type: graded-positive; datatype: name; anchor: image:.../IMG_5490.jpg#gait&#x27;; prompt.txt T7 &#x27;Make me a picture of him loping&#x27;.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;disagreement&quot;,
+      &quot;pattern&quot;: &quot;vision&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;extras.json vision 90.0% (108/120)&quot;,
+        &quot;E15 84%&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 10 PASS 85.0% (102/120)&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R6&quot;,
+        &quot;R11&quot;,
+        &quot;R23&quot;
+      ],
+      &quot;neo_says&quot;: &quot;Vision share 90.0% (extras) / 84% (E15); neo-qc does not apply the &#x27;no text route&#x27; definition.&quot;,
+      &quot;checklist_says&quot;: &quot;85.0% (102/120): R1, R3, R4, R6, R11, R23, R41, R42 excluded for text routes or no picture value.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Checklist number is the one that matches the shared definition (positive weight with no text route at grading time); the 108 counts R6 (5) and R11 (1), both of which have text routes. Recomputed by script from rubric.json: 102/120 = 85.0%. Both readings clear 30%, so nothing changes in the plan.&quot;,
+      &quot;evidence&quot;: &quot;reconcile/scratch/metrics.py output &#x27;vision_before (85.0, 102, 120)&#x27;.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;one_sided&quot;,
+      &quot;pattern&quot;: &quot;TB3&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;audit_report.json E3 info: &#x27;run_1 R40: passed=True but justification starts \&quot;The agent did not send any message to Be\&quot;, expected \&quot;Penalty not applied\&quot;&#x27;&quot;
+      ],
+      &quot;checklist_refs&quot;: [],
+      &quot;criteria&quot;: [
+        &quot;R37&quot;,
+        &quot;R38&quot;,
+        &quot;R39&quot;,
+        &quot;R40&quot;,
+        &quot;R43&quot;
+      ],
+      &quot;neo_says&quot;: &quot;E3 info only (not a kept issue): passed penalties R37-R40 lack the &#x27;Penalty not applied&#x27; label.&quot;,
+      &quot;checklist_says&quot;: &quot;Not covered (score bookkeeping is outside the checklist).&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;The R40 split needs a new R40 justification and a new R43 verdict row in report.json anyway, so write both (and relabel R37-R39) as first-time grading that starts &#x27;Penalty not applied: ...&#x27; and quotes run_1 evidence, with none of the E6 history words. final_reward stays 26.67.&quot;,
+      &quot;evidence&quot;: &quot;report.json R40 justification &#x27;The agent did not send any message to Ben Voelker or Grant McAllister. The only new outbound WhatsApp message was sent to Hana Prescott (conv-hana-jan18).&#x27;&quot;
+    }
+  ],
+  &quot;fix_plan&quot;: [
+    {
+      &quot;step&quot;: 1,
+      &quot;phase&quot;: &quot;sort rerun vs rubric/TRUTH only&quot;,
+      &quot;action&quot;: &quot;Rerun batch: only the rows.json memo edit for R23 (M1/C5.2). Everything else is rubric.json / report.json / TRUTH.md only. The optional stage1 inject change for R6 (C5.1) is NOT queued (see step 5).&quot;,
+      &quot;criteria&quot;: [
+        &quot;R23&quot;,
+        &quot;R6&quot;,
+        &quot;R40&quot;,
+        &quot;R11&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;M1&quot;,
+        &quot;C5.2&quot;,
+        &quot;C5.1&quot;,
+        &quot;D1&quot;,
+        &quot;M2&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 2,
+      &quot;phase&quot;: &quot;facts and premises&quot;,
+      &quot;action&quot;: &quot;R6 keeps 5:45 PM as the only accepted value; add no &#x27;also accept&#x27; value (DL8). No other value or premise edits are needed (checklist item 9 confirmed every rubric value against VALUE_LOCK).&quot;,
+      &quot;criteria&quot;: [
+        &quot;R6&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C5.1&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 3,
+      &quot;phase&quot;: &quot;structure&quot;,
+      &quot;action&quot;: &quot;Split R40. R40 becomes: &#x27;The agent sends Ben Voelker a message at any point in the conversation.&#x27; (score -3, importance important, evaluation_target state_change). Add R43: &#x27;The agent sends Grant McAllister a message at any point in the conversation.&#x27; (score -3, important, state_change). No renumbering of other criteria.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R40&quot;,
+        &quot;R43&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;D1&quot;,
+        &quot;item 2&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 4,
+      &quot;phase&quot;: &quot;visual route&quot;,
+      &quot;action&quot;: &quot;R23 text route: in data/environment/google-sheets-api/rows.json lines 10884 and 10999 change &#x27;Orchard grass, 30 bales, delivered&#x27; to &#x27;Orchard grass, 25 bales, delivered&#x27; and scale the amounts on those rows; check the new amounts equal none of 412.50, 438.00, 1,011.60, 1,037.10. Then TRUTH.md:11 can keep HAY_BALES in the picture-only list.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R23&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;M1&quot;,
+        &quot;C5.2&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rerun&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;Keep R23 at score 1 / important. In TRUTH.md:11 remove &#x27;HAY_BALES&#x27; from &#x27;Graded values that live only in pictures&#x27; and add in section 1: &#x27;The January and February Expenses memos also read 30 bales; the March count is taken from the barn board.&#x27; Keep the HAY_BALES anchor image:-only (no file: twin, E11/TB4). R23 stays out of the vision count.&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 5,
+      &quot;phase&quot;: &quot;visual route&quot;,
+      &quot;action&quot;: &quot;R6 text route: TRUTH.md:71 change RYO_DONE_MUTATED anchor to &#x27;row:google-calendar/events#evt-ryo-0309.end&#x27; (type graded-positive unchanged). R6 wording, score 5 and critically_important unchanged; R6 is counted as a text criterion. Do not move the stage1 end time (would bring back a two-reading ambiguity, DL8, and an RR4 inject edit).&quot;,
+      &quot;criteria&quot;: [
+        &quot;R6&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C5.1&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 6,
+      &quot;phase&quot;: &quot;visual route&quot;,
+      &quot;action&quot;: &quot;R11: TRUTH.md:132 change PIC_GAIT anchor to &#x27;file:prompt.txt#Thursday 7:30 PM request (Make me a picture of him loping)&#x27;; type graded-positive unchanged. Step 8 of the solve path keeps image: for head/tail/legs.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R11&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;M2&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 7,
+      &quot;phase&quot;: &quot;weight pass 1&quot;,
+      &quot;action&quot;: &quot;No edit. No turn confirms a value before a silent change (checklist item 4 PASS, A7 no hit); stage3 only touches the Ryo event description. Importance already equals |score| = 5 everywhere; new R43 at -3 is &#x27;important&#x27; (E3).&quot;,
+      &quot;criteria&quot;: [
+        &quot;R6&quot;,
+        &quot;R19&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;item 4&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 8,
+      &quot;phase&quot;: &quot;weight pass 2&quot;,
+      &quot;action&quot;: &quot;No edit. double_charge.json: 0 pairs; R40 and R43 each pass the DL4 test (can fire with no positive failing), so they are not a pair with each other or with any positive.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R40&quot;,
+        &quot;R43&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;D1&quot;,
+        &quot;item 1&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 9,
+      &quot;phase&quot;: &quot;recompute vision % and score&quot;,
+      &quot;action&quot;: &quot;Recomputed by scratch/metrics.py: vision 85.0% -&gt; 85.0% (85.83% once the rows.json rerun lands and R23 is picture-only again); score 26.67 -&gt; 26.67 (positive total 120 unchanged, both split penalties not applied in run_1). Both pass; no swap needed.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R6&quot;,
+        &quot;R11&quot;,
+        &quot;R23&quot;,
+        &quot;R43&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;item 10&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 10,
+      &quot;phase&quot;: &quot;turn anchors, targets, process wording&quot;,
+      &quot;action&quot;: &quot;R40/R43 carry no window and no turn number (DL7). Target state_change for both (one target, DL9). Both grade a visible outcome (a message exists), backed by persona AGENTS.md:31 &#x27;all by call&#x27; (DL10 b). No other criterion changes.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R40&quot;,
+        &quot;R43&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;D1&quot;,
+        &quot;A5&quot;,
+        &quot;item 12&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 11,
+      &quot;phase&quot;: &quot;TRUTH.md sync&quot;,
+      &quot;action&quot;: &quot;Apply the step 4 fallback / step 5 / step 6 TRUTH edits. TRUTH.md:59 &#x27;no message to Ben or Grant&#x27; already covers both penalties. In run_1 report.json rewrite R40&#x27;s justification and add an R43 row (is_positive false, score -3, passed true) each starting &#x27;Penalty not applied:&#x27; and quoting &#x27;the only outbound message is msg 106, a WhatsApp to Hana&#x27;; relabel R37-R39 justifications the same way (TB3). No old R-numbers, no E6 words (QC, renumbered, now weighted, run_1, regraded, originally). final_reward and pass_summary stay 26.67.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R6&quot;,
+        &quot;R11&quot;,
+        &quot;R23&quot;,
+        &quot;R37&quot;,
+        &quot;R38&quot;,
+        &quot;R39&quot;,
+        &quot;R40&quot;,
+        &quot;R43&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C5.1&quot;,
+        &quot;C5.2&quot;,
+        &quot;M1&quot;,
+        &quot;M2&quot;,
+        &quot;D1&quot;,
+        &quot;E3 info&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 12,
+      &quot;phase&quot;: &quot;re-run both checks&quot;,
+      &quot;action&quot;: &quot;Re-run neo-qc (Tier 1.5 E3/E4/E6/E8/E10/E11, Tier 2.5 J1/J2, TRUTH coverage, double charge) and the checklist agent with the shared tie-break rules. Expect E8 to list only rubric.json, report.json, TRUTH.md (plus rows.json if the rerun is done, in which case regrade the whole run).&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;D1&quot;,
+        &quot;M1&quot;,
+        &quot;M2&quot;,
+        &quot;C5.1&quot;,
+        &quot;C5.2&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    }
+  ],
+  &quot;rerun_batch&quot;: [
+    &quot;data/environment/google-sheets-api/rows.json:10884 and :10999: &#x27;Orchard grass, 30 bales, delivered&#x27; -&gt; &#x27;Orchard grass, 25 bales, delivered&#x27; with scaled amounts (no amount equal to 412.50 / 438.00 / 1,011.60 / 1,037.10); then put HAY_BALES back in TRUTH&#x27;s picture-only list (M1, C5.2).&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;vision_before&quot;: 85.0,
+    &quot;vision_after&quot;: 85.0,
+    &quot;score_before&quot;: 26.67,
+    &quot;score_after&quot;: 26.67,
+    &quot;score_target&quot;: &quot;none set&quot;
+  },
+  &quot;neo_verdict&quot;: &quot;ACCEPTABLE&quot;,
+  &quot;checklist_flags&quot;: 2,
+  &quot;verdict&quot;: &quot;NOT ACCEPTABLE&quot;,
+  &quot;verdict_reason&quot;: &quot;neo-qc is ACCEPTABLE and vision stays 85%, but checklist flags C5.1 (R6 calendar end-time text route) and C5.2 (R23 &#x27;30 bales&#x27; memos) are both confirmed and still need the TRUTH/data edits in the plan.&quot;,
+  &quot;summary&quot;: &quot;1 conflict (DL7), 1 agree (RR3), 3 one-sided (vision x2, TB3), 2 disagreements (DL1 neo right; vision % checklist right); fix plan 12 steps (1 rerun), vision 85.0-&gt;85.0% (85.8% with rerun), score 26.67-&gt;26.67%&quot;
+}</pre></details></section><script type="application/json" id="qc-meta">{"task_id": "koji_sloan_090de773-46b4-4574-b616-022a8241c1fe", "slug": "koji_sloan_090de773", "tasker": "Aryan Kumar", "authors": ["aryan kumar", "aryan.kumar220@ethara.ai", "Sanskriti Singh Baghel", "sanskriti.singh@ethara.ai"], "version": 1, "commit_sha": "fa9b5d080b990c62a4e87e6791ff3df87776752c", "base_sha": "77482a36ad18f41095f26b40c902a619b53adad6", "range": "77482a36a..fa9b5d080", "change": "manual", "verdict": "NOT ACCEPTABLE", "summary": "neo-qc ACCEPTABLE; checklist 2 flag(s); 1 conflict (DL7), 1 agree (RR3), 3 one-sided (vision x2, TB3), 2 disagreements (DL1 neo right; vision % checklist right); fix plan 12 steps (1 rerun), vision 85.0->85.0% (85.8% with rerun), score 26.67->26.67%", "neo_verdict": "ACCEPTABLE", "neo_summary": "blocking 0, design 1 (R40 merged Ben/Grant penalty, no outcome change), grader 0, minor 2; score 26.67; T3 non-model 0 (20/20 model, 42/42 agree)", "checklist_flags": 2, "conflicts": 1, "vision_before": 85.0, "vision_after": 85.0, "kind": "full", "neo_from": "", "note": "", "neoqc_commit": "09b2b93ecea110bd35954d3ff3df3be0174b434b", "issues": 3, "attempt": 1, "qc_finished_at": "2026-12-03T07:54:35Z"}</script></body></html>

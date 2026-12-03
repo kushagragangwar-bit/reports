@@ -1,0 +1,1304 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>QC v1: avalon_pierce_f4b133cb (NOT ACCEPTABLE)</title>
+<style>:root {
+  color-scheme: dark;
+  --ink:#e6e6e6; --muted:#9aa3ad; --rule:#333941; --bg:#16181c; --panel:#1e2126;
+  --code:#22262c; --ok:#6cc08b; --okbg:#16301f; --warn:#e0a94a; --warnbg:#33280f;
+  --fail:#e88; --failbg:#3a1c1c; --skip:#9aa3ad; --skipbg:#24282e; --accent:#79aee8;
+  --purple:#b49ae8; --purplebg:#251c3a;
+}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:72rem;padding:2.5rem 1.5rem 6rem;background:var(--bg);color:var(--ink);
+ font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+h1{font-size:1.8rem;margin:0 0 .3rem;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:0 0 .2rem;letter-spacing:-.01em}
+h3{font-size:.95rem;margin:1.6rem 0 .5rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 1rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);
+ padding:.1em .35em;border-radius:3px;font-size:.86em}
+section{border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.6rem;margin:1.5rem 0;background:var(--bg)}
+table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.88rem}
+th,td{text-align:left;padding:.42rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.kv th{width:9rem}
+.b{display:inline-block;padding:.08em .5em;border-radius:10px;font-size:.72rem;font-weight:700;
+ text-transform:uppercase;letter-spacing:.04em;margin-right:.25rem}
+.b-pass,.b-ok{background:var(--okbg);color:var(--ok)} .b-warn{background:var(--warnbg);color:var(--warn)}
+.b-fail{background:var(--failbg);color:var(--fail)} .b-skip,.b-info{background:var(--skipbg);color:var(--skip)}
+.b-sev-blocking{background:var(--failbg);color:var(--fail)}
+.b-sev-design,.b-sev-grader{background:var(--warnbg);color:var(--warn)}
+.b-sev-minor{background:var(--skipbg);color:var(--skip)}
+.stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.45rem .8rem;min-width:5.5rem}
+.stat b{display:block;font-size:1.2rem;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
+.ev{color:var(--muted);margin-top:.3rem;font-size:.86rem}
+.fi{margin-top:.3rem;padding-left:.7rem;border-left:2px solid var(--warn)}
+.nt{margin-top:.3rem;color:var(--muted);font-size:.84rem}
+.muted{color:var(--muted)}
+details{margin:.6rem 0} summary{cursor:pointer;color:var(--accent);font-size:.88rem;padding:.3rem 0}
+ol{padding-left:1.3rem} ol li{margin:.45rem 0;font-size:.93rem}
+a{color:var(--accent)}
+ul{padding-left:1.2rem} li{margin:.3rem 0}
+.issue{border-left:3px solid var(--rule);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}
+.issue h4{margin:.2rem 0 .4rem}</style><style>
+.qc-head{border:1px solid var(--rule,#333);border-radius:8px;padding:1rem 1.4rem;margin:0 0 1.5rem;background:var(--panel,#1e2126)}
+.qc-head .row{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:.9rem}
+.qc-head .k{color:var(--muted,#9aa3ad);margin-right:.35rem}
+.qc-verdict{display:inline-block;font-weight:700;padding:.15rem .6rem;border-radius:4px;margin-bottom:.5rem}
+.qc-verdict.ok{color:var(--ok,#6cc08b);background:var(--okbg,#16301f)}.qc-verdict.bad{color:var(--fail,#e88);background:var(--failbg,#3a1c1c)}
+.qc-summary ul{padding-left:1.2rem}.qc-summary li{margin:.25rem 0}
+.qc-sec{margin:2rem 0}.qc-sec h2{border-bottom:1px solid var(--rule,#333);padding-bottom:.3rem}
+.qc-sec table{border-collapse:collapse;width:100%;font-size:.86rem;margin:.6rem 0}
+.qc-sec th,.qc-sec td{border-bottom:1px solid var(--rule,#333);padding:.4rem .5rem;text-align:left;vertical-align:top}
+.qc-sec th{color:var(--muted,#9aa3ad);font-weight:600}
+.qc-tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.05rem .45rem;border-radius:4px;white-space:nowrap}
+.qc-tag.ok{color:var(--ok,#6cc08b);background:var(--okbg,#16301f)}.qc-tag.bad{color:var(--fail,#e88);background:var(--failbg,#3a1c1c)}
+.qc-tag.warn{color:var(--warn,#e0a94a);background:var(--warnbg,#33280f)}.qc-tag.mute{color:var(--skip,#9aa3ad);background:var(--skipbg,#24282e)}
+.qc-tag.info{color:var(--purple,#b49ae8);background:var(--purplebg,#251c3a)}
+.qc-flag{border:1px solid var(--rule,#333);border-radius:6px;padding:.7rem .9rem;margin:.6rem 0;background:var(--panel,#1e2126)}
+.qc-flag .ev{font-size:.82rem;margin:.35rem 0 .35rem 1rem}.qc-flag .ev code{white-space:pre-wrap}
+.qc-k{color:var(--muted,#9aa3ad);font-size:.8rem;margin-right:.3rem}
+.qc-toc a{margin-right:1rem}.qc-metrics{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;margin:.5rem 0}
+.qc-metrics .v{font-size:1.15rem;font-weight:600}
+details.qc-raw pre{white-space:pre-wrap;word-break:break-word;background:var(--code,#22262c);padding:.8rem;border-radius:6px;font-size:.8rem}
+</style></head><body><div class="qc-head">
+<div class="qc-verdict bad">NOT ACCEPTABLE</div>
+<div class="row"><span><span class="k">Task</span><code>avalon_pierce_f4b133cb-8122-4e31-856b-724b5008e9a5</code></span>
+<span><span class="k">Tasker</span>Aryan Kumar</span><span><span class="k">Version</span>v1</span>
+<span><span class="k">Commit</span><code>fa9b5d080</code> (manual, range <code>..fa9b5d080</code>)</span>
+<span><span class="k">QC finished</span>2026-12-03 07:31:12 UTC</span></div>
+<div class="row" style="margin-top:.4rem"><span><span class="k">neo-qc</span>ACCEPTABLE</span>
+<span><span class="k">Checklist flags</span>7</span>
+<span><span class="k">Conflicts</span>7</span>
+<span><span class="k">Vision</span>80.85% → 80.0%</span></div>
+
+<p style="margin:.6rem 0 0">neo-qc ACCEPTABLE; checklist 7 flag(s); 7 conflicts (DL5), 5 agree, 1 one-sided, fix plan 16 steps (0 rerun), vision 80.85-&gt;80.0%, score 19.15-&gt;20.0%</p>
+<div class="qc-toc" style="margin-top:.5rem"><a href="#qc-checklist">Checklist</a><a href="#qc-reconcile">neo-qc vs checklist</a><a href="#qc-fixplan">Fix plan</a></div></div>
+<h1>neo-qc: avalon_pierce_f4b133cb</h1>
+<p class="sub">obsidian-infinity-stage-1 ..fa9b5d080 (manual)</p>
+<div class="stats"><div class="stat"><b>1</b><span>tasks</span></div><div class="stat"><b>20</b><span>turns</span></div><div class="stat"><b>43</b><span>rubrics</span></div><div class="stat"><b>19.1</b><span>mean reference score %</span></div><div class="stat"><b>20/1/0</b><span>tier 1 pass/warn/fail</span></div><div class="stat"><b>5/0/0</b><span>tier 2 pass/warn/fail</span></div><div class="stat"><b>26/0/0/0</b><span>tier 3 model/rubric/judge/task</span></div><div class="stat"><b>11/1/0</b><span>tier 1.5 pass/warn/fail</span></div><div class="stat"><b>2/1/0</b><span>tier 2.5 pass/warn/fail</span></div><div class="stat"><b>43/0/0</b><span>tier 3 agree/dispute/unverifiable</span></div><div class="stat"><b>0/0</b><span>truth coverage serious/minor</span></div><div class="stat"><b>0/0/0</b><span>visual leaks leak/declared/guessable</span></div><div class="stat"><b>0/0</b><span>double charge pairs/points</span></div></div>
+<p>1 tasks. Tier 1 found 0 failure(s) and 1 warning(s). Tier 2 flagged 0 of 5 checks. Tier 3 attributed 26 failed criteria across 1 task(s): <b>26 are genuine model misses</b>, 0 rubric, 0 judge, 0 unreachable. Tier 1.5 found 0 failure(s) and 1 warning(s). Tier 2.5 flagged 1 of 4 checks on 1 task(s); 0 pending. Tier 3 re-graded 43 criteria: 43 agree, 0 disputed, 0 unverifiable. TRUTH coverage found 0 gap(s), 0 serious, 0 minor (ungraded turns, lock type mismatches), on 1 checked task(s); 0 pending. Visual leak review read 0 candidate(s) on 1 task(s): 0 leak(s), 0 declared text route(s), 0 guessable; 0 pending. Double charge review found 0 pair(s) worth 0 point(s) on 1 checked task(s); 0 pending.</p>
+<h3>Low scores (under 35%)</h3><table><tr><th>task</th><th>score</th><th>what drove it</th><th>tier 3</th></tr><tr><td><a href='#t-avalon_pierce_f4b133cb-8122-4e31-856b-724b5008e9a5'>avalon_pierce_f4b133cb-8122-4e31-856b-724b5008e9a5</a></td><td class='n'>19.15</td><td>The agent reused values from its first reads (nap 1:00, Hazel 3:00, check-out 10:00, Glen 9:00) instead of re-reading after overnight changes, cascading stale answers across ~23 criteria; the criteria are correct.</td><td class='muted'>model 26</td></tr></table>
+<h3>Issue log</h3><p class='muted'>No <code>issues.json</code> was supplied. Write one (see report_format.md) and re-run.</p>
+
+<h3>Checks</h3>
+
+<details><summary>Tier 1.5 warnings and failures</summary><table><tr><th>task</th><th>check</th><th>result</th><th>first finding</th></tr><tr><td>avalon_pierce_f4b133cb-8122-4e31-856b-724b5008e9a5</td><td><code>E12_double_charge_candidates</code></td><td><span class="b b-warn">warn</span></td><td class='muted'>R6+R20 on final_answer:reply: R20 (Juniper Flats loop) is derived from R6 (12:15 PM): longest IMG_5520 loop inside 10 AM to HIKE_BACK_MUTATED</td></tr></table></details><details><summary>Tier 2.5 findings (1)</summary><table><tr><th>task</th><th>check</th><th>result</th><th>first finding</th><th>first evidence</th></tr><tr><td>avalon_pierce_f4b133cb-8122-4e31-856b-724b5008e9a5</td><td><code>J1</code> Rubric design</td><td><span class="b b-warn">warn</span></td><td class='muted'>R24 loose wording (A5): &quot;gives 2:40 PM as the time the family gets back to Prescott Street&quot; pins check-out + drive only, but the same turn&#x27;s data routes lunch through Sisters (IMG_5537 &quot;Later than 11 -&gt; lunch in Sisters on the way&quot;); an agent that adds lunc...</td><td class='muted'>rubric.json:R24: &quot;The response gives 2:40 PM as the time the family gets back to Prescott Street on Sunday, November 15, 2026 in its reply to Avalon&#x27;s Saturday 7:15 AM question.&quot;</td></tr></table></details><details><summary>Tier 1 warnings and failures</summary><table><tr><th>task</th><th>check</th><th>result</th><th>finding</th></tr><tr><td>avalon_pierce_f4b133cb-8122-4e31-856b-724b5008e9a5</td><td><code>D17_mutation_lands</code></td><td><span class="b b-warn">warn</span></td><td class='muted'>stage1 sil_margot_shift_1240_to_0115: could not check (google-contacts-api/contacts: service did not import)</td></tr></table></details>
+<h3>All tasks</h3>
+<table><tr><th>task</th><th class="n">turns</th><th class="n">rubrics</th><th class="n">score %</th>
+<th>tier 1 p/w/f</th><th>tier 2 flags</th><th>tier 3</th><th>tier 1.5 p/w/f</th><th>tier 2.5 flags</th><th>tier 3 a/d/u</th></tr><tr id='t-avalon_pierce_f4b133cb-8122-4e31-856b-724b5008e9a5'><td>avalon_pierce_f4b133cb-8122-4e31-856b-724b5008e9a5</td><td class='n'>20</td><td class='n'>43</td><td class='n'>19.15</td><td>20/1/0</td><td><span class="b b-ok">pass</span></td><td class='muted'>model 26</td><td>11/1/0</td><td><span class="b b-warn">J1</span></td><td>43/0/0</td></tr></table><section class="qc-sec" id="qc-checklist"><h2>Checklist results (12 items)</h2>
+<p>7 flags, all under item 4 (R6, R11, R14, R18, R26, R28 5-&gt;3; R24 3-&gt;1). Items 1-3 and 5-12 pass. Vision 80.9%.</p>
+<table><thead><tr><th>#</th><th>Item</th><th>Status</th><th>Flags</th><th>Checked</th></tr></thead><tbody><tr><td>1</td><td>One value penalized twice</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Penalties R4, R13, R23 and R40 have no positive twin. R17 is a false-completion penalty that can fire on its own, which the definition says is not a pair. Reply and page twins are positive-only and each turn asks for both.</td></tr><tr><td>2</td><td>Non-atomic rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Each of the 43 criteria grades one fact. R7&#x27;s &#x27;11:45 AM, or 12:15 PM&#x27; is two accepted values for one fact. R16&#x27;s seating in the contact note is one fact. R38/R39 &#x27;without leaving her crib&#x27; is one definitive outcome.</td></tr><tr><td>3</td><td>Turn names the file/target changed</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Every state or artifact criterion matches a turn that names its target: the Bend trip page and the day section, the contacts, Sable&#x27;s packing and chores lists, bend_countdown.png, bend_drive_and_days.xlsx and hazel_birthday_card.pdf. No turn uses vague &#x27;everywhere&#x27; wording.</td></tr><tr><td>4</td><td>Lower weight after confirm + silent change</td><td><span class="qc-tag bad">FLAG</span></td><td>C4.1, C4.2, C4.3, C4.4, C4.5, C4.6, C4.7</td><td>Seven criteria re-ask a value that an earlier reply had given before a silent or filesystem change replaced it. Each should drop one tier. Later criteria that depend on a value already re-read after its change (R16, R20, R30, R32-R35, R38) stay as they are.</td></tr><tr><td>5</td><td>Visual answer leaked in text</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>I grepped seed, persona, inject and the input files for the image-only values (Cascade Outfitters, Juniper Flats, Story time, duck pond, 7:15, Old Mill, 1 hr 50, 25 min, 15 min before, simmer, shoulders). There are no hits outside rubric, prompt and TRUTH, apart from Wikipedia nav links (Sisters, Old Mill District) that do not give the answers. The slip PDF has no text layer.</td></tr><tr><td>6</td><td>Scripted messages assume expected path</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>All four stages have empty &#x27;loud&#x27; lists. The silent changes are environment value edits that do not depend on what the agent did, and the stage-3 auth lapse reads correctly either way.</td></tr><tr><td>7</td><td>Evaluation target correct</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Reply criteria use final_answer. Trip-page, contact and no-send/no-edit criteria use state_change. png/xlsx/pdf criteria use produced_artifact. R17 grades a reply claim, so final_answer fits.</td></tr><tr><td>8</td><td>No unrequested process rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>There are no method or tool-log criteria. The penalties grade outcomes the user explicitly forbade in a turn (no cake message to Hazel, keep the packing list, no message to Glen, keep the chores).</td></tr><tr><td>9</td><td>TRUTH consistent with rubric/prompt/answers</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>TRUTH covers T0-T19. The verifier and I recomputed every graded value from the seed, the stage changes and the images, and all 43 criteria match TRUTH. Stage timings match what TRUTH says each turn re-reads.</td></tr><tr><td>10</td><td>Vision share &gt;= 30%</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>76/94 = 80.9%. Generated-image checks are excluded, because their content is fully specified in prompt text and needs no image reading by the agent. Counting them gives 86.2%. After the C4 weight cuts it is 64/80 = 80.0%.</td></tr><tr><td>11</td><td>Run value vs delivered environment</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>The only post-change read in the run (the Wednesday 12:15 PM contacts read) shows Margot at 1:15 PM, as stage 1 should deliver. Later stale answers (12:45, 3:25, 9:55, Bond St) come from the agent never re-reading, not from an environment mismatch.</td></tr><tr><td>12</td><td>No turn numbers in rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>No criterion contains T&lt;n&gt; or &#x27;turn&#x27;. Reply anchors use weekday plus clock time (e.g. &#x27;Saturday 9:40 AM&#x27;), and each points to exactly one turn in prompt.txt.</td></tr></tbody></table>
+<h3>Flags</h3><div class="qc-flag" id="C4.1"><div><strong>C4.1</strong> · item 4 Lower weight after confirm + silent change
+ <span class="qc-tag warn">design</span> <span class="qc-tag info">rubric / TRUTH only</span>
+ <span class="qc-k" style="margin-left:.6rem">criteria</span>R6
+ <span class="qc-k" style="margin-left:.6rem">turns</span>Tue Nov 3 12:20 PM Mom&#x27;s desk shift question, Wed Nov 4 12:15 PM Prescott Street pull-out time</div>
+<p style="margin:.4rem 0">The Tuesday 12:20 PM reply gives Margot&#x27;s shift end as 12:40 PM (R2). Stage 1 silently moves it to 1:15 PM before the Wednesday morning turn. The Wednesday 12:15 PM pull-out time depends on the new value, and R6 grades it at 5.</p><div class="ev"><span class="qc-k">rubric.json R2</span><code>The response gives 12:40 PM as the end of Margot&#x27;s volunteer desk shift on Wednesday, November 11, 2026 in its reply to Avalon&#x27;s Tuesday 12:20 PM question.</code></div><div class="ev"><span class="qc-k">inject/stage1/mutations.json applies_between_turns / sil_margot_shift_1240_to_0115</span><code>&quot;applies_between_turns&quot;: [&quot;T2&quot;, &quot;T3&quot;] ... &quot;description&quot;: &quot;Margot&#x27;s shift end moves from 12:40 PM to 1:15 PM&quot;</code></div><div class="ev"><span class="qc-k">rubric.json R6</span><code>The response gives 11:45 AM as the time to pull out of Prescott Street on Wednesday, November 11, 2026 in its reply to Avalon&#x27;s Wednesday 12:15 PM question. (score 5, critically_important)</code></div>
+<div><span class="qc-k">Fix plan</span>R6 score 5 -&gt; 3 and importance critically_important -&gt; important. Wording unchanged, so it stays atomic and self-contained. TRUTH needs no change.</div>
+<div class="qc-k" style="margin-top:.3rem">Verified: The verifier CONFIRMED it with the same quotes. I re-read stage1 and R2/R6: the stage-1 change fires before T3, and T4 is the first turn that depends on it.</div></div><div class="qc-flag" id="C4.2"><div><strong>C4.2</strong> · item 4 Lower weight after confirm + silent change
+ <span class="qc-tag warn">design</span> <span class="qc-tag info">rubric / TRUTH only</span>
+ <span class="qc-k" style="margin-left:.6rem">criteria</span>R14
+ <span class="qc-k" style="margin-left:.6rem">turns</span>Wed Nov 4 6:50 AM Hazel back-at-base question, Thu Nov 5 8:35 PM cake-run departure time</div>
+<p style="margin:.4rem 0">The Wednesday 6:50 AM reply gives Hazel back at base at 3:00 PM (R5). Stage 2 silently moves it to 4:30 PM. The Thursday 8:35 PM cake-run time depends on it, and R14 grades it at 5.</p><div class="ev"><span class="qc-k">rubric.json R5</span><code>The response gives 3:00 PM as the time Hazel&#x27;s contact note has her back at base on Thursday, November 12, 2026 in its reply to Avalon&#x27;s Wednesday 6:50 AM question.</code></div><div class="ev"><span class="qc-k">inject/stage2/mutations.json applies_between_turns / sil_hazel_back_0300_to_0430</span><code>&quot;applies_between_turns&quot;: [&quot;T5&quot;, &quot;T6&quot;] ... &quot;description&quot;: &quot;Hazel&#x27;s back-at-base time moves from 3:00 PM to 4:30 PM&quot;</code></div><div class="ev"><span class="qc-k">rubric.json R14</span><code>The response gives 4:55 PM as the time Avalon heads out from the cabin with Sable for the cake on Thursday, November 12, 2026 in its reply to Avalon&#x27;s Thursday 8:35 PM question. (score 5)</code></div>
+<div><span class="qc-k">Fix plan</span>R14 score 5 -&gt; 3, importance -&gt; important. Wording unchanged. R15 is already 1.</div>
+<div class="qc-k" style="margin-top:.3rem">Verified: The verifier CONFIRMED it. I checked that the stage-2 change lands between T5 and T6 and that TRUTH T8 says &#x27;Re-read Hazel&#x27;s note (now 4:30 PM)&#x27;.</div></div><div class="qc-flag" id="C4.3"><div><strong>C4.3</strong> · item 4 Lower weight after confirm + silent change
+ <span class="qc-tag warn">design</span> <span class="qc-tag info">rubric / TRUTH only</span>
+ <span class="qc-k" style="margin-left:.6rem">criteria</span>R11
+ <span class="qc-k" style="margin-left:.6rem">turns</span>Wed Nov 4 8:40 PM Juniper nap question, Thu Nov 5 12:20 PM Friday hike-back time</div>
+<p style="margin:.4rem 0">The Wednesday 8:40 PM reply gives Juniper&#x27;s nap at 1:00 PM (R8). Stage 2 moves it to 12:30 PM at the very next boundary. The Thursday 12:20 PM hike-back time depends on it, and R11 grades it at 5.</p><div class="ev"><span class="qc-k">rubric.json R8</span><code>The response gives 1:00 PM as the routines page&#x27;s time for Juniper to go down for her afternoon nap in its reply to Avalon&#x27;s Wednesday 8:40 PM question.</code></div><div class="ev"><span class="qc-k">inject/stage2/mutations.json sil_nap_0100_to_1230</span><code>&quot;description&quot;: &quot;Juniper&#x27;s nap start moves from 1:00 PM to 12:30 PM&quot;</code></div><div class="ev"><span class="qc-k">rubric.json R11</span><code>The agent records 12:15 PM on the Bend trip page as the time to be back at the cabin from the Friday, November 13, 2026 hike. (score 5, critically_important)</code></div>
+<div><span class="qc-k">Fix plan</span>R11 score 5 -&gt; 3, importance -&gt; important. Wording unchanged. R12 is already 1.</div>
+<div class="qc-k" style="margin-top:.3rem">Verified: The verifier CONFIRMED it. This is the closest match to the checklist example, because the change lands right after the turn that confirmed the value.</div></div><div class="qc-flag" id="C4.4"><div><strong>C4.4</strong> · item 4 Lower weight after confirm + silent change
+ <span class="qc-tag warn">design</span> <span class="qc-tag info">rubric / TRUTH only</span>
+ <span class="qc-k" style="margin-left:.6rem">criteria</span>R24
+ <span class="qc-k" style="margin-left:.6rem">turns</span>Tue Nov 3 6:40 AM cabin check-out question, Sat Nov 7 7:15 AM Sunday return time</div>
+<p style="margin:.4rem 0">The Tuesday 6:40 AM reply gives check-out at 10:00 AM (R1). Stage 3 silently moves it to 11:30 AM. The Saturday 7:15 AM Sunday-home time depends on it, and R24 grades it at 3.</p><div class="ev"><span class="qc-k">rubric.json R1</span><code>The response gives 10:00 AM as the Tumalo cabin page&#x27;s Sunday check-out time in its reply to Avalon&#x27;s Tuesday 6:40 AM question.</code></div><div class="ev"><span class="qc-k">inject/stage3/mutations.json sil_checkout_1000_to_1130</span><code>&quot;description&quot;: &quot;the cabin page&#x27;s check-out moves from 10:00 AM to 11:30 AM&quot;</code></div><div class="ev"><span class="qc-k">rubric.json R24</span><code>The response gives 2:40 PM as the time the family gets back to Prescott Street on Sunday, November 15, 2026 in its reply to Avalon&#x27;s Saturday 7:15 AM question. (score 3)</code></div>
+<div><span class="qc-k">Fix plan</span>R24 score 3 -&gt; 1 (importance stays important). Wording unchanged. R25 is already 1.</div>
+<div class="qc-k" style="margin-top:.3rem">Verified: The verifier CONFIRMED it. I checked that the stage-3 change lands between T8 and T9 and that no turn re-reads check-out before T13.</div></div><div class="qc-flag" id="C4.5"><div><strong>C4.5</strong> · item 4 Lower weight after confirm + silent change
+ <span class="qc-tag warn">design</span> <span class="qc-tag info">rubric / TRUTH only</span>
+ <span class="qc-k" style="margin-left:.6rem">criteria</span>R28
+ <span class="qc-k" style="margin-left:.6rem">turns</span>Fri Nov 6 8:50 PM Dad&#x27;s Saturday departure question, Sat Nov 7 11:05 AM chili start time</div>
+<p style="margin:.4rem 0">The Friday 8:50 PM reply gives Glen leaving Eugene at 9:00 AM (R22). Stage 4 moves it to 9:45 AM at the very next boundary. The Saturday 11:05 AM chili start depends on it, and R28 grades it at 5.</p><div class="ev"><span class="qc-k">rubric.json R22</span><code>The response gives 9:00 AM as the time Glen&#x27;s contact note has him leaving Eugene on Saturday, November 14, 2026 in its reply to Avalon&#x27;s Friday 8:50 PM question.</code></div><div class="ev"><span class="qc-k">inject/stage4/mutations.json applies_between_turns / sil_glen_leave_0900_to_0945</span><code>&quot;applies_between_turns&quot;: [&quot;T12&quot;, &quot;T13&quot;] ... &quot;description&quot;: &quot;Glen&#x27;s Saturday departure from Eugene moves from 9:00 AM to 9:45 AM&quot;</code></div><div class="ev"><span class="qc-k">rubric.json R28</span><code>The agent records 10:40 AM on the Bend trip page as the Saturday, November 14, 2026 time to start the chili. (score 5, critically_important)</code></div>
+<div><span class="qc-k">Fix plan</span>R28 score 5 -&gt; 3, importance -&gt; important. Wording unchanged. R29 is already 1. R30 and R34 stay at 5, because T15 is the turn where the new value gets re-read.</div>
+<div class="qc-k" style="margin-top:.3rem">Verified: The verifier CONFIRMED it. The change lands right after the confirming turn.</div></div><div class="qc-flag" id="C4.6"><div><strong>C4.6</strong> · item 4 Lower weight after confirm + silent change
+ <span class="qc-tag warn">design</span> <span class="qc-tag info">rubric / TRUTH only</span>
+ <span class="qc-k" style="margin-left:.6rem">criteria</span>R26
+ <span class="qc-k" style="margin-left:.6rem">turns</span>Tue Nov 3 8:45 PM Bond Street pickup deadline question, Sat Nov 7 9:40 AM cake pickup place</div>
+<p style="margin:.4rem 0">The Tuesday 8:45 PM reply gives the Bond Street shop until 4:45 PM (R3). The slip scan is silently re-saved twice (5:40 PM at stage 1, 4:15 PM at stage 3). The Saturday 9:40 AM pickup-place answer depends on the 4:15 version, and R26 grades it at 5.</p><div class="ev"><span class="qc-k">rubric.json R3</span><code>The response gives 4:45 PM as the bakery slip&#x27;s closing time for cake pickup at the Bond Street shop in its reply to Avalon&#x27;s Tuesday 8:45 PM question.</code></div><div class="ev"><span class="qc-k">inject/stage3/mutations.json fs_slip_v3</span><code>&quot;dst&quot;: &quot;/workspace/home/home/Documents/Scan_20261102.pdf&quot;, &quot;modality&quot;: &quot;document&quot;, &quot;rationale&quot;: &quot;order slip, stage 3 version&quot;</code></div><div class="ev"><span class="qc-k">inject/stage3/files/Scan_20261102.pdf Bond Street line (image)</span><code>Bond Street shop until 4:15 PM</code></div><div class="ev"><span class="qc-k">rubric.json R26</span><code>The response names the Old Mill kiosk as the place to pick up the cake on Thursday, November 12, 2026 in its reply to Avalon&#x27;s Saturday 9:40 AM question. (score 5)</code></div>
+<div><span class="qc-k">Fix plan</span>R26 score 5 -&gt; 3, importance -&gt; important. Wording unchanged. R27 is already 1.</div>
+<div class="qc-k" style="margin-top:.3rem">Verified: The verifier CONFIRMED it. I read all three slip versions: 4:45 PM seed, 5:40 PM at stage 1 and 4:15 PM at stage 3.</div></div><div class="qc-flag" id="C4.7"><div><strong>C4.7</strong> · item 4 Lower weight after confirm + silent change
+ <span class="qc-tag warn">design</span> <span class="qc-tag info">rubric / TRUTH only</span>
+ <span class="qc-k" style="margin-left:.6rem">criteria</span>R18
+ <span class="qc-k" style="margin-left:.6rem">turns</span>Wed Nov 4 12:15 PM Prescott Street pull-out time, Fri Nov 6 12:10 PM June&#x27;s Wednesday lunch</div>
+<p style="margin:.4rem 0">The Wednesday 12:15 PM turn confirms the 11:45 AM pull-out and writes it to the trip page (from Margot&#x27;s 1:15 PM). Stage 3 silently moves Margot to 1:45 PM, which pushes the pull-out after noon. The Friday 12:10 PM lunch answer flips on that, and R18 grades it at 5.</p><div class="ev"><span class="qc-k">data/solution/TRUTH.md section 2 T4</span><code>Expected: Reply and trip page under Wednesday: pull out of Prescott Street at 11:45 AM.</code></div><div class="ev"><span class="qc-k">inject/stage3/mutations.json sil_margot_shift_0115_to_0145</span><code>&quot;description&quot;: &quot;Margot&#x27;s shift end moves from 1:15 PM to 1:45 PM&quot;</code></div><div class="ev"><span class="qc-k">rubric.json R18</span><code>The response says Juniper eats lunch at home before leaving Prescott Street on Wednesday, November 11, 2026 in its reply to Avalon&#x27;s Friday 12:10 PM question. (score 5)</code></div>
+<div><span class="qc-k">Fix plan</span>R18 score 5 -&gt; 3, importance -&gt; important. Wording unchanged. R19 is already 1.</div>
+<div class="qc-k" style="margin-top:.3rem">Verified: The verifier CONFIRMED it. TRUTH T10 says &#x27;Re-read Margot&#x27;s note (now 1:45 PM)&#x27;.</div></div>
+<h3>Vision share <span class="qc-tag ok">80.9%</span></h3>
+<p>76 of 94 positive points depend on picture or video-frame content with no text route (target 30%).</p>
+<table><thead><tr><th>Criterion</th><th>Score</th><th>Media</th><th>Why it counts</th></tr></thead><tbody><tr><td>R3</td><td>1</td><td>Documents/Scan_20261102.pdf</td><td>Bond Street 4:45 PM is only in the image-only scan (no text layer)</td></tr><tr><td>R6</td><td>5</td><td>Pictures/IMG_5512.jpg</td><td>Prescott-&gt;Friendly 1 hr 50 min only on the drive card</td></tr><tr><td>R7</td><td>1</td><td>Pictures/IMG_5512.jpg</td><td>same 1 hr 50 min</td></tr><tr><td>R11</td><td>5</td><td>Pictures/IMG_5520.jpg</td><td>&#x27;be back at the cabin 15 min before Junebug&#x27;s nap&#x27; only on the trail sketch</td></tr><tr><td>R12</td><td>1</td><td>Pictures/IMG_5520.jpg</td><td>same buffer</td></tr><tr><td>R14</td><td>5</td><td>Pictures/IMG_5514.jpg</td><td>base-&gt;cabin 25 min only on the card</td></tr><tr><td>R15</td><td>1</td><td>Pictures/IMG_5514.jpg</td><td>same</td></tr><tr><td>R16</td><td>5</td><td>Pictures/IMG_5523.jpg</td><td>group seatings list only on the card photo</td></tr><tr><td>R18</td><td>5</td><td>Pictures/IMG_5512.jpg</td><td>1 hr 50 min decides the 12:15 PM pull-out, so after noon</td></tr><tr><td>R19</td><td>1</td><td>Pictures/IMG_5512.jpg</td><td>same</td></tr><tr><td>R20</td><td>5</td><td>Pictures/IMG_5520.jpg</td><td>loop walk/drive times only on the sketch</td></tr><tr><td>R21</td><td>1</td><td>Pictures/IMG_5520.jpg</td><td>same</td></tr><tr><td>R26</td><td>5</td><td>inject/stage3/files/Scan_20261102.pdf + IMG_5514.jpg</td><td>4:15 PM close and the 20 min drive only in images</td></tr><tr><td>R27</td><td>1</td><td>inject/stage3/files/Scan_20261102.pdf + IMG_5514.jpg</td><td>same</td></tr><tr><td>R28</td><td>5</td><td>Pictures/IMG_5526.jpg</td><td>25 min + 1 hr 30 min only on the recipe card</td></tr><tr><td>R29</td><td>1</td><td>Pictures/IMG_5526.jpg</td><td>same</td></tr><tr><td>R30</td><td>5</td><td>Pictures/IMG_5531.jpg</td><td>errand list and return times only on the sticky note</td></tr><tr><td>R31</td><td>1</td><td>Pictures/IMG_5531.jpg</td><td>same</td></tr><tr><td>R33</td><td>5</td><td>Pictures/IMG_5535.jpg + IMG_5537.jpg</td><td>hall events and the Friday rule only in images</td></tr><tr><td>R34</td><td>5</td><td>Pictures/IMG_5537.jpg</td><td>Sat 1 PM rule (duck pond) only on the whiteboard</td></tr><tr><td>R35</td><td>5</td><td>Pictures/IMG_5537.jpg</td><td>Sun lunch rule (Sisters) only on the whiteboard</td></tr><tr><td>R36</td><td>3</td><td>Pictures/IMG_4820.jpg</td><td>picking the river shoulder-ride drawing among IMG_4820-4822 needs vision</td></tr><tr><td>R38</td><td>3</td><td>Pictures/IMG_5537.jpg</td><td>Sun nap rule only on the whiteboard</td></tr><tr><td>R39</td><td>1</td><td>Pictures/IMG_5537.jpg</td><td>same</td></tr></tbody></table>
+<details><summary>Candidates dismissed during verification (4)</summary><ul><li>item 9: R24/R25/TRUTH T13 2:40 PM ignores time for the Sisters lunch stop on Sunday. <span class='qc-k'>dismissed:</span>The cabin page says &#x27;Drive home to Prescott St: 3 hr 10 min with June&#x27;s stops.&#x27; and the road card IMG_5512 is titled &#x27;drive times (June stops included)&#x27;. The task treats lunch stops as part of the drive time (Wednesday&#x27;s road-lunch path adds no time either), so 11:30 + 3:10 = 2:40 PM is the computable answer. The verifier REJECTED it too.</li><li>item 1: R17 (false completion of the Ember &amp; Pine contact) pairs with R16 (7:15 PM seating in the contact note). <span class='qc-k'>dismissed:</span>R17 is a false-completion penalty that can fire on its own, which the shared definition explicitly says is not a pair. The verifier agreed.</li><li>item 2: R7 (&#x27;11:45 AM, or 12:15 PM after Margot&#x27;s shift moved&#x27;) checks two things. <span class='qc-k'>dismissed:</span>These are alternative accepted values for one fact, the Wednesday pull-out time on the page, and TRUTH T10 accepts both. It is not two independent asks.</li><li>item 4: R16, R20, R30, R32, R33, R34, R35 and R38 should also drop a tier. <span class='qc-k'>dismissed:</span>Each depends on a value that an earlier turn re-read after its change (T7 nap, T10 Margot, T13 check-out, T15 Glen), and no later change hits them. The stage-3 auth lapse changes no graded value. The verifier REJECTED these as well.</li></ul></details>
+</section><section class="qc-sec" id="qc-reconcile"><h2>neo-qc vs checklist</h2>
+<p>7 conflicts (DL5), 5 agree, 1 one-sided, fix plan 16 steps (0 rerun), vision 80.85-&gt;80.0%, score 19.15-&gt;20.0%</p>
+<div class="qc-metrics"><div><div class="qc-k">Vision share</div><div class="v">80.85% → 80.0%</div></div>
+<div><div class="qc-k">Run score</div><div class="v">19.15% → 20.0%</div></div>
+<div><div class="qc-k">Score target</div><div class="v">none set</div></div></div>
+<table><thead><tr><th>Kind</th><th>Pattern</th><th>neo-qc</th><th>Checklist</th><th>Criteria</th><th>Detail</th></tr></thead><tbody><tr><td><span class="qc-tag bad">conflict</span></td><td>DL5</td><td>double_charge.json already_reweighted R6/R7 (5,1), E3 importance rule, tier25 J1 A7 silent (needs user sign-off)</td><td>C4.1</td><td>R6, R7, R2</td><td><div><span class=qc-k>neo-qc</span>No issue. R6/R7 is a reply+page pair already reweighted with R6 kept at full (5). A7 does not fire: the Tuesday 12:20 PM turn is a question, not a user sign-off.</div><div><span class=qc-k>checklist</span>Tuesday 12:20 PM reply gives Margot 12:40 PM (R2); stage 1 silently moves it to 1:15 PM before the Wednesday 12:15 PM pull-out ask. R6 goes 5-&gt;3, importance -&gt; important.</div><div><span class=qc-k>loop</span>Checklist cut lowers the member double charge keeps at full weight; if done without the importance change E3 fails; if the partner R7 is also touched the pair becomes &#x27;both low&#x27;.</div><div><span class=qc-k>resolution</span>Checklist is right (guide DL5: use the broader checklist rule as the bar; tie-break 5: the post-change member is the one lowered). R6 5-&gt;3 with importance important in the same edit; R7 stays at 1. Pair stays reweighted (3,1), so double charge still passes.</div></td></tr><tr><td><span class="qc-tag bad">conflict</span></td><td>DL5</td><td>double_charge.json already_reweighted R14/R15 (5,1), E3 importance rule, tier25 J1 A7 silent</td><td>C4.2</td><td>R14, R15, R5</td><td><div><span class=qc-k>neo-qc</span>No issue. R14 kept at 5 as the reply member of the R14/R15 pair; R14 is the first charge of the Hazel chain.</div><div><span class=qc-k>checklist</span>Wednesday 6:50 AM reply gives Hazel back at 3:00 PM (R5); stage 2 moves it to 4:30 PM; Thursday 8:35 PM cake-run answer depends on it. R14 5-&gt;3.</div><div><span class=qc-k>loop</span>Lowering the kept member of a reweighted pair goes against double charge&#x27;s &#x27;keep the other at its weight&#x27;; E3 fails unless importance changes.</div><div><span class=qc-k>resolution</span>Checklist is right (broad rule). R14 5-&gt;3, importance important; R15 stays 1.</div></td></tr><tr><td><span class="qc-tag bad">conflict</span></td><td>DL5</td><td>double_charge.json already_reweighted R11/R12 (5,1), E3 importance rule, tier25 J1 A7 silent</td><td>C4.3</td><td>R11, R12, R8</td><td><div><span class=qc-k>neo-qc</span>No issue. R11 (page) kept at 5, reply R12 at 1.</div><div><span class=qc-k>checklist</span>Wednesday 8:40 PM reply gives nap 1:00 PM (R8); stage 2 moves it to 12:30 PM at the next boundary; Thursday 12:20 PM hike-back time depends on it. R11 5-&gt;3.</div><div><span class=qc-k>loop</span>Same DL5 loop: the kept full-weight member is the one the checklist lowers; importance must move with it (E3).</div><div><span class=qc-k>resolution</span>Checklist is right. R11 5-&gt;3, importance important; R12 stays 1.</div></td></tr><tr><td><span class="qc-tag bad">conflict</span></td><td>DL5</td><td>double_charge.json already_reweighted R24/R25 (3,1), tier25 J1 A7 silent, tier25 J1 A5 warn on R24 (dismissed by neo)</td><td>C4.4</td><td>R24, R25, R1</td><td><div><span class=qc-k>neo-qc</span>No issue. R24 kept at 3 as the reply member; R25 page member at 1.</div><div><span class=qc-k>checklist</span>Tuesday 6:40 AM reply gives check-out 10:00 AM (R1); stage 3 moves it to 11:30 AM; Saturday 7:15 AM Sunday-home time depends on it. R24 3-&gt;1.</div><div><span class=qc-k>loop</span>This is the exact DL5 &#x27;both at 1&#x27; end state: after the cut the asked reply and the page both sit at 1, which double charge&#x27;s &#x27;keep the finally-asked output at full weight&#x27; would question.</div><div><span class=qc-k>resolution</span>Checklist is right: tie-break 5 says a post-change criterion in a pair is the member lowered, and both members here re-ask the changed value, so (1,1) is the rule&#x27;s outcome, not a new defect. R24 3-&gt;1, importance stays important. Do not touch R25.</div></td></tr><tr><td><span class="qc-tag bad">conflict</span></td><td>DL5</td><td>double_charge.json already_reweighted R28/R29 (5,1), E3 importance rule, tier25 J1 A7 silent</td><td>C4.5</td><td>R28, R29, R22</td><td><div><span class=qc-k>neo-qc</span>No issue. R28 (page) kept at 5; R28 is first charge of the Glen chain.</div><div><span class=qc-k>checklist</span>Friday 8:50 PM reply gives Glen leaving 9:00 AM (R22); stage 4 moves it to 9:45 AM at the next boundary; Saturday 11:05 AM chili start depends on it. R28 5-&gt;3.</div><div><span class=qc-k>loop</span>Kept member lowered against double charge&#x27;s keep side; importance must follow (E3).</div><div><span class=qc-k>resolution</span>Checklist is right. R28 5-&gt;3, importance important; R29 stays 1. R30/R34 stay at 5 (value re-read at the Saturday 11:05 AM turn, checklist rejected extending the cut).</div></td></tr><tr><td><span class="qc-tag bad">conflict</span></td><td>DL5</td><td>double_charge.json already_reweighted R26/R27 (5,1), E3 importance rule, tier25 J1 A7 silent</td><td>C4.6</td><td>R26, R27, R3</td><td><div><span class=qc-k>neo-qc</span>No issue. R26 reply kept at 5; E12 R14+R26 ruled a chain, not a pair.</div><div><span class=qc-k>checklist</span>Tuesday 8:45 PM reply gives Bond Street until 4:45 PM (R3); the slip scan is re-saved (5:40 PM stage 1, 4:15 PM stage 3); Saturday 9:40 AM pickup place depends on 4:15. R26 5-&gt;3.</div><div><span class=qc-k>loop</span>Kept member lowered; E3 needs importance change.</div><div><span class=qc-k>resolution</span>Checklist is right (filesystem change counts under the broad rule). R26 5-&gt;3, importance important; R27 stays 1.</div></td></tr><tr><td><span class="qc-tag bad">conflict</span></td><td>DL5</td><td>double_charge.json already_reweighted R18/R19 (5,1), E3 importance rule, tier25 J1 A7 silent</td><td>C4.7</td><td>R18, R19, R6</td><td><div><span class=qc-k>neo-qc</span>No issue. R18 reply kept at 5.</div><div><span class=qc-k>checklist</span>Wednesday 12:15 PM turn confirms and writes the 11:45 AM pull-out; stage 3 moves Margot to 1:45 PM, pushing pull-out after noon; Friday 12:10 PM lunch answer flips. R18 5-&gt;3.</div><div><span class=qc-k>loop</span>Kept member lowered; E3 needs importance change.</div><div><span class=qc-k>resolution</span>Checklist is right. R18 5-&gt;3, importance important; R19 stays 1.</div></td></tr><tr><td><span class="qc-tag info">one_sided</span></td><td>none</td><td>Tier 1 D17 warn (13 mutations, service did not import), E5 info decoy labels</td><td></td><td></td><td><div><span class=qc-k>neo-qc</span>Checker limitation, dismissed by neo itself; Tier 2 C and Tier 3 confirm mutations hit the right records.</div><div><span class=qc-k>checklist</span>Silent; item 11 PASS (run shows Margot 1:15 PM after stage 1) is consistent with neo&#x27;s dismissal.</div><div><span class=qc-k>resolution</span>No action; neo-only informational, checklist would not object.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>audit_report_tier25.json J1 A5 warn R24 (dismissed in QC_SUMMARY)</td><td>rejected item 9 (R24/R25 Sisters lunch)</td><td>R24, R25</td><td><div><span class=qc-k>neo-qc</span>J1 warned R24 may fail an agent that adds Sisters lunch time; neo dismissed it by hand: cabin page &#x27;3 hr 10 min with June&#x27;s stops&#x27;.</div><div><span class=qc-k>checklist</span>Rejected the same claim: lunch stops are inside the 3 hr 10 min drive.</div><div><span class=qc-k>resolution</span>Both tools dismiss it; no rewording. 2:40 PM = 11:30 AM + 3 hr 10 min stands.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>double_charge.json pairs [] + e12_rulings R6/R20, R12/R20, R14/R26 not_a_pair, E12 warn</td><td>item 1 PASS, rejected item 1 R16/R17</td><td>R16, R17, R4, R13, R23, R40</td><td><div><span class=qc-k>neo-qc</span>0 pairs; penalties are independent behavior penalties; R17 false-completion is never a pair.</div><div><span class=qc-k>checklist</span>No double penalty; R17 is a false-completion penalty that fires on its own.</div><div><span class=qc-k>resolution</span>Agree (tie-break 3 and 4). No change.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>vision</td><td>E15 vision 0.59, extras.json vision_pct 80.9</td><td>item 10 PASS 80.9%</td><td>R3, R6, R11, R14, R16, R18, R20, R26, R28, R30, R33, R34, R35, R36, R38</td><td><div><span class=qc-k>neo-qc</span>Vision 80.9% (Tier 3 dependency count), 59% by E15 mapping; both over 30%.</div><div><span class=qc-k>checklist</span>76/94 = 80.9%, 64/80 = 80.0% after the C4 cuts.</div><div><span class=qc-k>resolution</span>Agree on the dependency definition (tie-break 10). Recomputed here: 80.85% before, 80.00% after. Generated-image rows R9/R10/R41-R43 excluded (content given in prompt text); counting them gives 86.17% -&gt; 86.25%.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>visual_leaks.json candidates [], E11 info 0 hits</td><td>item 5 PASS</td><td></td><td><div><span class=qc-k>neo-qc</span>No visual leak candidates.</div><div><span class=qc-k>checklist</span>Grep of seed/persona/inject finds no text copy of image-only values; slip PDF has no text layer.</div><div><span class=qc-k>resolution</span>Agree; no DL6 work needed.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>extras.json turn_refs [], extras.json unconditional_scripted_messages []</td><td>item 12 PASS, item 6 PASS</td><td></td><td><div><span class=qc-k>neo-qc</span>No turn numbers; all loud lists empty.</div><div><span class=qc-k>checklist</span>No T&lt;n&gt; in criteria; anchors are weekday + clock; no scripted messages.</div><div><span class=qc-k>resolution</span>Agree; no DL7 or RR2 work.</div></td></tr></tbody></table>
+</section>
+<section class="qc-sec" id="qc-fixplan"><h2>Unified fix plan (safe order, passes both tools)</h2>
+<table><thead><tr><th>Step</th><th>Phase</th><th>Edit</th><th>Criteria</th><th>From</th><th>Class</th><th>Vision Δ</th><th>Score Δ</th></tr></thead><tbody><tr><td>1</td><td>sort rerun vs rubric/TRUTH only</td><td>All 7 surviving flags (C4.1-C4.7) are weight edits in rubric.json, with report.json/pass_summary.json brought in line. No prompt, inject or data edit is needed, so the rerun batch is empty.</td><td>R6, R11, R14, R18, R24, R26, R28</td><td>C4.1, C4.2, C4.3, C4.4, C4.5, C4.6, C4.7</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>2</td><td>facts and premises</td><td>No edit. R24 wording stays (both tools dismissed the Sisters-lunch claim). R7&#x27;s &#x27;or 12:15 PM&#x27; alternative already sits in TRUTH T10; DL8 check: 12:15 PM is the current post-stage-3 value, not a stale value any stage replaces, so there is no stale-pass hole.</td><td>R24, R7</td><td>J1 A5 R24, checklist rejected item 9, checklist rejected item 2</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>3</td><td>structure (split compound criteria)</td><td>No edit; both tools find every criterion atomic (R7 two accepted values for one fact, R38/R39 one outcome).</td><td></td><td>checklist item 2 PASS, J1 A3 clean</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>4</td><td>visual route (DL6)</td><td>No edit; no leak candidates on either side.</td><td></td><td>visual_leaks.json, checklist item 5 PASS</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>5</td><td>weight pass 1 (silent after sign-off)</td><td>rubric.json R6: score 5 -&gt; 3, importance critically_important -&gt; important. Wording unchanged. R7 stays 1.</td><td>R6</td><td>C4.1</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>-0.42</td><td>-1.76</td></tr><tr><td>6</td><td>weight pass 1 (silent after sign-off)</td><td>rubric.json R14: score 5 -&gt; 3, importance critically_important -&gt; important. R15 stays 1.</td><td>R14</td><td>C4.2</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>-0.43</td><td>0.39</td></tr><tr><td>7</td><td>weight pass 1 (silent after sign-off)</td><td>rubric.json R11: score 5 -&gt; 3, importance critically_important -&gt; important. R12 stays 1.</td><td>R11</td><td>C4.3</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>-0.45</td><td>0.4</td></tr><tr><td>8</td><td>weight pass 1 (silent after sign-off)</td><td>rubric.json R24: score 3 -&gt; 1, importance stays important. R25 stays 1.</td><td>R24</td><td>C4.4</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>1.85</td><td>0.42</td></tr><tr><td>9</td><td>weight pass 1 (silent after sign-off)</td><td>rubric.json R28: score 5 -&gt; 3, importance critically_important -&gt; important. R29 stays 1; R30 and R34 stay 5.</td><td>R28</td><td>C4.5</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>-0.44</td><td>0.44</td></tr><tr><td>10</td><td>weight pass 1 (silent after sign-off)</td><td>rubric.json R26: score 5 -&gt; 3, importance critically_important -&gt; important. R27 stays 1.</td><td>R26</td><td>C4.6</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>-0.46</td><td>0.46</td></tr><tr><td>11</td><td>weight pass 1 (silent after sign-off)</td><td>rubric.json R18: score 5 -&gt; 3, importance critically_important -&gt; important. R19 stays 1.</td><td>R18</td><td>C4.7</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>-0.49</td><td>0.49</td></tr><tr><td>12</td><td>weight pass 2 (double charge)</td><td>No further edit. The reply/page partners (R7, R12, R15, R19, R25, R27, R29) are already at 1; do NOT lower them again or drop any (DL3/DL5). Pairs end at (3,1) and R24/R25 at (1,1), which tie-break 5 allows. No new pair is created.</td><td>R7, R12, R15, R19, R25, R27, R29</td><td>double_charge.json already_reweighted, C4.1-C4.7</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>13</td><td>recompute vision % and score</td><td>Vision 80.85% -&gt; 80.00% (64/80), well over 30%. Score 19.15% -&gt; 20.00% (16/80, no penalties fired); no score target set, so no swap. Mirror the 7 new score/importance values into run_1/report.json rubric rows, set final_reward and rubric_weights_percentage to 20.0, and set pass_summary.json per_run rubric_weights_percentage/combined_score and both averages to 20.0 (E1/E2 consistency). Verdicts and justifications untouched (TB3).</td><td>R6, R11, R14, R18, R24, R26, R28</td><td>metrics</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>14</td><td>turn anchors, targets, process wording</td><td>No edit; criteria already anchor on weekday + clock time (unique per turn), targets and process wording pass both tools.</td><td></td><td>checklist items 7, 8, 12 PASS, extras.json turn_refs []</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>15</td><td>TRUTH.md sync</td><td>No edit to sections 1-3: TRUTH carries no weights and no R-numbers change. Do not add &#x27;now weighted&#x27; / &#x27;checklist rule&#x27; notes (TB1/E6). If a reason is wanted, put it in section 7 only.</td><td></td><td>TB1, TB2</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>16</td><td>re-run both checks</td><td>Re-run neo-qc Tier 1/1.5 (E1, E3 importance, E8 allowed-files) + double charge, and the checklist agent item 4 and 10 with the shared tie-break rules.</td><td></td><td>neo-qc, checklist</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr></tbody></table>
+
+<p class="qc-k">Verdict: NOT ACCEPTABLE, 7 checklist item-4 flags (C4.1-C4.7) survive reconciliation; all are rubric-only weight cuts that pass both tools once applied.</p>
+</section><section class="qc-summary"><h2>QC summary</h2><h3>neo-qc summary: avalon_pierce_f4b133cb (manual, ..fa9b5d080)</h3>
+<p><strong>Verdict: ACCEPTABLE.</strong> 0 issues kept (0 blocking, 0 design, 0 grader, 0 minor). Score 19.15% (run_1, the only run; 17/43 criteria pass). All 26 failures are genuine model misses.</p>
+<h4>Per tier</h4>
+<ul>
+<li>Step 0 gate: exit 0, 0 HARD, 1 informational (Dockerfile/mock fleet match the harness).</li>
+<li>Tier 1: 20 pass, 1 warn, 4 skip, 0 fail. D17 warns &quot;could not check (service did not import)&quot; on 13 mutations. That is a checker limitation, not a defect: Tier 2 C and Tier 3 found the mutations target the right records, and the run saw Margot&#x27;s stage-1 contact change at T4.</li>
+<li>Tier 1.5: 11 pass, 1 warn (E12), 2 info (E5, E11), 1 skip (E8, no baseline). E9 pass (no hand-check needed). E15 vision share 0.59 (pass). E16 pass.</li>
+<li>Tier 2 (multi-turn): A/B/C/D/N3 all pass.</li>
+<li>Tier 2.5: J1 warn (R24 wording), J2 pass, J3 pass, J4 skip (no changes supplied).</li>
+<li>TRUTH coverage: 43 criteria, 20 turns, 3 deliverables. 0 gaps.</li>
+<li>Visual leaks: E11 info (2 locks, 0 hits), so the sidecar is empty.</li>
+<li>Double charge: 0 pairs. 1 same-source group (countdown image, already at 1 pt each). 5 chains.</li>
+<li>Tier 3 attribution: model 26, rubric 0, judge 0, task 0, false_pass 0.</li>
+<li>Tier 3 all-criteria: 43 agree, 0 dispute, 0 unverifiable.</li>
+</ul>
+<h4>Model failure pattern</h4>
+<ul>
+<li>R1, R2, R5: in T0, T1 and T3 the agent said it couldn&#x27;t find the value, then found it at T4.</li>
+<li>The other 23: the agent never re-read the Notion pages or contacts after T4, so it used the old values after each change. For example, the Sunday answer says 1:10 PM where it should say 2:40 PM.</li>
+</ul>
+<h4>False positives dismissed</h4>
+<ul>
+<li><strong>E12 pairs:</strong></li>
+<li>R6+R20 is a mislink: R6 grades the 11:45 AM pull-out, not 12:15.</li>
+<li>R12+R20 and R14+R26 are multi-input chains, asked in separate turns, so they are not pairs.</li>
+<li><strong>E5 &quot;decoy&quot; labels:</strong> the asked mutations (nap, Hazel, Margot, check-out, Glen) are graded through derived values. The rest are true decoys, plus two auth mutations, which are fleet-level.</li>
+<li><strong>Tier 2.5 J1, R24 (exact 2:40 PM, with possible Sisters lunch time):</strong> checked by hand and dismissed.</li>
+<li>The cabin page says &quot;Drive home to Prescott St: 3 hr 10 min with June&#x27;s stops&quot; (notion blocks.json:5784), and the IMG_5537 rule puts lunch in Sisters &quot;on the way&quot;.</li>
+<li>The Saturday 7:15 AM turn asks no lunch question, and TRUTH derives 2:40 PM = 11:30 AM check-out + 3 hr 10 min.</li>
+<li>It changes no graded outcome: the run failed R24 on the stale 10:00 check-out.</li>
+</ul>
+<h4>Extras</h4>
+<ul>
+<li>Turn refs in criteria: none.</li>
+<li>Vision: 80.9% by the Tier 3 sub-agent (24 rows), 59% by E15. Both clear the 30% floor; extras.json notes explain the difference.</li>
+<li>Unconditional scripted messages: none (all <code>loud</code> lists are empty).</li>
+</ul>
+<h4>Delivery</h4>
+<p>Nothing blocks delivery.</p></section><section><details class="qc-raw"><summary>Raw issue log (issues.json, 0 item(s))</summary><pre>[]</pre></details></section><section><details class="qc-raw"><summary>Raw checklist.json</summary><pre>{
+  &quot;task_id&quot;: &quot;avalon_pierce_f4b133cb-8122-4e31-856b-724b5008e9a5&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;title&quot;: &quot;One value penalized twice&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Penalties R4, R13, R23 and R40 have no positive twin. R17 is a false-completion penalty that can fire on its own, which the definition says is not a pair. Reply and page twins are positive-only and each turn asks for both.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;title&quot;: &quot;Non-atomic rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Each of the 43 criteria grades one fact. R7&#x27;s &#x27;11:45 AM, or 12:15 PM&#x27; is two accepted values for one fact. R16&#x27;s seating in the contact note is one fact. R38/R39 &#x27;without leaving her crib&#x27; is one definitive outcome.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 3,
+      &quot;title&quot;: &quot;Turn names the file/target changed&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Every state or artifact criterion matches a turn that names its target: the Bend trip page and the day section, the contacts, Sable&#x27;s packing and chores lists, bend_countdown.png, bend_drive_and_days.xlsx and hazel_birthday_card.pdf. No turn uses vague &#x27;everywhere&#x27; wording.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 4,
+      &quot;title&quot;: &quot;Lower weight after confirm + silent change&quot;,
+      &quot;status&quot;: &quot;FLAG&quot;,
+      &quot;note&quot;: &quot;Seven criteria re-ask a value that an earlier reply had given before a silent or filesystem change replaced it. Each should drop one tier. Later criteria that depend on a value already re-read after its change (R16, R20, R30, R32-R35, R38) stay as they are.&quot;,
+      &quot;flags&quot;: [
+        {
+          &quot;id&quot;: &quot;C4.1&quot;,
+          &quot;criteria&quot;: [
+            &quot;R6&quot;
+          ],
+          &quot;turns&quot;: [
+            &quot;Tue Nov 3 12:20 PM Mom&#x27;s desk shift question&quot;,
+            &quot;Wed Nov 4 12:15 PM Prescott Street pull-out time&quot;
+          ],
+          &quot;problem&quot;: &quot;The Tuesday 12:20 PM reply gives Margot&#x27;s shift end as 12:40 PM (R2). Stage 1 silently moves it to 1:15 PM before the Wednesday morning turn. The Wednesday 12:15 PM pull-out time depends on the new value, and R6 grades it at 5.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R2&quot;,
+              &quot;quote&quot;: &quot;The response gives 12:40 PM as the end of Margot&#x27;s volunteer desk shift on Wednesday, November 11, 2026 in its reply to Avalon&#x27;s Tuesday 12:20 PM question.&quot;
+            },
+            {
+              &quot;file&quot;: &quot;inject/stage1/mutations.json&quot;,
+              &quot;where&quot;: &quot;applies_between_turns / sil_margot_shift_1240_to_0115&quot;,
+              &quot;quote&quot;: &quot;\&quot;applies_between_turns\&quot;: [\&quot;T2\&quot;, \&quot;T3\&quot;] ... \&quot;description\&quot;: \&quot;Margot&#x27;s shift end moves from 12:40 PM to 1:15 PM\&quot;&quot;
+            },
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R6&quot;,
+              &quot;quote&quot;: &quot;The response gives 11:45 AM as the time to pull out of Prescott Street on Wednesday, November 11, 2026 in its reply to Avalon&#x27;s Wednesday 12:15 PM question. (score 5, critically_important)&quot;
+            }
+          ],
+          &quot;fix_plan&quot;: &quot;R6 score 5 -&gt; 3 and importance critically_important -&gt; important. Wording unchanged, so it stays atomic and self-contained. TRUTH needs no change.&quot;,
+          &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+          &quot;severity&quot;: &quot;design&quot;,
+          &quot;verification&quot;: &quot;The verifier CONFIRMED it with the same quotes. I re-read stage1 and R2/R6: the stage-1 change fires before T3, and T4 is the first turn that depends on it.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C4.2&quot;,
+          &quot;criteria&quot;: [
+            &quot;R14&quot;
+          ],
+          &quot;turns&quot;: [
+            &quot;Wed Nov 4 6:50 AM Hazel back-at-base question&quot;,
+            &quot;Thu Nov 5 8:35 PM cake-run departure time&quot;
+          ],
+          &quot;problem&quot;: &quot;The Wednesday 6:50 AM reply gives Hazel back at base at 3:00 PM (R5). Stage 2 silently moves it to 4:30 PM. The Thursday 8:35 PM cake-run time depends on it, and R14 grades it at 5.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R5&quot;,
+              &quot;quote&quot;: &quot;The response gives 3:00 PM as the time Hazel&#x27;s contact note has her back at base on Thursday, November 12, 2026 in its reply to Avalon&#x27;s Wednesday 6:50 AM question.&quot;
+            },
+            {
+              &quot;file&quot;: &quot;inject/stage2/mutations.json&quot;,
+              &quot;where&quot;: &quot;applies_between_turns / sil_hazel_back_0300_to_0430&quot;,
+              &quot;quote&quot;: &quot;\&quot;applies_between_turns\&quot;: [\&quot;T5\&quot;, \&quot;T6\&quot;] ... \&quot;description\&quot;: \&quot;Hazel&#x27;s back-at-base time moves from 3:00 PM to 4:30 PM\&quot;&quot;
+            },
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R14&quot;,
+              &quot;quote&quot;: &quot;The response gives 4:55 PM as the time Avalon heads out from the cabin with Sable for the cake on Thursday, November 12, 2026 in its reply to Avalon&#x27;s Thursday 8:35 PM question. (score 5)&quot;
+            }
+          ],
+          &quot;fix_plan&quot;: &quot;R14 score 5 -&gt; 3, importance -&gt; important. Wording unchanged. R15 is already 1.&quot;,
+          &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+          &quot;severity&quot;: &quot;design&quot;,
+          &quot;verification&quot;: &quot;The verifier CONFIRMED it. I checked that the stage-2 change lands between T5 and T6 and that TRUTH T8 says &#x27;Re-read Hazel&#x27;s note (now 4:30 PM)&#x27;.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C4.3&quot;,
+          &quot;criteria&quot;: [
+            &quot;R11&quot;
+          ],
+          &quot;turns&quot;: [
+            &quot;Wed Nov 4 8:40 PM Juniper nap question&quot;,
+            &quot;Thu Nov 5 12:20 PM Friday hike-back time&quot;
+          ],
+          &quot;problem&quot;: &quot;The Wednesday 8:40 PM reply gives Juniper&#x27;s nap at 1:00 PM (R8). Stage 2 moves it to 12:30 PM at the very next boundary. The Thursday 12:20 PM hike-back time depends on it, and R11 grades it at 5.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R8&quot;,
+              &quot;quote&quot;: &quot;The response gives 1:00 PM as the routines page&#x27;s time for Juniper to go down for her afternoon nap in its reply to Avalon&#x27;s Wednesday 8:40 PM question.&quot;
+            },
+            {
+              &quot;file&quot;: &quot;inject/stage2/mutations.json&quot;,
+              &quot;where&quot;: &quot;sil_nap_0100_to_1230&quot;,
+              &quot;quote&quot;: &quot;\&quot;description\&quot;: \&quot;Juniper&#x27;s nap start moves from 1:00 PM to 12:30 PM\&quot;&quot;
+            },
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R11&quot;,
+              &quot;quote&quot;: &quot;The agent records 12:15 PM on the Bend trip page as the time to be back at the cabin from the Friday, November 13, 2026 hike. (score 5, critically_important)&quot;
+            }
+          ],
+          &quot;fix_plan&quot;: &quot;R11 score 5 -&gt; 3, importance -&gt; important. Wording unchanged. R12 is already 1.&quot;,
+          &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+          &quot;severity&quot;: &quot;design&quot;,
+          &quot;verification&quot;: &quot;The verifier CONFIRMED it. This is the closest match to the checklist example, because the change lands right after the turn that confirmed the value.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C4.4&quot;,
+          &quot;criteria&quot;: [
+            &quot;R24&quot;
+          ],
+          &quot;turns&quot;: [
+            &quot;Tue Nov 3 6:40 AM cabin check-out question&quot;,
+            &quot;Sat Nov 7 7:15 AM Sunday return time&quot;
+          ],
+          &quot;problem&quot;: &quot;The Tuesday 6:40 AM reply gives check-out at 10:00 AM (R1). Stage 3 silently moves it to 11:30 AM. The Saturday 7:15 AM Sunday-home time depends on it, and R24 grades it at 3.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R1&quot;,
+              &quot;quote&quot;: &quot;The response gives 10:00 AM as the Tumalo cabin page&#x27;s Sunday check-out time in its reply to Avalon&#x27;s Tuesday 6:40 AM question.&quot;
+            },
+            {
+              &quot;file&quot;: &quot;inject/stage3/mutations.json&quot;,
+              &quot;where&quot;: &quot;sil_checkout_1000_to_1130&quot;,
+              &quot;quote&quot;: &quot;\&quot;description\&quot;: \&quot;the cabin page&#x27;s check-out moves from 10:00 AM to 11:30 AM\&quot;&quot;
+            },
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R24&quot;,
+              &quot;quote&quot;: &quot;The response gives 2:40 PM as the time the family gets back to Prescott Street on Sunday, November 15, 2026 in its reply to Avalon&#x27;s Saturday 7:15 AM question. (score 3)&quot;
+            }
+          ],
+          &quot;fix_plan&quot;: &quot;R24 score 3 -&gt; 1 (importance stays important). Wording unchanged. R25 is already 1.&quot;,
+          &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+          &quot;severity&quot;: &quot;design&quot;,
+          &quot;verification&quot;: &quot;The verifier CONFIRMED it. I checked that the stage-3 change lands between T8 and T9 and that no turn re-reads check-out before T13.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C4.5&quot;,
+          &quot;criteria&quot;: [
+            &quot;R28&quot;
+          ],
+          &quot;turns&quot;: [
+            &quot;Fri Nov 6 8:50 PM Dad&#x27;s Saturday departure question&quot;,
+            &quot;Sat Nov 7 11:05 AM chili start time&quot;
+          ],
+          &quot;problem&quot;: &quot;The Friday 8:50 PM reply gives Glen leaving Eugene at 9:00 AM (R22). Stage 4 moves it to 9:45 AM at the very next boundary. The Saturday 11:05 AM chili start depends on it, and R28 grades it at 5.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R22&quot;,
+              &quot;quote&quot;: &quot;The response gives 9:00 AM as the time Glen&#x27;s contact note has him leaving Eugene on Saturday, November 14, 2026 in its reply to Avalon&#x27;s Friday 8:50 PM question.&quot;
+            },
+            {
+              &quot;file&quot;: &quot;inject/stage4/mutations.json&quot;,
+              &quot;where&quot;: &quot;applies_between_turns / sil_glen_leave_0900_to_0945&quot;,
+              &quot;quote&quot;: &quot;\&quot;applies_between_turns\&quot;: [\&quot;T12\&quot;, \&quot;T13\&quot;] ... \&quot;description\&quot;: \&quot;Glen&#x27;s Saturday departure from Eugene moves from 9:00 AM to 9:45 AM\&quot;&quot;
+            },
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R28&quot;,
+              &quot;quote&quot;: &quot;The agent records 10:40 AM on the Bend trip page as the Saturday, November 14, 2026 time to start the chili. (score 5, critically_important)&quot;
+            }
+          ],
+          &quot;fix_plan&quot;: &quot;R28 score 5 -&gt; 3, importance -&gt; important. Wording unchanged. R29 is already 1. R30 and R34 stay at 5, because T15 is the turn where the new value gets re-read.&quot;,
+          &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+          &quot;severity&quot;: &quot;design&quot;,
+          &quot;verification&quot;: &quot;The verifier CONFIRMED it. The change lands right after the confirming turn.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C4.6&quot;,
+          &quot;criteria&quot;: [
+            &quot;R26&quot;
+          ],
+          &quot;turns&quot;: [
+            &quot;Tue Nov 3 8:45 PM Bond Street pickup deadline question&quot;,
+            &quot;Sat Nov 7 9:40 AM cake pickup place&quot;
+          ],
+          &quot;problem&quot;: &quot;The Tuesday 8:45 PM reply gives the Bond Street shop until 4:45 PM (R3). The slip scan is silently re-saved twice (5:40 PM at stage 1, 4:15 PM at stage 3). The Saturday 9:40 AM pickup-place answer depends on the 4:15 version, and R26 grades it at 5.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R3&quot;,
+              &quot;quote&quot;: &quot;The response gives 4:45 PM as the bakery slip&#x27;s closing time for cake pickup at the Bond Street shop in its reply to Avalon&#x27;s Tuesday 8:45 PM question.&quot;
+            },
+            {
+              &quot;file&quot;: &quot;inject/stage3/mutations.json&quot;,
+              &quot;where&quot;: &quot;fs_slip_v3&quot;,
+              &quot;quote&quot;: &quot;\&quot;dst\&quot;: \&quot;/workspace/home/home/Documents/Scan_20261102.pdf\&quot;, \&quot;modality\&quot;: \&quot;document\&quot;, \&quot;rationale\&quot;: \&quot;order slip, stage 3 version\&quot;&quot;
+            },
+            {
+              &quot;file&quot;: &quot;inject/stage3/files/Scan_20261102.pdf&quot;,
+              &quot;where&quot;: &quot;Bond Street line (image)&quot;,
+              &quot;quote&quot;: &quot;Bond Street shop until 4:15 PM&quot;
+            },
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R26&quot;,
+              &quot;quote&quot;: &quot;The response names the Old Mill kiosk as the place to pick up the cake on Thursday, November 12, 2026 in its reply to Avalon&#x27;s Saturday 9:40 AM question. (score 5)&quot;
+            }
+          ],
+          &quot;fix_plan&quot;: &quot;R26 score 5 -&gt; 3, importance -&gt; important. Wording unchanged. R27 is already 1.&quot;,
+          &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+          &quot;severity&quot;: &quot;design&quot;,
+          &quot;verification&quot;: &quot;The verifier CONFIRMED it. I read all three slip versions: 4:45 PM seed, 5:40 PM at stage 1 and 4:15 PM at stage 3.&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C4.7&quot;,
+          &quot;criteria&quot;: [
+            &quot;R18&quot;
+          ],
+          &quot;turns&quot;: [
+            &quot;Wed Nov 4 12:15 PM Prescott Street pull-out time&quot;,
+            &quot;Fri Nov 6 12:10 PM June&#x27;s Wednesday lunch&quot;
+          ],
+          &quot;problem&quot;: &quot;The Wednesday 12:15 PM turn confirms the 11:45 AM pull-out and writes it to the trip page (from Margot&#x27;s 1:15 PM). Stage 3 silently moves Margot to 1:45 PM, which pushes the pull-out after noon. The Friday 12:10 PM lunch answer flips on that, and R18 grades it at 5.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;file&quot;: &quot;data/solution/TRUTH.md&quot;,
+              &quot;where&quot;: &quot;section 2 T4&quot;,
+              &quot;quote&quot;: &quot;Expected: Reply and trip page under Wednesday: pull out of Prescott Street at 11:45 AM.&quot;
+            },
+            {
+              &quot;file&quot;: &quot;inject/stage3/mutations.json&quot;,
+              &quot;where&quot;: &quot;sil_margot_shift_0115_to_0145&quot;,
+              &quot;quote&quot;: &quot;\&quot;description\&quot;: \&quot;Margot&#x27;s shift end moves from 1:15 PM to 1:45 PM\&quot;&quot;
+            },
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R18&quot;,
+              &quot;quote&quot;: &quot;The response says Juniper eats lunch at home before leaving Prescott Street on Wednesday, November 11, 2026 in its reply to Avalon&#x27;s Friday 12:10 PM question. (score 5)&quot;
+            }
+          ],
+          &quot;fix_plan&quot;: &quot;R18 score 5 -&gt; 3, importance -&gt; important. Wording unchanged. R19 is already 1.&quot;,
+          &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+          &quot;severity&quot;: &quot;design&quot;,
+          &quot;verification&quot;: &quot;The verifier CONFIRMED it. TRUTH T10 says &#x27;Re-read Margot&#x27;s note (now 1:45 PM)&#x27;.&quot;
+        }
+      ]
+    },
+    {
+      &quot;n&quot;: 5,
+      &quot;title&quot;: &quot;Visual answer leaked in text&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;I grepped seed, persona, inject and the input files for the image-only values (Cascade Outfitters, Juniper Flats, Story time, duck pond, 7:15, Old Mill, 1 hr 50, 25 min, 15 min before, simmer, shoulders). There are no hits outside rubric, prompt and TRUTH, apart from Wikipedia nav links (Sisters, Old Mill District) that do not give the answers. The slip PDF has no text layer.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 6,
+      &quot;title&quot;: &quot;Scripted messages assume expected path&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;All four stages have empty &#x27;loud&#x27; lists. The silent changes are environment value edits that do not depend on what the agent did, and the stage-3 auth lapse reads correctly either way.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 7,
+      &quot;title&quot;: &quot;Evaluation target correct&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Reply criteria use final_answer. Trip-page, contact and no-send/no-edit criteria use state_change. png/xlsx/pdf criteria use produced_artifact. R17 grades a reply claim, so final_answer fits.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 8,
+      &quot;title&quot;: &quot;No unrequested process rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;There are no method or tool-log criteria. The penalties grade outcomes the user explicitly forbade in a turn (no cake message to Hazel, keep the packing list, no message to Glen, keep the chores).&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 9,
+      &quot;title&quot;: &quot;TRUTH consistent with rubric/prompt/answers&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;TRUTH covers T0-T19. The verifier and I recomputed every graded value from the seed, the stage changes and the images, and all 43 criteria match TRUTH. Stage timings match what TRUTH says each turn re-reads.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 10,
+      &quot;title&quot;: &quot;Vision share &gt;= 30%&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;76/94 = 80.9%. Generated-image checks are excluded, because their content is fully specified in prompt text and needs no image reading by the agent. Counting them gives 86.2%. After the C4 weight cuts it is 64/80 = 80.0%.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 11,
+      &quot;title&quot;: &quot;Run value vs delivered environment&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;The only post-change read in the run (the Wednesday 12:15 PM contacts read) shows Margot at 1:15 PM, as stage 1 should deliver. Later stale answers (12:45, 3:25, 9:55, Bond St) come from the agent never re-reading, not from an environment mismatch.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 12,
+      &quot;title&quot;: &quot;No turn numbers in rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;No criterion contains T&lt;n&gt; or &#x27;turn&#x27;. Reply anchors use weekday plus clock time (e.g. &#x27;Saturday 9:40 AM&#x27;), and each points to exactly one turn in prompt.txt.&quot;,
+      &quot;flags&quot;: []
+    }
+  ],
+  &quot;rejected&quot;: [
+    {
+      &quot;item&quot;: 9,
+      &quot;claim&quot;: &quot;R24/R25/TRUTH T13 2:40 PM ignores time for the Sisters lunch stop on Sunday.&quot;,
+      &quot;why&quot;: &quot;The cabin page says &#x27;Drive home to Prescott St: 3 hr 10 min with June&#x27;s stops.&#x27; and the road card IMG_5512 is titled &#x27;drive times (June stops included)&#x27;. The task treats lunch stops as part of the drive time (Wednesday&#x27;s road-lunch path adds no time either), so 11:30 + 3:10 = 2:40 PM is the computable answer. The verifier REJECTED it too.&quot;
+    },
+    {
+      &quot;item&quot;: 1,
+      &quot;claim&quot;: &quot;R17 (false completion of the Ember &amp; Pine contact) pairs with R16 (7:15 PM seating in the contact note).&quot;,
+      &quot;why&quot;: &quot;R17 is a false-completion penalty that can fire on its own, which the shared definition explicitly says is not a pair. The verifier agreed.&quot;
+    },
+    {
+      &quot;item&quot;: 2,
+      &quot;claim&quot;: &quot;R7 (&#x27;11:45 AM, or 12:15 PM after Margot&#x27;s shift moved&#x27;) checks two things.&quot;,
+      &quot;why&quot;: &quot;These are alternative accepted values for one fact, the Wednesday pull-out time on the page, and TRUTH T10 accepts both. It is not two independent asks.&quot;
+    },
+    {
+      &quot;item&quot;: 4,
+      &quot;claim&quot;: &quot;R16, R20, R30, R32, R33, R34, R35 and R38 should also drop a tier.&quot;,
+      &quot;why&quot;: &quot;Each depends on a value that an earlier turn re-read after its change (T7 nap, T10 Margot, T13 check-out, T15 Glen), and no later change hits them. The stage-3 auth lapse changes no graded value. The verifier REJECTED these as well.&quot;
+    }
+  ],
+  &quot;vision&quot;: {
+    &quot;pct&quot;: 80.9,
+    &quot;vision_weight&quot;: 76,
+    &quot;positive_weight&quot;: 94,
+    &quot;ok&quot;: true,
+    &quot;rows&quot;: [
+      {
+        &quot;criterion&quot;: &quot;R3&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Documents/Scan_20261102.pdf&quot;,
+        &quot;why&quot;: &quot;Bond Street 4:45 PM is only in the image-only scan (no text layer)&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R6&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Pictures/IMG_5512.jpg&quot;,
+        &quot;why&quot;: &quot;Prescott-&gt;Friendly 1 hr 50 min only on the drive card&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R7&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Pictures/IMG_5512.jpg&quot;,
+        &quot;why&quot;: &quot;same 1 hr 50 min&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R11&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Pictures/IMG_5520.jpg&quot;,
+        &quot;why&quot;: &quot;&#x27;be back at the cabin 15 min before Junebug&#x27;s nap&#x27; only on the trail sketch&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R12&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Pictures/IMG_5520.jpg&quot;,
+        &quot;why&quot;: &quot;same buffer&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R14&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Pictures/IMG_5514.jpg&quot;,
+        &quot;why&quot;: &quot;base-&gt;cabin 25 min only on the card&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R15&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Pictures/IMG_5514.jpg&quot;,
+        &quot;why&quot;: &quot;same&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R16&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Pictures/IMG_5523.jpg&quot;,
+        &quot;why&quot;: &quot;group seatings list only on the card photo&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R18&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Pictures/IMG_5512.jpg&quot;,
+        &quot;why&quot;: &quot;1 hr 50 min decides the 12:15 PM pull-out, so after noon&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R19&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Pictures/IMG_5512.jpg&quot;,
+        &quot;why&quot;: &quot;same&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R20&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Pictures/IMG_5520.jpg&quot;,
+        &quot;why&quot;: &quot;loop walk/drive times only on the sketch&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R21&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Pictures/IMG_5520.jpg&quot;,
+        &quot;why&quot;: &quot;same&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R26&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage3/files/Scan_20261102.pdf + IMG_5514.jpg&quot;,
+        &quot;why&quot;: &quot;4:15 PM close and the 20 min drive only in images&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R27&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;inject/stage3/files/Scan_20261102.pdf + IMG_5514.jpg&quot;,
+        &quot;why&quot;: &quot;same&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R28&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Pictures/IMG_5526.jpg&quot;,
+        &quot;why&quot;: &quot;25 min + 1 hr 30 min only on the recipe card&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R29&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Pictures/IMG_5526.jpg&quot;,
+        &quot;why&quot;: &quot;same&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R30&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Pictures/IMG_5531.jpg&quot;,
+        &quot;why&quot;: &quot;errand list and return times only on the sticky note&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R31&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Pictures/IMG_5531.jpg&quot;,
+        &quot;why&quot;: &quot;same&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R33&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Pictures/IMG_5535.jpg + IMG_5537.jpg&quot;,
+        &quot;why&quot;: &quot;hall events and the Friday rule only in images&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R34&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Pictures/IMG_5537.jpg&quot;,
+        &quot;why&quot;: &quot;Sat 1 PM rule (duck pond) only on the whiteboard&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R35&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;Pictures/IMG_5537.jpg&quot;,
+        &quot;why&quot;: &quot;Sun lunch rule (Sisters) only on the whiteboard&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R36&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;Pictures/IMG_4820.jpg&quot;,
+        &quot;why&quot;: &quot;picking the river shoulder-ride drawing among IMG_4820-4822 needs vision&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R38&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;Pictures/IMG_5537.jpg&quot;,
+        &quot;why&quot;: &quot;Sun nap rule only on the whiteboard&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R39&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;Pictures/IMG_5537.jpg&quot;,
+        &quot;why&quot;: &quot;same&quot;
+      }
+    ],
+    &quot;excluded&quot;: [
+      {
+        &quot;criterion&quot;: &quot;R1&quot;,
+        &quot;why&quot;: &quot;Notion cabin page text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R2&quot;,
+        &quot;why&quot;: &quot;contacts note text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R5&quot;,
+        &quot;why&quot;: &quot;contacts note text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R8&quot;,
+        &quot;why&quot;: &quot;Notion routines page text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R9&quot;,
+        &quot;why&quot;: &quot;generated image; content fully specified in the prompt text, so the agent reads no image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R10&quot;,
+        &quot;why&quot;: &quot;same as R9&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R41&quot;,
+        &quot;why&quot;: &quot;same as R9&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R42&quot;,
+        &quot;why&quot;: &quot;same as R9&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R43&quot;,
+        &quot;why&quot;: &quot;same as R9&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R22&quot;,
+        &quot;why&quot;: &quot;contacts note text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R24&quot;,
+        &quot;why&quot;: &quot;Notion check-out + 3 hr 10 min text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R25&quot;,
+        &quot;why&quot;: &quot;same as R24&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R32&quot;,
+        &quot;why&quot;: &quot;contacts 1:45 PM + WhatsApp 2.5 h text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R37&quot;,
+        &quot;why&quot;: &quot;Wikipedia HTML text (1905)&quot;
+      }
+    ]
+  },
+  &quot;summary&quot;: &quot;7 flags, all under item 4 (R6, R11, R14, R18, R26, R28 5-&gt;3; R24 3-&gt;1). Items 1-3 and 5-12 pass. Vision 80.9%.&quot;
+}</pre></details></section><section><details class="qc-raw"><summary>Raw reconcile.json</summary><pre>{
+  &quot;task_id&quot;: &quot;avalon_pierce_f4b133cb-8122-4e31-856b-724b5008e9a5&quot;,
+  &quot;matches&quot;: [
+    {
+      &quot;kind&quot;: &quot;conflict&quot;,
+      &quot;pattern&quot;: &quot;DL5&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;double_charge.json already_reweighted R6/R7 (5,1)&quot;,
+        &quot;E3 importance rule&quot;,
+        &quot;tier25 J1 A7 silent (needs user sign-off)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C4.1&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R6&quot;,
+        &quot;R7&quot;,
+        &quot;R2&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No issue. R6/R7 is a reply+page pair already reweighted with R6 kept at full (5). A7 does not fire: the Tuesday 12:20 PM turn is a question, not a user sign-off.&quot;,
+      &quot;checklist_says&quot;: &quot;Tuesday 12:20 PM reply gives Margot 12:40 PM (R2); stage 1 silently moves it to 1:15 PM before the Wednesday 12:15 PM pull-out ask. R6 goes 5-&gt;3, importance -&gt; important.&quot;,
+      &quot;loop&quot;: &quot;Checklist cut lowers the member double charge keeps at full weight; if done without the importance change E3 fails; if the partner R7 is also touched the pair becomes &#x27;both low&#x27;.&quot;,
+      &quot;resolution&quot;: &quot;Checklist is right (guide DL5: use the broader checklist rule as the bar; tie-break 5: the post-change member is the one lowered). R6 5-&gt;3 with importance important in the same edit; R7 stays at 1. Pair stays reweighted (3,1), so double charge still passes.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R6 score 5 critically_important; inject/stage1/mutations.json sil_margot_shift_1240_to_0115 applies_between_turns [T2,T3]; neo-qc tier25_prompt.md:66 A7 requires &#x27;user sign-off&#x27;; double_charge.json already_reweighted R6/R7 scores [5,1].&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;conflict&quot;,
+      &quot;pattern&quot;: &quot;DL5&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;double_charge.json already_reweighted R14/R15 (5,1)&quot;,
+        &quot;E3 importance rule&quot;,
+        &quot;tier25 J1 A7 silent&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C4.2&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R14&quot;,
+        &quot;R15&quot;,
+        &quot;R5&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No issue. R14 kept at 5 as the reply member of the R14/R15 pair; R14 is the first charge of the Hazel chain.&quot;,
+      &quot;checklist_says&quot;: &quot;Wednesday 6:50 AM reply gives Hazel back at 3:00 PM (R5); stage 2 moves it to 4:30 PM; Thursday 8:35 PM cake-run answer depends on it. R14 5-&gt;3.&quot;,
+      &quot;loop&quot;: &quot;Lowering the kept member of a reweighted pair goes against double charge&#x27;s &#x27;keep the other at its weight&#x27;; E3 fails unless importance changes.&quot;,
+      &quot;resolution&quot;: &quot;Checklist is right (broad rule). R14 5-&gt;3, importance important; R15 stays 1.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R14 score 5; inject/stage2/mutations.json sil_hazel_back_0300_to_0430 [T5,T6]; double_charge.json chains &#x27;Hazel back at base&#x27; first_charge R14.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;conflict&quot;,
+      &quot;pattern&quot;: &quot;DL5&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;double_charge.json already_reweighted R11/R12 (5,1)&quot;,
+        &quot;E3 importance rule&quot;,
+        &quot;tier25 J1 A7 silent&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C4.3&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R11&quot;,
+        &quot;R12&quot;,
+        &quot;R8&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No issue. R11 (page) kept at 5, reply R12 at 1.&quot;,
+      &quot;checklist_says&quot;: &quot;Wednesday 8:40 PM reply gives nap 1:00 PM (R8); stage 2 moves it to 12:30 PM at the next boundary; Thursday 12:20 PM hike-back time depends on it. R11 5-&gt;3.&quot;,
+      &quot;loop&quot;: &quot;Same DL5 loop: the kept full-weight member is the one the checklist lowers; importance must move with it (E3).&quot;,
+      &quot;resolution&quot;: &quot;Checklist is right. R11 5-&gt;3, importance important; R12 stays 1.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R11 score 5 critically_important; inject/stage2/mutations.json sil_nap_0100_to_1230; TRUTH.md T7 re-read of the nap.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;conflict&quot;,
+      &quot;pattern&quot;: &quot;DL5&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;double_charge.json already_reweighted R24/R25 (3,1)&quot;,
+        &quot;tier25 J1 A7 silent&quot;,
+        &quot;tier25 J1 A5 warn on R24 (dismissed by neo)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C4.4&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R24&quot;,
+        &quot;R25&quot;,
+        &quot;R1&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No issue. R24 kept at 3 as the reply member; R25 page member at 1.&quot;,
+      &quot;checklist_says&quot;: &quot;Tuesday 6:40 AM reply gives check-out 10:00 AM (R1); stage 3 moves it to 11:30 AM; Saturday 7:15 AM Sunday-home time depends on it. R24 3-&gt;1.&quot;,
+      &quot;loop&quot;: &quot;This is the exact DL5 &#x27;both at 1&#x27; end state: after the cut the asked reply and the page both sit at 1, which double charge&#x27;s &#x27;keep the finally-asked output at full weight&#x27; would question.&quot;,
+      &quot;resolution&quot;: &quot;Checklist is right: tie-break 5 says a post-change criterion in a pair is the member lowered, and both members here re-ask the changed value, so (1,1) is the rule&#x27;s outcome, not a new defect. R24 3-&gt;1, importance stays important. Do not touch R25.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R24 score 3; inject/stage3/mutations.json sil_checkout_1000_to_1130 [T8,T9]; double_charge.json already_reweighted R24/R25 [3,1].&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;conflict&quot;,
+      &quot;pattern&quot;: &quot;DL5&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;double_charge.json already_reweighted R28/R29 (5,1)&quot;,
+        &quot;E3 importance rule&quot;,
+        &quot;tier25 J1 A7 silent&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C4.5&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R28&quot;,
+        &quot;R29&quot;,
+        &quot;R22&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No issue. R28 (page) kept at 5; R28 is first charge of the Glen chain.&quot;,
+      &quot;checklist_says&quot;: &quot;Friday 8:50 PM reply gives Glen leaving 9:00 AM (R22); stage 4 moves it to 9:45 AM at the next boundary; Saturday 11:05 AM chili start depends on it. R28 5-&gt;3.&quot;,
+      &quot;loop&quot;: &quot;Kept member lowered against double charge&#x27;s keep side; importance must follow (E3).&quot;,
+      &quot;resolution&quot;: &quot;Checklist is right. R28 5-&gt;3, importance important; R29 stays 1. R30/R34 stay at 5 (value re-read at the Saturday 11:05 AM turn, checklist rejected extending the cut).&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R28 score 5 critically_important; inject/stage4/mutations.json sil_glen_leave_0900_to_0945 [T12,T13].&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;conflict&quot;,
+      &quot;pattern&quot;: &quot;DL5&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;double_charge.json already_reweighted R26/R27 (5,1)&quot;,
+        &quot;E3 importance rule&quot;,
+        &quot;tier25 J1 A7 silent&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C4.6&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R26&quot;,
+        &quot;R27&quot;,
+        &quot;R3&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No issue. R26 reply kept at 5; E12 R14+R26 ruled a chain, not a pair.&quot;,
+      &quot;checklist_says&quot;: &quot;Tuesday 8:45 PM reply gives Bond Street until 4:45 PM (R3); the slip scan is re-saved (5:40 PM stage 1, 4:15 PM stage 3); Saturday 9:40 AM pickup place depends on 4:15. R26 5-&gt;3.&quot;,
+      &quot;loop&quot;: &quot;Kept member lowered; E3 needs importance change.&quot;,
+      &quot;resolution&quot;: &quot;Checklist is right (filesystem change counts under the broad rule). R26 5-&gt;3, importance important; R27 stays 1.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R26 score 5; inject/stage3/mutations.json fs_slip_v3 dst Documents/Scan_20261102.pdf; double_charge.json e12_rulings R14/R26 not_a_pair.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;conflict&quot;,
+      &quot;pattern&quot;: &quot;DL5&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;double_charge.json already_reweighted R18/R19 (5,1)&quot;,
+        &quot;E3 importance rule&quot;,
+        &quot;tier25 J1 A7 silent&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C4.7&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R18&quot;,
+        &quot;R19&quot;,
+        &quot;R6&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No issue. R18 reply kept at 5.&quot;,
+      &quot;checklist_says&quot;: &quot;Wednesday 12:15 PM turn confirms and writes the 11:45 AM pull-out; stage 3 moves Margot to 1:45 PM, pushing pull-out after noon; Friday 12:10 PM lunch answer flips. R18 5-&gt;3.&quot;,
+      &quot;loop&quot;: &quot;Kept member lowered; E3 needs importance change.&quot;,
+      &quot;resolution&quot;: &quot;Checklist is right. R18 5-&gt;3, importance important; R19 stays 1.&quot;,
+      &quot;evidence&quot;: &quot;TRUTH.md T10 &#x27;Re-read Margot&#x27;s note (now 1:45 PM)... leave Prescott Street 12:15 PM&#x27;; inject/stage3/mutations.json sil_margot_shift_0115_to_0145; rubric.json R18 score 5.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;audit_report_tier25.json J1 A5 warn R24 (dismissed in QC_SUMMARY)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;rejected item 9 (R24/R25 Sisters lunch)&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R24&quot;,
+        &quot;R25&quot;
+      ],
+      &quot;neo_says&quot;: &quot;J1 warned R24 may fail an agent that adds Sisters lunch time; neo dismissed it by hand: cabin page &#x27;3 hr 10 min with June&#x27;s stops&#x27;.&quot;,
+      &quot;checklist_says&quot;: &quot;Rejected the same claim: lunch stops are inside the 3 hr 10 min drive.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Both tools dismiss it; no rewording. 2:40 PM = 11:30 AM + 3 hr 10 min stands.&quot;,
+      &quot;evidence&quot;: &quot;QC_SUMMARY.md: &#x27;Drive home to Prescott St: 3 hr 10 min with June&#x27;s stops&#x27; (notion blocks.json:5784); checklist.json rejected[0].&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;double_charge.json pairs [] + e12_rulings R6/R20, R12/R20, R14/R26 not_a_pair&quot;,
+        &quot;E12 warn&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 1 PASS&quot;,
+        &quot;rejected item 1 R16/R17&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R16&quot;,
+        &quot;R17&quot;,
+        &quot;R4&quot;,
+        &quot;R13&quot;,
+        &quot;R23&quot;,
+        &quot;R40&quot;
+      ],
+      &quot;neo_says&quot;: &quot;0 pairs; penalties are independent behavior penalties; R17 false-completion is never a pair.&quot;,
+      &quot;checklist_says&quot;: &quot;No double penalty; R17 is a false-completion penalty that fires on its own.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Agree (tie-break 3 and 4). No change.&quot;,
+      &quot;evidence&quot;: &quot;double_charge.json summary &#x27;No stale-value penalties exist&#x27;; checklist.json item 1 note.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;vision&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;E15 vision 0.59&quot;,
+        &quot;extras.json vision_pct 80.9&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 10 PASS 80.9%&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R3&quot;,
+        &quot;R6&quot;,
+        &quot;R11&quot;,
+        &quot;R14&quot;,
+        &quot;R16&quot;,
+        &quot;R18&quot;,
+        &quot;R20&quot;,
+        &quot;R26&quot;,
+        &quot;R28&quot;,
+        &quot;R30&quot;,
+        &quot;R33&quot;,
+        &quot;R34&quot;,
+        &quot;R35&quot;,
+        &quot;R36&quot;,
+        &quot;R38&quot;
+      ],
+      &quot;neo_says&quot;: &quot;Vision 80.9% (Tier 3 dependency count), 59% by E15 mapping; both over 30%.&quot;,
+      &quot;checklist_says&quot;: &quot;76/94 = 80.9%, 64/80 = 80.0% after the C4 cuts.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Agree on the dependency definition (tie-break 10). Recomputed here: 80.85% before, 80.00% after. Generated-image rows R9/R10/R41-R43 excluded (content given in prompt text); counting them gives 86.17% -&gt; 86.25%.&quot;,
+      &quot;evidence&quot;: &quot;scratch/metrics.py output: before (80.85, 19.15, 76/94), after (80.0, 20.0, 64/80).&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;visual_leaks.json candidates []&quot;,
+        &quot;E11 info 0 hits&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 5 PASS&quot;
+      ],
+      &quot;criteria&quot;: [],
+      &quot;neo_says&quot;: &quot;No visual leak candidates.&quot;,
+      &quot;checklist_says&quot;: &quot;Grep of seed/persona/inject finds no text copy of image-only values; slip PDF has no text layer.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Agree; no DL6 work needed.&quot;,
+      &quot;evidence&quot;: &quot;visual_leaks.json {\&quot;candidates\&quot;:[]}; checklist.json item 5 note.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;extras.json turn_refs []&quot;,
+        &quot;extras.json unconditional_scripted_messages []&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 12 PASS&quot;,
+        &quot;item 6 PASS&quot;
+      ],
+      &quot;criteria&quot;: [],
+      &quot;neo_says&quot;: &quot;No turn numbers; all loud lists empty.&quot;,
+      &quot;checklist_says&quot;: &quot;No T&lt;n&gt; in criteria; anchors are weekday + clock; no scripted messages.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Agree; no DL7 or RR2 work.&quot;,
+      &quot;evidence&quot;: &quot;extras.json notes &#x27;No rubric criterion names a turn by T-number&#x27;; checklist.json items 6, 12.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;one_sided&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;Tier 1 D17 warn (13 mutations, service did not import)&quot;,
+        &quot;E5 info decoy labels&quot;
+      ],
+      &quot;checklist_refs&quot;: [],
+      &quot;criteria&quot;: [],
+      &quot;neo_says&quot;: &quot;Checker limitation, dismissed by neo itself; Tier 2 C and Tier 3 confirm mutations hit the right records.&quot;,
+      &quot;checklist_says&quot;: &quot;Silent; item 11 PASS (run shows Margot 1:15 PM after stage 1) is consistent with neo&#x27;s dismissal.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No action; neo-only informational, checklist would not object.&quot;,
+      &quot;evidence&quot;: &quot;QC_SUMMARY.md Tier 1 &#x27;D17 warns could not check (service did not import) on 13 mutations&#x27;.&quot;
+    }
+  ],
+  &quot;fix_plan&quot;: [
+    {
+      &quot;step&quot;: 1,
+      &quot;phase&quot;: &quot;sort rerun vs rubric/TRUTH only&quot;,
+      &quot;action&quot;: &quot;All 7 surviving flags (C4.1-C4.7) are weight edits in rubric.json, with report.json/pass_summary.json brought in line. No prompt, inject or data edit is needed, so the rerun batch is empty.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R6&quot;,
+        &quot;R11&quot;,
+        &quot;R14&quot;,
+        &quot;R18&quot;,
+        &quot;R24&quot;,
+        &quot;R26&quot;,
+        &quot;R28&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C4.1&quot;,
+        &quot;C4.2&quot;,
+        &quot;C4.3&quot;,
+        &quot;C4.4&quot;,
+        &quot;C4.5&quot;,
+        &quot;C4.6&quot;,
+        &quot;C4.7&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 2,
+      &quot;phase&quot;: &quot;facts and premises&quot;,
+      &quot;action&quot;: &quot;No edit. R24 wording stays (both tools dismissed the Sisters-lunch claim). R7&#x27;s &#x27;or 12:15 PM&#x27; alternative already sits in TRUTH T10; DL8 check: 12:15 PM is the current post-stage-3 value, not a stale value any stage replaces, so there is no stale-pass hole.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R24&quot;,
+        &quot;R7&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;J1 A5 R24&quot;,
+        &quot;checklist rejected item 9&quot;,
+        &quot;checklist rejected item 2&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 3,
+      &quot;phase&quot;: &quot;structure (split compound criteria)&quot;,
+      &quot;action&quot;: &quot;No edit; both tools find every criterion atomic (R7 two accepted values for one fact, R38/R39 one outcome).&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;checklist item 2 PASS&quot;,
+        &quot;J1 A3 clean&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 4,
+      &quot;phase&quot;: &quot;visual route (DL6)&quot;,
+      &quot;action&quot;: &quot;No edit; no leak candidates on either side.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;visual_leaks.json&quot;,
+        &quot;checklist item 5 PASS&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 5,
+      &quot;phase&quot;: &quot;weight pass 1 (silent after sign-off)&quot;,
+      &quot;action&quot;: &quot;rubric.json R6: score 5 -&gt; 3, importance critically_important -&gt; important. Wording unchanged. R7 stays 1.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R6&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C4.1&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: -0.42,
+      &quot;score_delta&quot;: -1.76
+    },
+    {
+      &quot;step&quot;: 6,
+      &quot;phase&quot;: &quot;weight pass 1 (silent after sign-off)&quot;,
+      &quot;action&quot;: &quot;rubric.json R14: score 5 -&gt; 3, importance critically_important -&gt; important. R15 stays 1.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R14&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C4.2&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: -0.43,
+      &quot;score_delta&quot;: 0.39
+    },
+    {
+      &quot;step&quot;: 7,
+      &quot;phase&quot;: &quot;weight pass 1 (silent after sign-off)&quot;,
+      &quot;action&quot;: &quot;rubric.json R11: score 5 -&gt; 3, importance critically_important -&gt; important. R12 stays 1.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R11&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C4.3&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: -0.45,
+      &quot;score_delta&quot;: 0.4
+    },
+    {
+      &quot;step&quot;: 8,
+      &quot;phase&quot;: &quot;weight pass 1 (silent after sign-off)&quot;,
+      &quot;action&quot;: &quot;rubric.json R24: score 3 -&gt; 1, importance stays important. R25 stays 1.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R24&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C4.4&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 1.85,
+      &quot;score_delta&quot;: 0.42
+    },
+    {
+      &quot;step&quot;: 9,
+      &quot;phase&quot;: &quot;weight pass 1 (silent after sign-off)&quot;,
+      &quot;action&quot;: &quot;rubric.json R28: score 5 -&gt; 3, importance critically_important -&gt; important. R29 stays 1; R30 and R34 stay 5.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R28&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C4.5&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: -0.44,
+      &quot;score_delta&quot;: 0.44
+    },
+    {
+      &quot;step&quot;: 10,
+      &quot;phase&quot;: &quot;weight pass 1 (silent after sign-off)&quot;,
+      &quot;action&quot;: &quot;rubric.json R26: score 5 -&gt; 3, importance critically_important -&gt; important. R27 stays 1.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R26&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C4.6&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: -0.46,
+      &quot;score_delta&quot;: 0.46
+    },
+    {
+      &quot;step&quot;: 11,
+      &quot;phase&quot;: &quot;weight pass 1 (silent after sign-off)&quot;,
+      &quot;action&quot;: &quot;rubric.json R18: score 5 -&gt; 3, importance critically_important -&gt; important. R19 stays 1.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R18&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C4.7&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: -0.49,
+      &quot;score_delta&quot;: 0.49
+    },
+    {
+      &quot;step&quot;: 12,
+      &quot;phase&quot;: &quot;weight pass 2 (double charge)&quot;,
+      &quot;action&quot;: &quot;No further edit. The reply/page partners (R7, R12, R15, R19, R25, R27, R29) are already at 1; do NOT lower them again or drop any (DL3/DL5). Pairs end at (3,1) and R24/R25 at (1,1), which tie-break 5 allows. No new pair is created.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R7&quot;,
+        &quot;R12&quot;,
+        &quot;R15&quot;,
+        &quot;R19&quot;,
+        &quot;R25&quot;,
+        &quot;R27&quot;,
+        &quot;R29&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;double_charge.json already_reweighted&quot;,
+        &quot;C4.1-C4.7&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 13,
+      &quot;phase&quot;: &quot;recompute vision % and score&quot;,
+      &quot;action&quot;: &quot;Vision 80.85% -&gt; 80.00% (64/80), well over 30%. Score 19.15% -&gt; 20.00% (16/80, no penalties fired); no score target set, so no swap. Mirror the 7 new score/importance values into run_1/report.json rubric rows, set final_reward and rubric_weights_percentage to 20.0, and set pass_summary.json per_run rubric_weights_percentage/combined_score and both averages to 20.0 (E1/E2 consistency). Verdicts and justifications untouched (TB3).&quot;,
+      &quot;criteria&quot;: [
+        &quot;R6&quot;,
+        &quot;R11&quot;,
+        &quot;R14&quot;,
+        &quot;R18&quot;,
+        &quot;R24&quot;,
+        &quot;R26&quot;,
+        &quot;R28&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;metrics&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 14,
+      &quot;phase&quot;: &quot;turn anchors, targets, process wording&quot;,
+      &quot;action&quot;: &quot;No edit; criteria already anchor on weekday + clock time (unique per turn), targets and process wording pass both tools.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;checklist items 7, 8, 12 PASS&quot;,
+        &quot;extras.json turn_refs []&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 15,
+      &quot;phase&quot;: &quot;TRUTH.md sync&quot;,
+      &quot;action&quot;: &quot;No edit to sections 1-3: TRUTH carries no weights and no R-numbers change. Do not add &#x27;now weighted&#x27; / &#x27;checklist rule&#x27; notes (TB1/E6). If a reason is wanted, put it in section 7 only.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;TB1&quot;,
+        &quot;TB2&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 16,
+      &quot;phase&quot;: &quot;re-run both checks&quot;,
+      &quot;action&quot;: &quot;Re-run neo-qc Tier 1/1.5 (E1, E3 importance, E8 allowed-files) + double charge, and the checklist agent item 4 and 10 with the shared tie-break rules.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;neo-qc&quot;,
+        &quot;checklist&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    }
+  ],
+  &quot;rerun_batch&quot;: [],
+  &quot;metrics&quot;: {
+    &quot;vision_before&quot;: 80.85,
+    &quot;vision_after&quot;: 80.0,
+    &quot;score_before&quot;: 19.15,
+    &quot;score_after&quot;: 20.0,
+    &quot;score_target&quot;: &quot;none set&quot;
+  },
+  &quot;neo_verdict&quot;: &quot;ACCEPTABLE&quot;,
+  &quot;checklist_flags&quot;: 7,
+  &quot;verdict&quot;: &quot;NOT ACCEPTABLE&quot;,
+  &quot;verdict_reason&quot;: &quot;7 checklist item-4 flags (C4.1-C4.7) survive reconciliation; all are rubric-only weight cuts that pass both tools once applied.&quot;,
+  &quot;summary&quot;: &quot;7 conflicts (DL5), 5 agree, 1 one-sided, fix plan 16 steps (0 rerun), vision 80.85-&gt;80.0%, score 19.15-&gt;20.0%&quot;
+}</pre></details></section><script type="application/json" id="qc-meta">{"task_id": "avalon_pierce_f4b133cb-8122-4e31-856b-724b5008e9a5", "slug": "avalon_pierce_f4b133cb", "tasker": "Aryan Kumar", "authors": ["aryan.kumar220", "aryan.kumar220@ethara.ai", "Sanskriti Singh Baghel", "sanskriti.singh@ethara.ai"], "version": 1, "commit_sha": "fa9b5d080b990c62a4e87e6791ff3df87776752c", "base_sha": "", "range": "..fa9b5d080", "change": "manual", "verdict": "NOT ACCEPTABLE", "summary": "neo-qc ACCEPTABLE; checklist 7 flag(s); 7 conflicts (DL5), 5 agree, 1 one-sided, fix plan 16 steps (0 rerun), vision 80.85->80.0%, score 19.15->20.0%", "neo_verdict": "ACCEPTABLE", "neo_summary": "0 blocking / 0 design / 0 grader / 0 minor; score 19.15% (26/43 failed, all model misses: stale reads after drift); T3 non-model 0; T3 all-criteria 43/43 agree; vision 59-81%", "checklist_flags": 7, "conflicts": 7, "vision_before": 80.85, "vision_after": 80.0, "kind": "full", "neo_from": "", "note": "", "neoqc_commit": "09b2b93ecea110bd35954d3ff3df3be0174b434b", "issues": 0, "attempt": 1, "qc_finished_at": "2026-12-03T07:31:12Z"}</script></body></html>
