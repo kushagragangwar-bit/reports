@@ -94,6 +94,14 @@
     "started": "2026-11-27 07:03",
     "v": 2,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261207-1642_a2",
+    "score": 17.07,
+    "started": "2026-12-07 11:12",
+    "v": 3,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "ashmi/edward_gordon_14461a2d-cbeb-4cb7-ad19-e73324247337": [
@@ -2735,5 +2743,5 @@
    }
   ]
  },
- "updated": "2026-12-07 08:50 UTC"
+ "updated": "2026-12-07 11:26 UTC"
 }
