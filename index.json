@@ -332,6 +332,14 @@
     "started": "2026-11-26 08:30",
     "v": 2,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261207-1402_a1",
+    "score": 15.87,
+    "started": "2026-12-07 08:32",
+    "v": 3,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "ayush/andy_lam_fb180841-fe26-44a1-a23d-9c9fa5ee9be8": [
@@ -2719,5 +2727,5 @@
    }
   ]
  },
- "updated": "2026-12-07 08:47 UTC"
+ "updated": "2026-12-07 08:49 UTC"
 }
