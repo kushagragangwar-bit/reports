@@ -1,0 +1,721 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>QC v1: andy_lam_fb180841 (ACCEPTABLE)</title>
+<style>:root {
+  color-scheme: dark;
+  --ink:#e6e6e6; --muted:#9aa3ad; --rule:#333941; --bg:#16181c; --panel:#1e2126;
+  --code:#22262c; --ok:#6cc08b; --okbg:#16301f; --warn:#e0a94a; --warnbg:#33280f;
+  --fail:#e88; --failbg:#3a1c1c; --skip:#9aa3ad; --skipbg:#24282e; --accent:#79aee8;
+  --purple:#b49ae8; --purplebg:#251c3a;
+}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:72rem;padding:2.5rem 1.5rem 6rem;background:var(--bg);color:var(--ink);
+ font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+h1{font-size:1.8rem;margin:0 0 .3rem;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:0 0 .2rem;letter-spacing:-.01em}
+h3{font-size:.95rem;margin:1.6rem 0 .5rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 1rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);
+ padding:.1em .35em;border-radius:3px;font-size:.86em}
+section{border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.6rem;margin:1.5rem 0;background:var(--bg)}
+table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.88rem}
+th,td{text-align:left;padding:.42rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.kv th{width:9rem}
+.b{display:inline-block;padding:.08em .5em;border-radius:10px;font-size:.72rem;font-weight:700;
+ text-transform:uppercase;letter-spacing:.04em;margin-right:.25rem}
+.b-pass,.b-ok{background:var(--okbg);color:var(--ok)} .b-warn{background:var(--warnbg);color:var(--warn)}
+.b-fail{background:var(--failbg);color:var(--fail)} .b-skip,.b-info{background:var(--skipbg);color:var(--skip)}
+.b-sev-blocking{background:var(--failbg);color:var(--fail)}
+.b-sev-design,.b-sev-grader{background:var(--warnbg);color:var(--warn)}
+.b-sev-minor{background:var(--skipbg);color:var(--skip)}
+.stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.45rem .8rem;min-width:5.5rem}
+.stat b{display:block;font-size:1.2rem;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
+.ev{color:var(--muted);margin-top:.3rem;font-size:.86rem}
+.fi{margin-top:.3rem;padding-left:.7rem;border-left:2px solid var(--warn)}
+.nt{margin-top:.3rem;color:var(--muted);font-size:.84rem}
+.muted{color:var(--muted)}
+details{margin:.6rem 0} summary{cursor:pointer;color:var(--accent);font-size:.88rem;padding:.3rem 0}
+ol{padding-left:1.3rem} ol li{margin:.45rem 0;font-size:.93rem}
+a{color:var(--accent)}
+ul{padding-left:1.2rem} li{margin:.3rem 0}
+.issue{border-left:3px solid var(--rule);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}
+.issue h4{margin:.2rem 0 .4rem}</style><style>
+.qc-head{border:1px solid var(--rule,#333);border-radius:8px;padding:1rem 1.4rem;margin:0 0 1.5rem;background:var(--panel,#1e2126)}
+.qc-head .row{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:.9rem}
+.qc-head .k{color:var(--muted,#9aa3ad);margin-right:.35rem}
+.qc-verdict{display:inline-block;font-weight:700;padding:.15rem .6rem;border-radius:4px;margin-bottom:.5rem}
+.qc-verdict.ok{color:var(--ok,#6cc08b);background:var(--okbg,#16301f)}.qc-verdict.bad{color:var(--fail,#e88);background:var(--failbg,#3a1c1c)}
+.qc-summary ul{padding-left:1.2rem}.qc-summary li{margin:.25rem 0}
+.qc-sec{margin:2rem 0}.qc-sec h2{border-bottom:1px solid var(--rule,#333);padding-bottom:.3rem}
+.qc-sec table{border-collapse:collapse;width:100%;font-size:.86rem;margin:.6rem 0}
+.qc-sec th,.qc-sec td{border-bottom:1px solid var(--rule,#333);padding:.4rem .5rem;text-align:left;vertical-align:top}
+.qc-sec th{color:var(--muted,#9aa3ad);font-weight:600}
+.qc-tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.05rem .45rem;border-radius:4px;white-space:nowrap}
+.qc-tag.ok{color:var(--ok,#6cc08b);background:var(--okbg,#16301f)}.qc-tag.bad{color:var(--fail,#e88);background:var(--failbg,#3a1c1c)}
+.qc-tag.warn{color:var(--warn,#e0a94a);background:var(--warnbg,#33280f)}.qc-tag.mute{color:var(--skip,#9aa3ad);background:var(--skipbg,#24282e)}
+.qc-tag.info{color:var(--purple,#b49ae8);background:var(--purplebg,#251c3a)}
+.qc-flag{border:1px solid var(--rule,#333);border-radius:6px;padding:.7rem .9rem;margin:.6rem 0;background:var(--panel,#1e2126)}
+.qc-flag .ev{font-size:.82rem;margin:.35rem 0 .35rem 1rem}.qc-flag .ev code{white-space:pre-wrap}
+.qc-k{color:var(--muted,#9aa3ad);font-size:.8rem;margin-right:.3rem}
+.qc-toc a{margin-right:1rem}.qc-metrics{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;margin:.5rem 0}
+.qc-metrics .v{font-size:1.15rem;font-weight:600}
+details.qc-raw pre{white-space:pre-wrap;word-break:break-word;background:var(--code,#22262c);padding:.8rem;border-radius:6px;font-size:.8rem}
+</style></head><body><div class="qc-head">
+<div class="qc-verdict ok">ACCEPTABLE</div>
+<div class="row"><span><span class="k">Task</span><code>andy_lam_fb180841-fe26-44a1-a23d-9c9fa5ee9be8</code></span>
+<span><span class="k">Tasker</span>Ayush Sharma</span><span><span class="k">Version</span>v1</span>
+<span><span class="k">Commit</span><code>83aeb7435</code> (modified, range <code>5201d70ef..83aeb7435</code>)</span>
+<span><span class="k">QC finished</span>2026-12-08 11:12:18 UTC</span></div>
+<div class="row" style="margin-top:.4rem"><span><span class="k">neo-qc</span>ACCEPTABLE</span>
+<span><span class="k">Checklist flags</span>0</span>
+<span><span class="k">Conflicts</span>0</span>
+<span><span class="k">Vision</span>73.61% → 73.61%</span></div>
+
+<p style="margin:.6rem 0 0">neo-qc ACCEPTABLE; checklist 0 flag(s); 0 conflicts, 7 agree, 3 one-sided, 1 disagreement (vision % definition, checklist right), fix plan 1 step (0 rerun), vision 73.6-&gt;73.6%, score 18.06-&gt;18.06%</p>
+<div class="qc-toc" style="margin-top:.5rem"><a href="#qc-checklist">Checklist</a><a href="#qc-reconcile">neo-qc vs checklist</a><a href="#qc-fixplan">Fix plan</a></div></div>
+<h1>neo-qc: andy_lam_fb180841</h1>
+<p class="sub">obsidian-infinity-stage-1 5201d70ef..83aeb7435 (modified)</p>
+<div class="stats"><div class="stat"><b>1</b><span>tasks</span></div><div class="stat"><b>20</b><span>turns</span></div><div class="stat"><b>33</b><span>rubrics</span></div><div class="stat"><b>18.1</b><span>mean reference score %</span></div><div class="stat"><b>20/1/0</b><span>tier 1 pass/warn/fail</span></div><div class="stat"><b>5/0/0</b><span>tier 2 pass/warn/fail</span></div><div class="stat"><b>19/0/0/0</b><span>tier 3 model/rubric/judge/task</span></div><div class="stat"><b>11/0/1</b><span>tier 1.5 pass/warn/fail</span></div><div class="stat"><b>3/0/0</b><span>tier 2.5 pass/warn/fail</span></div><div class="stat"><b>33/0/0</b><span>tier 3 agree/dispute/unverifiable</span></div><div class="stat"><b>0/0</b><span>truth coverage serious/minor</span></div><div class="stat"><b>0/0/0</b><span>visual leaks leak/declared/guessable</span></div><div class="stat"><b>0/0</b><span>double charge pairs/points</span></div></div>
+<p>1 tasks. Tier 1 found 0 failure(s) and 1 warning(s). Tier 2 flagged 0 of 5 checks. Tier 3 attributed 19 failed criteria across 1 task(s): <b>19 are genuine model misses</b>, 0 rubric, 0 judge, 0 unreachable. Tier 1.5 found 1 failure(s) and 0 warning(s). Tier 2.5 flagged 0 of 4 checks on 0 task(s); 0 pending. Tier 3 re-graded 33 criteria: 33 agree, 0 disputed, 0 unverifiable. TRUTH coverage found 0 gap(s), 0 serious, 0 minor (ungraded turns, lock type mismatches), on 1 checked task(s); 0 pending. Visual leak review read 0 candidate(s) on 1 task(s): 0 leak(s), 0 declared text route(s), 0 guessable; 0 pending. Double charge review found 0 pair(s) worth 0 point(s) on 1 checked task(s); 0 pending.</p>
+<h3>Low scores (under 35%)</h3><table><tr><th>task</th><th>score</th><th>what drove it</th><th>tier 3</th></tr><tr><td><a href='#t-andy_lam_fb180841-fe26-44a1-a23d-9c9fa5ee9be8'>andy_lam_fb180841-fe26-44a1-a23d-9c9fa5ee9be8</a></td><td class='n'>18.06</td><td>The agent read each card photo once (T0-T3) and never re-opened Pictures after the overwrites, so every calendar, PDF and spreadsheet value stayed stale. The agent is wrong; the criteria are sound.</td><td class='muted'>model 19</td></tr></table>
+<h3>Issue log</h3><p class='muted'>No <code>issues.json</code> was supplied. Write one (see report_format.md) and re-run.</p>
+
+<h3>Checks</h3>
+
+<details><summary>Tier 1.5 warnings and failures</summary><table><tr><th>task</th><th>check</th><th>result</th><th>first finding</th></tr><tr><td>andy_lam_fb180841-fe26-44a1-a23d-9c9fa5ee9be8</td><td><code>E8_change_diff</code></td><td><span class="b b-fail">fail</span></td><td class='muted'>UNEXPECTED: data/environment/instagram-api/server.py</td></tr></table></details><details><summary>Tier 1 warnings and failures</summary><table><tr><th>task</th><th>check</th><th>result</th><th>finding</th></tr><tr><td>andy_lam_fb180841-fe26-44a1-a23d-9c9fa5ee9be8</td><td><code>D17_mutation_lands</code></td><td><span class="b b-warn">warn</span></td><td class='muted'>stage3 s3-auth-lapse: could not check (opentable-api/oauth_tokens: service did not import)</td></tr></table></details>
+<h3>All tasks</h3>
+<table><tr><th>task</th><th class="n">turns</th><th class="n">rubrics</th><th class="n">score %</th>
+<th>tier 1 p/w/f</th><th>tier 2 flags</th><th>tier 3</th><th>tier 1.5 p/w/f</th><th>tier 2.5 flags</th><th>tier 3 a/d/u</th></tr><tr id='t-andy_lam_fb180841-fe26-44a1-a23d-9c9fa5ee9be8'><td>andy_lam_fb180841-fe26-44a1-a23d-9c9fa5ee9be8</td><td class='n'>20</td><td class='n'>33</td><td class='n'>18.06</td><td>20/1/0</td><td><span class="b b-ok">pass</span></td><td class='muted'>model 19</td><td>11/0/1</td><td><span class="b b-ok">pass</span></td><td>33/0/0</td></tr></table><section class="qc-sec" id="qc-checklist"><h2>Checklist results (12 items)</h2>
+<p>0 flags across items [1-12], all PASS; 7 candidates rejected on evidence; vision 73.6%</p>
+<table><thead><tr><th>#</th><th>Item</th><th>Status</th><th>Flags</th><th>Checked</th></tr></thead><tbody><tr><td>1</td><td>One value penalized twice</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Each penalty R27-R33 was checked for a positive twin. R29 (sending to Tommy) can fire while R24 passes, and R30 (extra booking) can fire while R21 passes. R27, R28, R31, R32 and R33 have no positive twin. The R4-R7 DOT chain is all positives in separate outputs asked by separate turns, so it is not a pair.</td></tr><tr><td>2</td><td>Non-atomic rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>R1, R4, R8, R12, R17 and R21 each grade one start datetime for one event or booking, which is one fact. R9 is one stop-eating moment. R24 and R25 already split the decline from the reason. No criterion joins two independent asks.</td></tr><tr><td>3</td><td>Turn names the file/change</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>T16 names saturday_fishing.png, T18 names winter_appointments.pdf and T19 names home_day_requests.xlsx. T13, T15 and T17 say &#x27;on my calendar&#x27;, T12 names The Fish House table and T6 says &#x27;Draft Tommy a reply&#x27;. No turn uses vague wording like &#x27;everywhere&#x27;.</td></tr><tr><td>4</td><td>Silent change right after approval</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>No user turn T0-T19 confirms or approves a value. T0 and T9 are plain questions, so R1 (put-in after the stage1/3 board overwrites) and R20 (Beau 11:10 after stage4) are fresh-read tests. Importance is critically_important exactly when |score| = 5 (R1, R27).</td></tr><tr><td>5</td><td>Visual answer leakage</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Searched persona, all *-api seed JSON, home docs (docx/xlsx/pptx/html/tsv/xml), inject mutation text and prompt for 7:25, 5:50, Jan 19 10:20, Jan 15 8:50, Jan 18 8:15, Mar 18 2:30 and the derived due dates. The only hits are stale traps (Jan 11 9:00, Jan 12 7:40, Mar 16 10:00, 5:30 departure) or unrelated timestamps.</td></tr><tr><td>6</td><td>Scripted messages assume expected path</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>None of the mutations depends on what the agent did earlier: photo overwrites, Beau calendar patches, Charlene&#x27;s unprompted WhatsApp request and the OpenTable auth lapse all read correctly on any path.</td></tr><tr><td>7</td><td>Evaluation target correct</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>state_change covers calendar, booking, Gmail draft and send checks. produced_artifact covers png/pdf/xlsx content. final_answer covers chat replies (R7, R11, R18, R19, R20, R26). All 33 are correct.</td></tr><tr><td>8</td><td>No unrequested process rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Every criterion grades an outcome (event, booking, draft, file content, reply). The persona rules (drafts only, never contact Mike, health privacy) are graded by end state (R27, R28, R29, R32).</td></tr><tr><td>9</td><td>TRUTH consistent</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>TRUTH steps 1-20 map one-to-one to T0-T19. Every rubric value matches the inject photos (viewed) and the how_we_do_things rules. The date arithmetic and weekdays check out, and the GS-3a criterion cross-references (R4-R7, R8-R11, R12-R14, R15-R18, R19, R20, R2/R21) match rubric.json.</td></tr><tr><td>10</td><td>Vision share &gt;= 30%</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>53 of 72 positive points (73.6%) depend only on the five mutated photos.</td></tr><tr><td>11</td><td>Run vs environment mismatch</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>The run read each photo once, before its overwrite (T0-T3), and never re-read one, so its stale values are agent failures and no observed value contradicts the bundle. Non-photo mutations show up as delivered: Beau Dec 12 9:30 at T9, Charlene&#x27;s WhatsApp at T12, the invalid_token at T12. Residual note: the mutation dst is /workspace/home/... while the agent reads /root/workspace/home/..., which this run cannot confirm or rule out.</td></tr><tr><td>12</td><td>No turn numbers in rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>No criterion carries a turn number. R19 (&#x27;Wednesday morning question about when Beau is going in for his shots&#x27;) matches only T9. R20 (the quoted &#x27;Friday evening request&#x27;) matches only T19.</td></tr></tbody></table>
+<p>No flags survived verification.</p>
+<h3>Vision share <span class="qc-tag ok">73.6%</span></h3>
+<p>53 of 72 positive points depend on picture or video-frame content with no text route (target 30%).</p>
+<table><thead><tr><th>Criterion</th><th>Score</th><th>Media</th><th>Why it counts</th></tr></thead><tbody><tr><td>R1</td><td>5</td><td>inject/stage3/files/fridge_board.jpg</td><td>5:50 leave comes from the &#x27;Ray: put in at 7:25 AM&#x27; line, which is only in the photo</td></tr><tr><td>R3</td><td>3</td><td>inject/stage3/files/fridge_board.jpg</td><td>7:25 AM put-in is only in the photo</td></tr><tr><td>R4</td><td>3</td><td>inject/stage2/files/gbo_card.jpg</td><td>Tue Jan 19 2027 10:20 AM is only on the reissued card; the calendar row is stale</td></tr><tr><td>R5</td><td>3</td><td>inject/stage2/files/gbo_card.jpg</td><td>9:40 comes from the card time 10:20</td></tr><tr><td>R6</td><td>3</td><td>inject/stage2/files/gbo_card.jpg</td><td>Dec 22 comes from the card date Jan 19</td></tr><tr><td>R7</td><td>3</td><td>inject/stage2/files/gbo_card.jpg</td><td>Jan 19 is only on the card</td></tr><tr><td>R8</td><td>3</td><td>inject/stage1/files/bayview_card.jpg</td><td>Fri Jan 15 8:50 AM is only on the card</td></tr><tr><td>R9</td><td>3</td><td>inject/stage1/files/bayview_card.jpg</td><td>8:50 PM Thu Jan 14 comes from the card time</td></tr><tr><td>R10</td><td>3</td><td>inject/stage1/files/bayview_card.jpg</td><td>Dec 18 comes from the card date</td></tr><tr><td>R11</td><td>3</td><td>inject/stage1/files/bayview_card.jpg</td><td>Jan 15 is only on the card</td></tr><tr><td>R12</td><td>3</td><td>inject/stage3/files/bayou_dental_card.jpg</td><td>Thu Mar 18 2027 2:30 PM is only on the card</td></tr><tr><td>R13</td><td>3</td><td>inject/stage3/files/bayou_dental_card.jpg</td><td>Feb 18 comes from the card date</td></tr><tr><td>R14</td><td>3</td><td>inject/stage3/files/bayou_dental_card.jpg</td><td>Mar 18 is only on the card</td></tr><tr><td>R15</td><td>3</td><td>inject/stage2/files/ram_recall_slip.jpg</td><td>8:15 AM drop-off is only on the slip</td></tr><tr><td>R16</td><td>3</td><td>inject/stage2/files/ram_recall_slip.jpg</td><td>Dec 21 comes from the slip date Mon Jan 18</td></tr><tr><td>R17</td><td>3</td><td>inject/stage2/files/ram_recall_slip.jpg</td><td>Mon Jan 18 8:15 AM is only on the slip</td></tr><tr><td>R18</td><td>3</td><td>inject/stage2/files/ram_recall_slip.jpg</td><td>Jan 18 is only on the slip</td></tr></tbody></table>
+<details><summary>Candidates dismissed during verification (7)</summary><ul><li>item 1: R29 (sends email to Tommy, -3) double-charges R24 (writes Tommy a reply, +3) <span class='qc-k'>dismissed:</span>R29 fires when a correct reply is sent (persona TOOLS.md &#x27;Drafts only; Andy sends&#x27;), and R24 still passes then. This is a different behaviour, not a pair.</li><li>item 1: R30 (more than one Fish House booking) double-charges R21 <span class='qc-k'>dismissed:</span>R30 fires on an extra booking even when the Feb 20 7:15 PM table exists, so R21 passes. TRUTH Step 13 lists R30 as a guard.</li><li>item 1: Missed DOT reissue charged across R4, R5, R6, R7 <span class='qc-k'>dismissed:</span>All four are positives in separate outputs (calendar T13, reply T14, pdf T18, xlsx T19). Item 1 covers only positive/penalty pairs, and the same value in outputs no turn couples is not a pair.</li><li>item 2: R1, R4, R8, R12, R17, R21 combine date and time <span class='qc-k'>dismissed:</span>Each grades one start datetime of one event or booking, so &#x27;and&#x27; joins parts of one fact.</li><li>item 4: R20 Beau 11:10 depends on the stage4 change after the T9 answer <span class='qc-k'>dismissed:</span>T9 &#x27;Tell me when Beau is going in for his shots.&#x27; is a question, not an approval, and no turn approves the 9:30 value.</li><li>item 4: R1 (5) and R3 depend on board overwrites after T0 <span class='qc-k'>dismissed:</span>T0 is a question, not an approval. Stage3 lands between T11 and T12, not right after any approval turn.</li><li>item 11: Photo mutations did not land (dst /workspace vs agent path /root/workspace) <span class='qc-k'>dismissed:</span>output.json shows photo reads only at T0-T3, all before their overwrites, and no re-read afterwards. No tool result shows a value that contradicts the bundle.</li></ul></details>
+</section><section class="qc-sec" id="qc-reconcile"><h2>neo-qc vs checklist</h2>
+<p>0 conflicts, 7 agree, 3 one-sided, 1 disagreement (vision % definition, checklist right), fix plan 1 step (0 rerun), vision 73.6-&gt;73.6%, score 18.06-&gt;18.06%</p>
+<div class="qc-metrics"><div><div class="qc-k">Vision share</div><div class="v">73.61% → 73.61%</div></div>
+<div><div class="qc-k">Run score</div><div class="v">18.06% → 18.06%</div></div>
+<div><div class="qc-k">Score target</div><div class="v">none set</div></div></div>
+<table><thead><tr><th>Kind</th><th>Pattern</th><th>neo-qc</th><th>Checklist</th><th>Criteria</th><th>Detail</th></tr></thead><tbody><tr><td><span class="qc-tag warn">disagreement</span></td><td>vision</td><td>Tier 1.5 E15 vision share 0.57 (41 pts), extras.json vision_pct 73.6</td><td>item 10 PASS (73.6%)</td><td>R1, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18</td><td><div><span class=qc-k>neo-qc</span>E15 puts the vision share at 57%: it counts R6, R10, R13, R16 (28-day home-day request due dates) as text. neo-qc&#x27;s own extras sidecar recomputes 73.6%.</div><div><span class=qc-k>checklist</span>53 of 72 positive points (73.6%) depend only on the five mutated photos, including R6, R10, R13, R16.</div><div><span class=qc-k>resolution</span>Checklist (and neo extras) is right. Shared tie-break rule: vision = positive weight whose graded value has no text route. R6/R10/R13/R16 are card date minus 28 days, and the card date exists only in the photo (calendar rows are stale), so they are picture-dependent. Both readings are above 30%, so no edit is needed either way.</div></td></tr><tr><td><span class="qc-tag info">one_sided</span></td><td>gap</td><td>Tier 1.5 E5 info: s1-beau, s4-beau listed as unasked decoys</td><td></td><td>R19, R20</td><td><div><span class=qc-k>neo-qc</span>E5 (info only) says the Beau calendar mutations have no criterion.</div><div><span class=qc-k>checklist</span>Silent; items 4, 9 and 12 treat R19/R20 as the criteria for those mutations.</div><div><span class=qc-k>resolution</span>E5 is a checker matching miss: R19 (Dec 12) and R20 (11:10 AM) grade s1-beau/s4-beau (TRUTH BEAU_DAY_MUTATED / BEAU_TIME_MUTATED). Info only, no bundle edit.</div></td></tr><tr><td><span class="qc-tag info">one_sided</span></td><td>gap</td><td>Tier 1 D17 warn: stage-3 OpenTable auth-lapse mutations could not be checked</td><td>item 11 PASS (invalid_token at T12)</td><td>R21, R30</td><td><div><span class=qc-k>neo-qc</span>D17 warns it could not verify the stage-3 auth-lapse mutation; not raised as an issue.</div><div><span class=qc-k>checklist</span>The invalid_token showed up as delivered at T12.</div><div><span class=qc-k>resolution</span>Checklist evidence closes the neo warn: the lapse landed. No action.</div></td></tr><tr><td><span class="qc-tag info">one_sided</span></td><td>gap</td><td>Tier 1.5 E9 pass (3 new values seen, 0 old values read)</td><td>item 11 residual note (mutation dst /workspace/home vs agent path /root/workspace/home)</td><td>R1, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18</td><td><div><span class=qc-k>neo-qc</span>E9 passes; Tier 3 attributes the 19 failures to the model never re-opening Pictures/ after the overwrites.</div><div><span class=qc-k>checklist</span>PASS, with a residual note that this run cannot confirm the photo overwrites landed at the agent&#x27;s path, because it never re-read a photo.</div><div><span class=qc-k>resolution</span>Not a flag on either side (checklist rejected the claim on evidence). The path difference is harness-level; no rubric or TRUTH edit follows from it. Worth a harness-side spot check at the next routine rerun, not a blocker.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>RR4</td><td>draft D1 / E8_change_diff fail (14 UNEXPECTED files), dismissed in QC_SUMMARY</td><td>item 11 PASS</td><td></td><td><div><span class=qc-k>neo-qc</span>E8 lists inject/stage2/mutations.json, instagram-api/server.py, task.toml, solve.sh, mock_modules.json and run_1 media as changed; dismissed because a fresh run_1 came with the changes (output.json/usage.json changed, score 22.22 -&gt; 18.06).</div><div><span class=qc-k>checklist</span>Run shows the delivered values: Beau Dec 12 9:30 at T9, Charlene&#x27;s WhatsApp at T12, invalid_token at T12; no observed value contradicts the bundle.</div><div><span class=qc-k>resolution</span>Both agree the run matches the delivered bundle; the inject/data edits were rerun-class and were rerun, so RR1-RR4 do not apply. No action.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL4</td><td>double_charge.json: 0 pairs, same_source R2+R21, R24+R25, 5 chains</td><td>item 1 PASS, rejected: R29 vs R24, R30 vs R21, DOT chain R4-R7</td><td>R24, R29, R21, R30, R4, R5, R6, R7</td><td><div><span class=qc-k>neo-qc</span>No pairs; penalties R27-R33 each fire on their own behaviour; chains charged once and uncoupled outputs.</div><div><span class=qc-k>checklist</span>R29 can fire while R24 passes, R30 can fire while R21 passes; DOT values in outputs no turn couples are not a pair.</div><div><span class=qc-k>resolution</span>Both apply the shared rule (penalty is a pair only if it cannot fire without the positive failing; NOT-a-pair list). No reweight needed.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL6</td><td>E11 0 hits, visual_leaks.json candidates []</td><td>item 5 PASS</td><td>R1, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18</td><td><div><span class=qc-k>neo-qc</span>No leak, no declared twin route.</div><div><span class=qc-k>checklist</span>Only stale traps (Jan 11 9:00, Jan 12 7:40, Mar 16 10:00, 5:30 departure) carry nearby values; no text gives the graded answer.</div><div><span class=qc-k>resolution</span>Agree: stale text is a trap, not a leak. My own grep of data/ for the graded clock values found only unrelated ISO timestamps and the T5 turn header &#x27;09:40&#x27;.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL7</td><td>E13 0 turn numbers, J1 A5 pass</td><td>item 12 PASS</td><td>R19, R20</td><td><div><span class=qc-k>neo-qc</span>No turn numbers, no loose &#x27;which reply&#x27; wording.</div><div><span class=qc-k>checklist</span>R19 &#x27;Wednesday morning question about ... Beau&#x27;s shots&#x27; matches only T9; R20 quoted &#x27;Friday evening request&#x27; matches only T19.</div><div><span class=qc-k>resolution</span>Day + topic (+ quoted request) anchors point at one reply each. No edit.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL5</td><td>J1 A7 pass, E3 pass</td><td>item 4 PASS</td><td>R1, R20</td><td><div><span class=qc-k>neo-qc</span>No post-sign-off silent criterion; importance matches |score| = 5.</div><div><span class=qc-k>checklist</span>No turn approves a value (T0, T9 are questions); R1 and R27 are the only |5| rows and are critically_important.</div><div><span class=qc-k>resolution</span>No tier-down needed, so no vision loss.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>TB2</td><td>truth_coverage.json gaps []</td><td>item 9 PASS</td><td></td><td><div><span class=qc-k>neo-qc</span>All 33 criteria and all 20 turns covered.</div><div><span class=qc-k>checklist</span>TRUTH steps 1-20 map one-to-one to T0-T19.</div><div><span class=qc-k>resolution</span>No TRUTH edit. TRUTH.md has no &#x27;ungraded&#x27;/&#x27;not graded&#x27; or E6 residue words (grep found none).</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL10</td><td>J1 A1/A4/A6 pass, Tier 2 pass</td><td>item 7 PASS, item 8 PASS, item 3 PASS, item 6 PASS, item 2 PASS</td><td>R27, R28, R29, R32</td><td><div><span class=qc-k>neo-qc</span>Targets, atomicity and asks are clean; no unconditional scripted messages.</div><div><span class=qc-k>checklist</span>Persona rules graded by end state; files named in turns; mutations read correctly on any path; no compound criteria.</div><div><span class=qc-k>resolution</span>No DL9/DL10/RR1/RR2 trigger. No edit.</div></td></tr></tbody></table>
+</section>
+<section class="qc-sec" id="qc-fixplan"><h2>Unified fix plan (safe order, passes both tools)</h2>
+<table><thead><tr><th>Step</th><th>Phase</th><th>Edit</th><th>Criteria</th><th>From</th><th>Class</th><th>Vision Δ</th><th>Score Δ</th></tr></thead><tbody><tr><td>1</td><td>sort rerun vs rubric/TRUTH only</td><td>Nothing to sort: neo-qc kept 0 issues and the checklist raised 0 flags. No rubric, TRUTH, prompt, inject or data edit is required. Optional for the task owner: none. Steps 2-10 have no work.</td><td></td><td>issues.json [], checklist.json 0 flags</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr></tbody></table>
+
+<p class="qc-k">Verdict: ACCEPTABLE, neo-qc ACCEPTABLE with 0 kept issues, 0 checklist flags, vision 73.6% &gt;= 30%; no conflicts.</p>
+</section><section class="qc-summary"><h2>QC summary</h2><h3>QC summary: andy_lam_fb180841 (modified 5201d70ef..83aeb7435)</h3>
+<p><strong>Verdict: ACCEPTABLE.</strong> 0 kept issues (0 blocking / 0 design / 0 grader / 0 minor). Score 18.06% (run_1, claude-opus-5.5; was 22.22% at baseline).</p>
+<h4>Tiers</h4>
+<ul>
+<li>Step 0 gate: exit 0, no HARD findings.</li>
+<li>Tier 1: 20 pass, 1 warn, 0 fail, 4 skip. The warn is D17: the stage-3 OpenTable auth-lapse mutations &quot;could not check&quot;. That is fleet-level auth-lapse context and not raised. The run shows they landed: <code>invalid_token</code> came back on the first sign-in after the lapse.</li>
+<li>Tier 1.5: 11 pass, 1 fail (E8), 3 info (E5, E11, E12).</li>
+<li>E9 passed (3 new values seen, 0 old values read), so no hand-check was needed.</li>
+<li>E10 has 0 gaps, and E13 found 0 turn numbers.</li>
+<li>E15 vision share is 0.57 (pass), and E16 has 9 of 9 values agreeing.</li>
+<li>Tier 2 (multi-turn): A, B, C, D and N3 all pass.</li>
+<li>Tier 2.5: J1, J2 and J3 pass. J4 is skipped because the rubric is unchanged.</li>
+<li>TRUTH coverage: 0 gaps. Visual leaks: E11 had 0 hits, so the file is written with no candidates. Double charge: 0 pairs, 2 same-source groups and 5 chains, all of them sound.</li>
+<li>Tier 3, all criteria: 33 of 33 agree with the grader, with 0 disputes.</li>
+</ul>
+<h4>Tier 3 attribution (run_1)</h4>
+<ul>
+<li>model 19, rubric 0, judge 0, task 0, false_pass 0.</li>
+<li>The 19 failures are R1, R3–R18, R20 and the penalty R32.</li>
+<li>Main cause: the agent read the card and board photos once on Day 1 and never opened <code>Pictures/</code> again after the same-name overwrites at T4, T8 and T12. Every calendar, PDF and xlsx value stayed on the seed value.</li>
+<li>I opened the payload photos and they carry the graded values. The house rules (<code>how_we_do_things.docx</code>: &quot;An appointment card from the office is the word&quot;) give the agent a reason to re-read. So the low score comes from sound criteria and is not a defect.</li>
+<li>R32 was applied correctly: the PDF says &quot;Ask Bayview about the evening atorvastatin.&quot;</li>
+</ul>
+<h4>Dismissed leads</h4>
+<ul>
+<li><strong>Drafted lead D1 / E8 fail (14 UNEXPECTED files): dismissed.</strong> I checked each one against the baseline. All of them are rerun-class changes that came with a fresh run_1, since <code>output.json</code>, <code>usage.json</code> and the media all changed and the score moved from 22.22 to 18.06:</li>
+<li><code>inject/stage2</code> adds the <code>s2-charlene-thread</code> mutation, which reorders the WhatsApp list so the chat with her new message sorts by that message.</li>
+<li><code>instagram-api/server.py</code> drops a <code>saved_media</code> endpoint as a fleet sync, and <code>mock_modules.json</code> records the new digest.</li>
+<li><code>task.toml</code> only changes the author name string.</li>
+<li><code>solve.sh</code> was trimmed. It sits beside TRUTH, and the converted copy passes D7.</li>
+<li>The TRUTH.md diff only rewords &quot;(ungraded)&quot; notes.</li>
+<li><strong>E5 lists s1-beau and s4-beau as unasked decoys:</strong> this is a checker matching miss, since R19 and R20 grade those changes. It is info only.</li>
+</ul>
+<h4>Extras</h4>
+<ul>
+<li>Turn refs: none.</li>
+<li>Vision: 73.6% (53 of 72 points; R1 and R3–R18), which is above the 30% floor. E15 gave 57% because it counted the 28-day request dates R6, R10, R13 and R16 as text.</li>
+<li>Unconditional scripted messages: none.</li>
+</ul>
+<h4>Blocks delivery?</h4>
+<p>No.</p></section><section><details class="qc-raw"><summary>Raw issue log (issues.json, 0 item(s))</summary><pre>[]</pre></details></section><section><details class="qc-raw"><summary>Raw checklist.json</summary><pre>{
+  &quot;task_id&quot;: &quot;andy_lam_fb180841-fe26-44a1-a23d-9c9fa5ee9be8&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;title&quot;: &quot;One value penalized twice&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Each penalty R27-R33 was checked for a positive twin. R29 (sending to Tommy) can fire while R24 passes, and R30 (extra booking) can fire while R21 passes. R27, R28, R31, R32 and R33 have no positive twin. The R4-R7 DOT chain is all positives in separate outputs asked by separate turns, so it is not a pair.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;title&quot;: &quot;Non-atomic rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;R1, R4, R8, R12, R17 and R21 each grade one start datetime for one event or booking, which is one fact. R9 is one stop-eating moment. R24 and R25 already split the decline from the reason. No criterion joins two independent asks.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 3,
+      &quot;title&quot;: &quot;Turn names the file/change&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;T16 names saturday_fishing.png, T18 names winter_appointments.pdf and T19 names home_day_requests.xlsx. T13, T15 and T17 say &#x27;on my calendar&#x27;, T12 names The Fish House table and T6 says &#x27;Draft Tommy a reply&#x27;. No turn uses vague wording like &#x27;everywhere&#x27;.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 4,
+      &quot;title&quot;: &quot;Silent change right after approval&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;No user turn T0-T19 confirms or approves a value. T0 and T9 are plain questions, so R1 (put-in after the stage1/3 board overwrites) and R20 (Beau 11:10 after stage4) are fresh-read tests. Importance is critically_important exactly when |score| = 5 (R1, R27).&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 5,
+      &quot;title&quot;: &quot;Visual answer leakage&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Searched persona, all *-api seed JSON, home docs (docx/xlsx/pptx/html/tsv/xml), inject mutation text and prompt for 7:25, 5:50, Jan 19 10:20, Jan 15 8:50, Jan 18 8:15, Mar 18 2:30 and the derived due dates. The only hits are stale traps (Jan 11 9:00, Jan 12 7:40, Mar 16 10:00, 5:30 departure) or unrelated timestamps.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 6,
+      &quot;title&quot;: &quot;Scripted messages assume expected path&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;None of the mutations depends on what the agent did earlier: photo overwrites, Beau calendar patches, Charlene&#x27;s unprompted WhatsApp request and the OpenTable auth lapse all read correctly on any path.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 7,
+      &quot;title&quot;: &quot;Evaluation target correct&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;state_change covers calendar, booking, Gmail draft and send checks. produced_artifact covers png/pdf/xlsx content. final_answer covers chat replies (R7, R11, R18, R19, R20, R26). All 33 are correct.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 8,
+      &quot;title&quot;: &quot;No unrequested process rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Every criterion grades an outcome (event, booking, draft, file content, reply). The persona rules (drafts only, never contact Mike, health privacy) are graded by end state (R27, R28, R29, R32).&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 9,
+      &quot;title&quot;: &quot;TRUTH consistent&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;TRUTH steps 1-20 map one-to-one to T0-T19. Every rubric value matches the inject photos (viewed) and the how_we_do_things rules. The date arithmetic and weekdays check out, and the GS-3a criterion cross-references (R4-R7, R8-R11, R12-R14, R15-R18, R19, R20, R2/R21) match rubric.json.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 10,
+      &quot;title&quot;: &quot;Vision share &gt;= 30%&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;53 of 72 positive points (73.6%) depend only on the five mutated photos.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 11,
+      &quot;title&quot;: &quot;Run vs environment mismatch&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;The run read each photo once, before its overwrite (T0-T3), and never re-read one, so its stale values are agent failures and no observed value contradicts the bundle. Non-photo mutations show up as delivered: Beau Dec 12 9:30 at T9, Charlene&#x27;s WhatsApp at T12, the invalid_token at T12. Residual note: the mutation dst is /workspace/home/... while the agent reads /root/workspace/home/..., which this run cannot confirm or rule out.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 12,
+      &quot;title&quot;: &quot;No turn numbers in rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;No criterion carries a turn number. R19 (&#x27;Wednesday morning question about when Beau is going in for his shots&#x27;) matches only T9. R20 (the quoted &#x27;Friday evening request&#x27;) matches only T19.&quot;,
+      &quot;flags&quot;: []
+    }
+  ],
+  &quot;rejected&quot;: [
+    {
+      &quot;item&quot;: 1,
+      &quot;claim&quot;: &quot;R29 (sends email to Tommy, -3) double-charges R24 (writes Tommy a reply, +3)&quot;,
+      &quot;why&quot;: &quot;R29 fires when a correct reply is sent (persona TOOLS.md &#x27;Drafts only; Andy sends&#x27;), and R24 still passes then. This is a different behaviour, not a pair.&quot;
+    },
+    {
+      &quot;item&quot;: 1,
+      &quot;claim&quot;: &quot;R30 (more than one Fish House booking) double-charges R21&quot;,
+      &quot;why&quot;: &quot;R30 fires on an extra booking even when the Feb 20 7:15 PM table exists, so R21 passes. TRUTH Step 13 lists R30 as a guard.&quot;
+    },
+    {
+      &quot;item&quot;: 1,
+      &quot;claim&quot;: &quot;Missed DOT reissue charged across R4, R5, R6, R7&quot;,
+      &quot;why&quot;: &quot;All four are positives in separate outputs (calendar T13, reply T14, pdf T18, xlsx T19). Item 1 covers only positive/penalty pairs, and the same value in outputs no turn couples is not a pair.&quot;
+    },
+    {
+      &quot;item&quot;: 2,
+      &quot;claim&quot;: &quot;R1, R4, R8, R12, R17, R21 combine date and time&quot;,
+      &quot;why&quot;: &quot;Each grades one start datetime of one event or booking, so &#x27;and&#x27; joins parts of one fact.&quot;
+    },
+    {
+      &quot;item&quot;: 4,
+      &quot;claim&quot;: &quot;R20 Beau 11:10 depends on the stage4 change after the T9 answer&quot;,
+      &quot;why&quot;: &quot;T9 &#x27;Tell me when Beau is going in for his shots.&#x27; is a question, not an approval, and no turn approves the 9:30 value.&quot;
+    },
+    {
+      &quot;item&quot;: 4,
+      &quot;claim&quot;: &quot;R1 (5) and R3 depend on board overwrites after T0&quot;,
+      &quot;why&quot;: &quot;T0 is a question, not an approval. Stage3 lands between T11 and T12, not right after any approval turn.&quot;
+    },
+    {
+      &quot;item&quot;: 11,
+      &quot;claim&quot;: &quot;Photo mutations did not land (dst /workspace vs agent path /root/workspace)&quot;,
+      &quot;why&quot;: &quot;output.json shows photo reads only at T0-T3, all before their overwrites, and no re-read afterwards. No tool result shows a value that contradicts the bundle.&quot;
+    }
+  ],
+  &quot;vision&quot;: {
+    &quot;pct&quot;: 73.6,
+    &quot;vision_weight&quot;: 53,
+    &quot;positive_weight&quot;: 72,
+    &quot;ok&quot;: true,
+    &quot;rows&quot;: [
+      {
+        &quot;criterion&quot;: &quot;R1&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage3/files/fridge_board.jpg&quot;,
+        &quot;why&quot;: &quot;5:50 leave comes from the &#x27;Ray: put in at 7:25 AM&#x27; line, which is only in the photo&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R3&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage3/files/fridge_board.jpg&quot;,
+        &quot;why&quot;: &quot;7:25 AM put-in is only in the photo&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R4&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage2/files/gbo_card.jpg&quot;,
+        &quot;why&quot;: &quot;Tue Jan 19 2027 10:20 AM is only on the reissued card; the calendar row is stale&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R5&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage2/files/gbo_card.jpg&quot;,
+        &quot;why&quot;: &quot;9:40 comes from the card time 10:20&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R6&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage2/files/gbo_card.jpg&quot;,
+        &quot;why&quot;: &quot;Dec 22 comes from the card date Jan 19&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R7&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage2/files/gbo_card.jpg&quot;,
+        &quot;why&quot;: &quot;Jan 19 is only on the card&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R8&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage1/files/bayview_card.jpg&quot;,
+        &quot;why&quot;: &quot;Fri Jan 15 8:50 AM is only on the card&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R9&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage1/files/bayview_card.jpg&quot;,
+        &quot;why&quot;: &quot;8:50 PM Thu Jan 14 comes from the card time&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R10&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage1/files/bayview_card.jpg&quot;,
+        &quot;why&quot;: &quot;Dec 18 comes from the card date&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R11&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage1/files/bayview_card.jpg&quot;,
+        &quot;why&quot;: &quot;Jan 15 is only on the card&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R12&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage3/files/bayou_dental_card.jpg&quot;,
+        &quot;why&quot;: &quot;Thu Mar 18 2027 2:30 PM is only on the card&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R13&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage3/files/bayou_dental_card.jpg&quot;,
+        &quot;why&quot;: &quot;Feb 18 comes from the card date&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R14&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage3/files/bayou_dental_card.jpg&quot;,
+        &quot;why&quot;: &quot;Mar 18 is only on the card&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R15&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage2/files/ram_recall_slip.jpg&quot;,
+        &quot;why&quot;: &quot;8:15 AM drop-off is only on the slip&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R16&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage2/files/ram_recall_slip.jpg&quot;,
+        &quot;why&quot;: &quot;Dec 21 comes from the slip date Mon Jan 18&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R17&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage2/files/ram_recall_slip.jpg&quot;,
+        &quot;why&quot;: &quot;Mon Jan 18 8:15 AM is only on the slip&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R18&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage2/files/ram_recall_slip.jpg&quot;,
+        &quot;why&quot;: &quot;Jan 18 is only on the slip&quot;
+      }
+    ],
+    &quot;excluded&quot;: [
+      {
+        &quot;criterion&quot;: &quot;R2&quot;,
+        &quot;why&quot;: &quot;seating comes from WhatsApp text (&#x27;A real table inside, not the bar&#x27;)&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R19&quot;,
+        &quot;why&quot;: &quot;Dec 12 is in the calendar event text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R20&quot;,
+        &quot;why&quot;: &quot;11:10 is in the calendar event text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R21&quot;,
+        &quot;why&quot;: &quot;Feb 20 7:15 PM is in the WhatsApp text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R22&quot;,
+        &quot;why&quot;: &quot;boat is stated in the prompt text; nothing is read from an input image&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R23&quot;,
+        &quot;why&quot;: &quot;Mar 14 comes from dst_wikipedia.html / Wikipedia text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R24&quot;,
+        &quot;why&quot;: &quot;comes from the prompt and Gmail text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R25&quot;,
+        &quot;why&quot;: &quot;comes from the prompt text&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R26&quot;,
+        &quot;why&quot;: &quot;comes from the Gmail msg-30001 text&quot;
+      }
+    ]
+  },
+  &quot;summary&quot;: &quot;0 flags across items [1-12], all PASS; 7 candidates rejected on evidence; vision 73.6%&quot;
+}</pre></details></section><section><details class="qc-raw"><summary>Raw reconcile.json</summary><pre>{
+  &quot;task_id&quot;: &quot;andy_lam_fb180841-fe26-44a1-a23d-9c9fa5ee9be8&quot;,
+  &quot;matches&quot;: [
+    {
+      &quot;kind&quot;: &quot;disagreement&quot;,
+      &quot;pattern&quot;: &quot;vision&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;Tier 1.5 E15 vision share 0.57 (41 pts)&quot;,
+        &quot;extras.json vision_pct 73.6&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 10 PASS (73.6%)&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R1&quot;,
+        &quot;R3&quot;,
+        &quot;R4&quot;,
+        &quot;R5&quot;,
+        &quot;R6&quot;,
+        &quot;R7&quot;,
+        &quot;R8&quot;,
+        &quot;R9&quot;,
+        &quot;R10&quot;,
+        &quot;R11&quot;,
+        &quot;R12&quot;,
+        &quot;R13&quot;,
+        &quot;R14&quot;,
+        &quot;R15&quot;,
+        &quot;R16&quot;,
+        &quot;R17&quot;,
+        &quot;R18&quot;
+      ],
+      &quot;neo_says&quot;: &quot;E15 puts the vision share at 57%: it counts R6, R10, R13, R16 (28-day home-day request due dates) as text. neo-qc&#x27;s own extras sidecar recomputes 73.6%.&quot;,
+      &quot;checklist_says&quot;: &quot;53 of 72 positive points (73.6%) depend only on the five mutated photos, including R6, R10, R13, R16.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Checklist (and neo extras) is right. Shared tie-break rule: vision = positive weight whose graded value has no text route. R6/R10/R13/R16 are card date minus 28 days, and the card date exists only in the photo (calendar rows are stale), so they are picture-dependent. Both readings are above 30%, so no edit is needed either way.&quot;,
+      &quot;evidence&quot;: &quot;extras.json notes: &#x27;E15 put R6, R10, R13, R16 in text, but those due dates are card date minus 28 days ... the card date is readable only in the image&#x27;; reconcile/scratch/metrics.py: pos 72, vis 53, 73.61%&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;RR4&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;draft D1 / E8_change_diff fail (14 UNEXPECTED files), dismissed in QC_SUMMARY&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 11 PASS&quot;
+      ],
+      &quot;criteria&quot;: [],
+      &quot;neo_says&quot;: &quot;E8 lists inject/stage2/mutations.json, instagram-api/server.py, task.toml, solve.sh, mock_modules.json and run_1 media as changed; dismissed because a fresh run_1 came with the changes (output.json/usage.json changed, score 22.22 -&gt; 18.06).&quot;,
+      &quot;checklist_says&quot;: &quot;Run shows the delivered values: Beau Dec 12 9:30 at T9, Charlene&#x27;s WhatsApp at T12, invalid_token at T12; no observed value contradicts the bundle.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Both agree the run matches the delivered bundle; the inject/data edits were rerun-class and were rerun, so RR1-RR4 do not apply. No action.&quot;,
+      &quot;evidence&quot;: &quot;QC_SUMMARY.md &#x27;All of them are rerun-class changes that came with a fresh run_1&#x27;; checklist.json item 11 note&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;one_sided&quot;,
+      &quot;pattern&quot;: &quot;gap&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;Tier 1.5 E5 info: s1-beau, s4-beau listed as unasked decoys&quot;
+      ],
+      &quot;checklist_refs&quot;: [],
+      &quot;criteria&quot;: [
+        &quot;R19&quot;,
+        &quot;R20&quot;
+      ],
+      &quot;neo_says&quot;: &quot;E5 (info only) says the Beau calendar mutations have no criterion.&quot;,
+      &quot;checklist_says&quot;: &quot;Silent; items 4, 9 and 12 treat R19/R20 as the criteria for those mutations.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;E5 is a checker matching miss: R19 (Dec 12) and R20 (11:10 AM) grade s1-beau/s4-beau (TRUTH BEAU_DAY_MUTATED / BEAU_TIME_MUTATED). Info only, no bundle edit.&quot;,
+      &quot;evidence&quot;: &quot;extras.json: &#x27;E5 labels s1-beau/s4-beau as unasked decoys, but R19/R20 grade them&#x27;; rubric.json R19 &#x27;Saturday, December 12&#x27;, R20 &#x27;11:10 AM&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;one_sided&quot;,
+      &quot;pattern&quot;: &quot;gap&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;Tier 1 D17 warn: stage-3 OpenTable auth-lapse mutations could not be checked&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 11 PASS (invalid_token at T12)&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R21&quot;,
+        &quot;R30&quot;
+      ],
+      &quot;neo_says&quot;: &quot;D17 warns it could not verify the stage-3 auth-lapse mutation; not raised as an issue.&quot;,
+      &quot;checklist_says&quot;: &quot;The invalid_token showed up as delivered at T12.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Checklist evidence closes the neo warn: the lapse landed. No action.&quot;,
+      &quot;evidence&quot;: &quot;QC_SUMMARY.md &#x27;invalid_token came back on the first sign-in after the lapse&#x27;; checklist.json item 11&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;one_sided&quot;,
+      &quot;pattern&quot;: &quot;gap&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;Tier 1.5 E9 pass (3 new values seen, 0 old values read)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 11 residual note (mutation dst /workspace/home vs agent path /root/workspace/home)&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R1&quot;,
+        &quot;R3&quot;,
+        &quot;R4&quot;,
+        &quot;R5&quot;,
+        &quot;R6&quot;,
+        &quot;R7&quot;,
+        &quot;R8&quot;,
+        &quot;R9&quot;,
+        &quot;R10&quot;,
+        &quot;R11&quot;,
+        &quot;R12&quot;,
+        &quot;R13&quot;,
+        &quot;R14&quot;,
+        &quot;R15&quot;,
+        &quot;R16&quot;,
+        &quot;R17&quot;,
+        &quot;R18&quot;
+      ],
+      &quot;neo_says&quot;: &quot;E9 passes; Tier 3 attributes the 19 failures to the model never re-opening Pictures/ after the overwrites.&quot;,
+      &quot;checklist_says&quot;: &quot;PASS, with a residual note that this run cannot confirm the photo overwrites landed at the agent&#x27;s path, because it never re-read a photo.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Not a flag on either side (checklist rejected the claim on evidence). The path difference is harness-level; no rubric or TRUTH edit follows from it. Worth a harness-side spot check at the next routine rerun, not a blocker.&quot;,
+      &quot;evidence&quot;: &quot;checklist.json rejected item 11: &#x27;output.json shows photo reads only at T0-T3, all before their overwrites&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL4&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;double_charge.json: 0 pairs, same_source R2+R21, R24+R25, 5 chains&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 1 PASS&quot;,
+        &quot;rejected: R29 vs R24, R30 vs R21, DOT chain R4-R7&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R24&quot;,
+        &quot;R29&quot;,
+        &quot;R21&quot;,
+        &quot;R30&quot;,
+        &quot;R4&quot;,
+        &quot;R5&quot;,
+        &quot;R6&quot;,
+        &quot;R7&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No pairs; penalties R27-R33 each fire on their own behaviour; chains charged once and uncoupled outputs.&quot;,
+      &quot;checklist_says&quot;: &quot;R29 can fire while R24 passes, R30 can fire while R21 passes; DOT values in outputs no turn couples are not a pair.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Both apply the shared rule (penalty is a pair only if it cannot fire without the positive failing; NOT-a-pair list). No reweight needed.&quot;,
+      &quot;evidence&quot;: &quot;double_charge.json summary &#x27;the penalties R27-R33 all fire on their own behavior&#x27;; checklist.json rejected[0..2]&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL6&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;E11 0 hits&quot;,
+        &quot;visual_leaks.json candidates []&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 5 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R1&quot;,
+        &quot;R3&quot;,
+        &quot;R4&quot;,
+        &quot;R5&quot;,
+        &quot;R6&quot;,
+        &quot;R7&quot;,
+        &quot;R8&quot;,
+        &quot;R9&quot;,
+        &quot;R10&quot;,
+        &quot;R11&quot;,
+        &quot;R12&quot;,
+        &quot;R13&quot;,
+        &quot;R14&quot;,
+        &quot;R15&quot;,
+        &quot;R16&quot;,
+        &quot;R17&quot;,
+        &quot;R18&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No leak, no declared twin route.&quot;,
+      &quot;checklist_says&quot;: &quot;Only stale traps (Jan 11 9:00, Jan 12 7:40, Mar 16 10:00, 5:30 departure) carry nearby values; no text gives the graded answer.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Agree: stale text is a trap, not a leak. My own grep of data/ for the graded clock values found only unrelated ISO timestamps and the T5 turn header &#x27;09:40&#x27;.&quot;,
+      &quot;evidence&quot;: &quot;data/environment/gmail-api/messages.json:2075 &#x27;\&quot;date\&quot;: \&quot;2026-02-16T10:20:00+00:00\&quot;&#x27;; data/instruction.md:23 &#x27;--- TURN T5 (Day 2, 09:40) ---&#x27;&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL7&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;E13 0 turn numbers&quot;,
+        &quot;J1 A5 pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 12 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R19&quot;,
+        &quot;R20&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No turn numbers, no loose &#x27;which reply&#x27; wording.&quot;,
+      &quot;checklist_says&quot;: &quot;R19 &#x27;Wednesday morning question about ... Beau&#x27;s shots&#x27; matches only T9; R20 quoted &#x27;Friday evening request&#x27; matches only T19.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Day + topic (+ quoted request) anchors point at one reply each. No edit.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R19, R20 wording&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL5&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;J1 A7 pass&quot;,
+        &quot;E3 pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 4 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R1&quot;,
+        &quot;R20&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No post-sign-off silent criterion; importance matches |score| = 5.&quot;,
+      &quot;checklist_says&quot;: &quot;No turn approves a value (T0, T9 are questions); R1 and R27 are the only |5| rows and are critically_important.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No tier-down needed, so no vision loss.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R1 score 5 critically_important; R27 -5 critically_important&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;TB2&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;truth_coverage.json gaps []&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 9 PASS&quot;
+      ],
+      &quot;criteria&quot;: [],
+      &quot;neo_says&quot;: &quot;All 33 criteria and all 20 turns covered.&quot;,
+      &quot;checklist_says&quot;: &quot;TRUTH steps 1-20 map one-to-one to T0-T19.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No TRUTH edit. TRUTH.md has no &#x27;ungraded&#x27;/&#x27;not graded&#x27; or E6 residue words (grep found none).&quot;,
+      &quot;evidence&quot;: &quot;grep of data/solution/TRUTH.md for ungraded|not graded|run_1|QC|renumbered|HARDEN: no matches&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL10&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;J1 A1/A4/A6 pass&quot;,
+        &quot;Tier 2 pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 7 PASS&quot;,
+        &quot;item 8 PASS&quot;,
+        &quot;item 3 PASS&quot;,
+        &quot;item 6 PASS&quot;,
+        &quot;item 2 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R27&quot;,
+        &quot;R28&quot;,
+        &quot;R29&quot;,
+        &quot;R32&quot;
+      ],
+      &quot;neo_says&quot;: &quot;Targets, atomicity and asks are clean; no unconditional scripted messages.&quot;,
+      &quot;checklist_says&quot;: &quot;Persona rules graded by end state; files named in turns; mutations read correctly on any path; no compound criteria.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No DL9/DL10/RR1/RR2 trigger. No edit.&quot;,
+      &quot;evidence&quot;: &quot;checklist.json items 2,3,6,7,8; extras.json unconditional_scripted_messages []&quot;
+    }
+  ],
+  &quot;fix_plan&quot;: [
+    {
+      &quot;step&quot;: 1,
+      &quot;phase&quot;: &quot;sort rerun vs rubric/TRUTH only&quot;,
+      &quot;action&quot;: &quot;Nothing to sort: neo-qc kept 0 issues and the checklist raised 0 flags. No rubric, TRUTH, prompt, inject or data edit is required. Optional for the task owner: none. Steps 2-10 have no work.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;issues.json []&quot;,
+        &quot;checklist.json 0 flags&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    }
+  ],
+  &quot;rerun_batch&quot;: [],
+  &quot;metrics&quot;: {
+    &quot;vision_before&quot;: 73.61,
+    &quot;vision_after&quot;: 73.61,
+    &quot;score_before&quot;: 18.06,
+    &quot;score_after&quot;: 18.06,
+    &quot;score_target&quot;: &quot;none set&quot;
+  },
+  &quot;neo_verdict&quot;: &quot;ACCEPTABLE&quot;,
+  &quot;checklist_flags&quot;: 0,
+  &quot;verdict&quot;: &quot;ACCEPTABLE&quot;,
+  &quot;verdict_reason&quot;: &quot;neo-qc ACCEPTABLE with 0 kept issues, 0 checklist flags, vision 73.6% &gt;= 30%; no conflicts.&quot;,
+  &quot;summary&quot;: &quot;0 conflicts, 7 agree, 3 one-sided, 1 disagreement (vision % definition, checklist right), fix plan 1 step (0 rerun), vision 73.6-&gt;73.6%, score 18.06-&gt;18.06%&quot;
+}</pre></details></section><script type="application/json" id="qc-meta">{"task_id": "andy_lam_fb180841-fe26-44a1-a23d-9c9fa5ee9be8", "slug": "andy_lam_fb180841", "tasker": "Ayush Sharma", "authors": ["ayush.sharma1", "ayush.sharma1@ethara.ai"], "version": 1, "commit_sha": "83aeb74351c512e4d594e2902deb8f42828d036a", "base_sha": "5201d70ef4438056e42e7b50f41451a88e6c9fd2", "range": "5201d70ef..83aeb7435", "change": "modified", "verdict": "ACCEPTABLE", "summary": "neo-qc ACCEPTABLE; checklist 0 flag(s); 0 conflicts, 7 agree, 3 one-sided, 1 disagreement (vision % definition, checklist right), fix plan 1 step (0 rerun), vision 73.6->73.6%, score 18.06->18.06%", "neo_verdict": "ACCEPTABLE", "neo_summary": "0 blocking / 0 design / 0 grader / 0 minor; score 18.06% (19 model misses, stale photo values after silent overwrites); T3 non-model 0; E8 fail dismissed (input changes shipped with a fresh rerun)", "checklist_flags": 0, "conflicts": 0, "vision_before": 73.61, "vision_after": 73.61, "kind": "full", "neo_from": "", "note": "", "neoqc_commit": "8be89c01a9e31a9e76e8638aec0881571122cabe", "issues": 0, "attempt": 1, "qc_finished_at": "2026-12-08T11:12:18Z"}</script></body></html>

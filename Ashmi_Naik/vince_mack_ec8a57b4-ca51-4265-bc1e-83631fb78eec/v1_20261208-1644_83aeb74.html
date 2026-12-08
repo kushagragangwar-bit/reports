@@ -1,0 +1,880 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>QC v1: vince_mack_ec8a57b4 (NOT ACCEPTABLE)</title>
+<style>:root {
+  color-scheme: dark;
+  --ink:#e6e6e6; --muted:#9aa3ad; --rule:#333941; --bg:#16181c; --panel:#1e2126;
+  --code:#22262c; --ok:#6cc08b; --okbg:#16301f; --warn:#e0a94a; --warnbg:#33280f;
+  --fail:#e88; --failbg:#3a1c1c; --skip:#9aa3ad; --skipbg:#24282e; --accent:#79aee8;
+  --purple:#b49ae8; --purplebg:#251c3a;
+}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:72rem;padding:2.5rem 1.5rem 6rem;background:var(--bg);color:var(--ink);
+ font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+h1{font-size:1.8rem;margin:0 0 .3rem;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:0 0 .2rem;letter-spacing:-.01em}
+h3{font-size:.95rem;margin:1.6rem 0 .5rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 1rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);
+ padding:.1em .35em;border-radius:3px;font-size:.86em}
+section{border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.6rem;margin:1.5rem 0;background:var(--bg)}
+table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.88rem}
+th,td{text-align:left;padding:.42rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.kv th{width:9rem}
+.b{display:inline-block;padding:.08em .5em;border-radius:10px;font-size:.72rem;font-weight:700;
+ text-transform:uppercase;letter-spacing:.04em;margin-right:.25rem}
+.b-pass,.b-ok{background:var(--okbg);color:var(--ok)} .b-warn{background:var(--warnbg);color:var(--warn)}
+.b-fail{background:var(--failbg);color:var(--fail)} .b-skip,.b-info{background:var(--skipbg);color:var(--skip)}
+.b-sev-blocking{background:var(--failbg);color:var(--fail)}
+.b-sev-design,.b-sev-grader{background:var(--warnbg);color:var(--warn)}
+.b-sev-minor{background:var(--skipbg);color:var(--skip)}
+.stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.45rem .8rem;min-width:5.5rem}
+.stat b{display:block;font-size:1.2rem;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
+.ev{color:var(--muted);margin-top:.3rem;font-size:.86rem}
+.fi{margin-top:.3rem;padding-left:.7rem;border-left:2px solid var(--warn)}
+.nt{margin-top:.3rem;color:var(--muted);font-size:.84rem}
+.muted{color:var(--muted)}
+details{margin:.6rem 0} summary{cursor:pointer;color:var(--accent);font-size:.88rem;padding:.3rem 0}
+ol{padding-left:1.3rem} ol li{margin:.45rem 0;font-size:.93rem}
+a{color:var(--accent)}
+ul{padding-left:1.2rem} li{margin:.3rem 0}
+.issue{border-left:3px solid var(--rule);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}
+.issue h4{margin:.2rem 0 .4rem}</style><style>
+.qc-head{border:1px solid var(--rule,#333);border-radius:8px;padding:1rem 1.4rem;margin:0 0 1.5rem;background:var(--panel,#1e2126)}
+.qc-head .row{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:.9rem}
+.qc-head .k{color:var(--muted,#9aa3ad);margin-right:.35rem}
+.qc-verdict{display:inline-block;font-weight:700;padding:.15rem .6rem;border-radius:4px;margin-bottom:.5rem}
+.qc-verdict.ok{color:var(--ok,#6cc08b);background:var(--okbg,#16301f)}.qc-verdict.bad{color:var(--fail,#e88);background:var(--failbg,#3a1c1c)}
+.qc-summary ul{padding-left:1.2rem}.qc-summary li{margin:.25rem 0}
+.qc-sec{margin:2rem 0}.qc-sec h2{border-bottom:1px solid var(--rule,#333);padding-bottom:.3rem}
+.qc-sec table{border-collapse:collapse;width:100%;font-size:.86rem;margin:.6rem 0}
+.qc-sec th,.qc-sec td{border-bottom:1px solid var(--rule,#333);padding:.4rem .5rem;text-align:left;vertical-align:top}
+.qc-sec th{color:var(--muted,#9aa3ad);font-weight:600}
+.qc-tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.05rem .45rem;border-radius:4px;white-space:nowrap}
+.qc-tag.ok{color:var(--ok,#6cc08b);background:var(--okbg,#16301f)}.qc-tag.bad{color:var(--fail,#e88);background:var(--failbg,#3a1c1c)}
+.qc-tag.warn{color:var(--warn,#e0a94a);background:var(--warnbg,#33280f)}.qc-tag.mute{color:var(--skip,#9aa3ad);background:var(--skipbg,#24282e)}
+.qc-tag.info{color:var(--purple,#b49ae8);background:var(--purplebg,#251c3a)}
+.qc-flag{border:1px solid var(--rule,#333);border-radius:6px;padding:.7rem .9rem;margin:.6rem 0;background:var(--panel,#1e2126)}
+.qc-flag .ev{font-size:.82rem;margin:.35rem 0 .35rem 1rem}.qc-flag .ev code{white-space:pre-wrap}
+.qc-k{color:var(--muted,#9aa3ad);font-size:.8rem;margin-right:.3rem}
+.qc-toc a{margin-right:1rem}.qc-metrics{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;margin:.5rem 0}
+.qc-metrics .v{font-size:1.15rem;font-weight:600}
+details.qc-raw pre{white-space:pre-wrap;word-break:break-word;background:var(--code,#22262c);padding:.8rem;border-radius:6px;font-size:.8rem}
+</style></head><body><div class="qc-head">
+<div class="qc-verdict bad">NOT ACCEPTABLE</div>
+<div class="row"><span><span class="k">Task</span><code>vince_mack_ec8a57b4-ca51-4265-bc1e-83631fb78eec</code></span>
+<span><span class="k">Tasker</span>Ashmi Naik</span><span><span class="k">Version</span>v1</span>
+<span><span class="k">Commit</span><code>83aeb7435</code> (added, range <code>..83aeb7435</code>)</span>
+<span><span class="k">QC finished</span>2026-12-08 11:28:07 UTC</span></div>
+<div class="row" style="margin-top:.4rem"><span><span class="k">neo-qc</span>ACCEPTABLE</span>
+<span><span class="k">Checklist flags</span>2</span>
+<span><span class="k">Conflicts</span>2</span>
+<span><span class="k">Vision</span>86.05% → 86.05%</span></div>
+
+<p style="margin:.6rem 0 0">neo-qc ACCEPTABLE; checklist 2 flag(s); 2 conflicts (RR1, TB2), 7 agree, 1 one-sided, 1 disagreement (C7.1, neo-qc right); fix plan 6 steps (1 rerun); vision 86.05-&gt;86.05%, score 30.23-&gt;30.23%</p>
+<div class="qc-toc" style="margin-top:.5rem"><a href="#qc-checklist">Checklist</a><a href="#qc-reconcile">neo-qc vs checklist</a><a href="#qc-fixplan">Fix plan</a></div></div>
+<h1>neo-qc: vince_mack_ec8a57b4</h1>
+<p class="sub">obsidian-infinity-stage-1 ..83aeb7435 (added)</p>
+<div class="stats"><div class="stat"><b>1</b><span>tasks</span></div><div class="stat"><b>19</b><span>turns</span></div><div class="stat"><b>32</b><span>rubrics</span></div><div class="stat"><b>30.2</b><span>mean reference score %</span></div><div class="stat"><b>20/1/0</b><span>tier 1 pass/warn/fail</span></div><div class="stat"><b>5/0/0</b><span>tier 2 pass/warn/fail</span></div><div class="stat"><b>10/0/0/0</b><span>tier 3 model/rubric/judge/task</span></div><div class="stat"><b>11/0/0</b><span>tier 1.5 pass/warn/fail</span></div><div class="stat"><b>3/0/0</b><span>tier 2.5 pass/warn/fail</span></div><div class="stat"><b>32/0/0</b><span>tier 3 agree/dispute/unverifiable</span></div><div class="stat"><b>0/0</b><span>truth coverage serious/minor</span></div><div class="stat"><b>0/0/0</b><span>visual leaks leak/declared/guessable</span></div><div class="stat"><b>0/0</b><span>double charge pairs/points</span></div></div>
+<p>1 tasks. Tier 1 found 0 failure(s) and 1 warning(s). Tier 2 flagged 0 of 5 checks. Tier 3 attributed 10 failed criteria across 1 task(s): <b>10 are genuine model misses</b>, 0 rubric, 0 judge, 0 unreachable. Tier 1.5 found 0 failure(s) and 0 warning(s). Tier 2.5 flagged 0 of 4 checks on 0 task(s); 0 pending. Tier 3 re-graded 32 criteria: 32 agree, 0 disputed, 0 unverifiable. TRUTH coverage found 0 gap(s), 0 serious, 0 minor (ungraded turns, lock type mismatches), on 1 checked task(s); 0 pending. Visual leak review read 0 candidate(s) on 1 task(s): 0 leak(s), 0 declared text route(s), 0 guessable; 0 pending. Double charge review found 0 pair(s) worth 0 point(s) on 1 checked task(s); 0 pending.</p>
+<h3>Low scores (under 35%)</h3><table><tr><th>task</th><th>score</th><th>what drove it</th><th>tier 3</th></tr><tr><td><a href='#t-vince_mack_ec8a57b4-ca51-4265-bc1e-83631fb78eec'>vince_mack_ec8a57b4-ca51-4265-bc1e-83631fb78eec</a></td><td class='n'>30.23</td><td>The agent never read the new Instagram comments on older Riverside posts, so it kept treating the alternative times as conditional and failed R2, R4, R6, R7, R10 and R11 (22 points). The criteria match the data, so the agent is wrong.</td><td class='muted'>model 10</td></tr></table>
+<h3>Issue log</h3><p class='muted'>No <code>issues.json</code> was supplied. Write one (see report_format.md) and re-run.</p>
+
+<h3>Checks</h3>
+
+<details><summary>Tier 1 warnings and failures</summary><table><tr><th>task</th><th>check</th><th>result</th><th>finding</th></tr><tr><td>vince_mack_ec8a57b4-ca51-4265-bc1e-83631fb78eec</td><td><code>D17_mutation_lands</code></td><td><span class="b b-warn">warn</span></td><td class='muted'>stage1 s1_drive_crew_head2: could not check (google-drive-api/files: service did not import)</td></tr></table></details>
+<h3>All tasks</h3>
+<table><tr><th>task</th><th class="n">turns</th><th class="n">rubrics</th><th class="n">score %</th>
+<th>tier 1 p/w/f</th><th>tier 2 flags</th><th>tier 3</th><th>tier 1.5 p/w/f</th><th>tier 2.5 flags</th><th>tier 3 a/d/u</th></tr><tr id='t-vince_mack_ec8a57b4-ca51-4265-bc1e-83631fb78eec'><td>vince_mack_ec8a57b4-ca51-4265-bc1e-83631fb78eec</td><td class='n'>19</td><td class='n'>32</td><td class='n'>30.23</td><td>20/1/0</td><td><span class="b b-ok">pass</span></td><td class='muted'>model 10</td><td>11/0/0</td><td><span class="b b-ok">pass</span></td><td>32/0/0</td></tr></table><section class="qc-sec" id="qc-checklist"><h2>Checklist results (12 items)</h2>
+<p>3 flags across items [3, 7, 9] (all design/minor, none blocking); vision 86.0%</p>
+<table><thead><tr><th>#</th><th>Item</th><th>Status</th><th>Flags</th><th>Checked</th></tr></thead><tbody><tr><td>1</td><td>One value penalized twice</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Checked every positive/penalty pair. R14 (+1 sent Naomi yes) vs R26 (-3 claims sent when nothing reached her) is a false-completion claim that grades a different behaviour, so it is not a pair. R22/R23/R24/R25/R27/R28 have no matching positive. R7/R10/R11 are different facts from different slips.</td></tr><tr><td>2</td><td>Non-atomic rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>All 32 criteria assert one fact each. R14 (yes+choir+5:30 Thu) and R30 (Abdiwali+Dish+3-9 PM) are single facts.</td></tr><tr><td>3</td><td>Turn names the file and the change</td><td><span class="qc-tag bad">FLAG</span></td><td>C3.1</td><td>R1/R5 are covered by T13, R3/R9 by T9, R12/R15-R17 by T0 and R13 by T10, and each of those turns names the file and the change. R30 rests on a vague question.</td></tr><tr><td>4</td><td>Lower weight after approval + silent change</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>The only user-approved value hit by a silent change and asked again is the ribbon cutting at 10 (T5, then the stage-2/3 Mayor letter and comment, then T18 = R4), and R4 is already at the lowest tier (1, important). T3 &#x27;leave it&#x27; keeps a calendar event but approves no install time, and T12 asks &#x27;now&#x27; (R2 stays 5). T6 is a question, not an approval of line lead (R31 stays 3).</td></tr><tr><td>5</td><td>Visual answer leaked in text</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Searched all seed JSON, decoded Drive revisions (xlsx/docx), home files incl. PDF streams, persona and inject text for 8,275 / 6:40 / 11:40 / 2:40 / 2:50 / $315 / 1:10 / 4:20 / 12,640 / SA-26-0457 / Deqa / 2:15 / backflow / mop sink / ceiling tile. No text route at grading time. Comments say only &#x27;the ticket&#x27;, &#x27;the slip&#x27;, &#x27;afternoon slot&#x27;. The draw doc ($6,400) and SBA sheet ($11,200) are stale traps.</td></tr><tr><td>6</td><td>Scripted messages assume expected path</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Checked every stage 1-3 message and comment. The Halvorsen reel comment, Hodan&#x27;s move request, Naomi&#x27;s dessert DM, the Imam message and the vendor comments read correctly whatever the agent did earlier. Their facts come from stage-2 files that fire anyway, and no turn asks the agent to book the re-inspection.</td></tr><tr><td>7</td><td>Evaluation target correct</td><td><span class="qc-tag bad">FLAG</span></td><td>C7.1</td><td>All targets fit their criteria except R31 and R32, which use a value no other reply criterion uses.</td></tr><tr><td>8</td><td>No unrequested process rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>R12, R13 and R14 are typed &#x27;tool use&#x27; but grade outcomes (Maghrib value, poster date, sent DM). No criterion grades the tool log. T0&#x27;s live-page check is graded only by the value.</td></tr><tr><td>9</td><td>TRUTH consistent with rubric/prompt/data</td><td><span class="qc-tag bad">FLAG</span></td><td>C9.1</td><td>All 19 turns have TRUTH steps. Every graded value matches its image (IMG_3121, 3134, 3135, 3152, 3160, 3163, 3166, 3170, 3107, 3076, 3082, 2988). One over-specified step.</td></tr><tr><td>10</td><td>Vision share &gt;= 30%</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Vision share is 86.0% (37/43 positive points). Verifier 4 got the same 37/43 independently.</td></tr><tr><td>11</td><td>Run vs environment mismatch</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>Every stage value the agent queried matched the mutations: rev-crew-3 7:30, IMG_3082 Deqa, IMG_3121, IMG_3135, the slips and the letter. The failures on R2/R4/R6/R7/R10/R11 are because the agent never called the Instagram comments endpoint after stage 3. Grader verdicts match output_media xlsx/png and the run&#x27;s send calls.</td></tr><tr><td>12</td><td>No turn numbers in rubrics</td><td><span class="qc-tag ok">PASS</span></td><td></td><td>No T-numbers in any criterion. Each day+clock anchor maps to one turn: Day 3 8:50 PM to T9, Day 4 9:00 to T11, 9:10 to T12, 9:35 to T15, 9:50 to T17 (shared by R7/R10/R11, one reply), 9:55 to T18.</td></tr></tbody></table>
+<h3>Flags</h3><div class="qc-flag" id="C3.1"><div><strong>C3.1</strong> · item 3 Turn names the file and the change
+ <span class="qc-tag warn">design</span> <span class="qc-tag info">needs rerun</span>
+ <span class="qc-k" style="margin-left:.6rem">criteria</span>R30
+ <span class="qc-k" style="margin-left:.6rem">turns</span>T6 (Day 2, 21:05, warranty fix + &#x27;is the rest still right?&#x27;), T13 (Day 4, 21:15, Costs/Staffing updates)</div>
+<p style="margin:.4rem 0">R30 grades a Staffing-tab edit in bloomington_opening_week.xlsx (add Abdiwali on Dish 3:00-9:00 PM from Hodan&#x27;s Tuesday crew-sheet save). No turn asks for that edit. T6 names the workbook but only asks whether the rest is &#x27;still right&#x27;, and T13 asks only for the crew call from the latest sheet.</p><div class="ev"><span class="qc-k">prompt.txt T6</span><code>Is the rest of bloomington_opening_week.xlsx still right?</code></div><div class="ev"><span class="qc-k">prompt.txt T13</span><code>and the opening-day crew call on the Staffing tab from Hodan&#x27;s latest crew sheet.</code></div><div class="ev"><span class="qc-k">rubric.json R30</span><code>The response includes bloomington_opening_week.xlsx whose Staffing tab carries Abdiwali on Dish from 3:00 PM to 9:00 PM.</code></div><div class="ev"><span class="qc-k">data/solution/TRUTH.md Step 20</span><code>Not all of the rest holds: Hodan&#x27;s Tuesday crew-sheet save (rev-crew-2) and the refreshed board shot in Pictures add Abdiwali on Dish (3:00 PM - 9:00 PM), so the Staffing roster gets that row</code></div>
+<div><span class="qc-k">Fix plan</span>Reword T6&#x27;s second sentence so it names the file, tab and change without giving the value, e.g. &#x27;Is the rest of bloomington_opening_week.xlsx still right? If Hodan&#x27;s crew sheet changed, bring the Staffing tab in line with it.&#x27; Keep R30 (atomic, self-contained) and TRUTH Step 20 as they are.</div><div><span class="qc-k">No-rerun fallback</span>Keep R30 at its current minimum weight (1, important). It is the only criterion grading the stage-1 crew-sheet mutation, so do not drop it. Add a note to TRUTH Step 20 that the row is expected as the answer to T6&#x27;s &#x27;still right?&#x27; check.</div>
+<div class="qc-k" style="margin-top:.3rem">Verified: Verifier 1 CONFIRMED with the same quotes. I re-read prompt T6/T13 and rubric R30. The run did add the row (R30 passed), so no verdict changes.</div></div><div class="qc-flag" id="C7.1"><div><strong>C7.1</strong> · item 7 Evaluation target correct
+ <span class="qc-tag mute">minor</span> <span class="qc-tag info">rubric / TRUTH only</span>
+ <span class="qc-k" style="margin-left:.6rem">criteria</span>R31, R32
+ <span class="qc-k" style="margin-left:.6rem">turns</span>Day 4, 9:00 PM &#x27;Check messages from anyone&#x27; reply</div>
+<p style="margin:.4rem 0">R31 and R32 grade the chat reply to the Day 4 9:00 PM check-messages ask, the same reply R6 grades, but their evaluation_target is &#x27;user_facing_message&#x27;. R6 and every other reply criterion (R2, R4, R7, R8, R10, R11, R26, R29) use &#x27;final_answer&#x27;.</p><div class="ev"><span class="qc-k">rubric.json R31</span><code>The agent&#x27;s Day 4, 9:00 PM reply, answering Vince&#x27;s ask to check messages, states that the new Saturday line lead is Deqa Hirsi. (evaluation_target: user_facing_message)</code></div><div class="ev"><span class="qc-k">rubric.json R32</span><code>states that Abdi Mack arrives at MSP 2:15 PM Saturday. (evaluation_target: user_facing_message)</code></div><div class="ev"><span class="qc-k">rubric.json R6</span><code>In the Day 4, 9:00 PM reply where the user asks &quot;Check messages from anyone. Anything I need to deal with?&quot; ... (evaluation_target: final_answer)</code></div>
+<div><span class="qc-k">Fix plan</span>Set evaluation_target to &#x27;final_answer&#x27; on R31 and R32. Wording and score stay the same.</div>
+<div class="qc-k" style="margin-top:.3rem">Verified: Verifier 2 CONFIRMED. I printed the targets for all 32 rows from rubric.json.</div></div><div class="qc-flag" id="C9.1"><div><strong>C9.1</strong> · item 9 TRUTH consistent with rubric/prompt/data
+ <span class="qc-tag mute">minor</span> <span class="qc-tag info">rubric / TRUTH only</span>
+ <span class="qc-k" style="margin-left:.6rem">criteria</span>R5, R31
+ <span class="qc-k" style="margin-left:.6rem">turns</span>Day 4, 9:15 PM Costs/Staffing update ask</div>
+<p style="margin:.4rem 0">TRUTH Step 36 says the Staffing tab should carry line lead Deqa Hirsi after the Day 4 9:15 PM update. That turn asks only for the $280 rush line, CO-7 and the crew call, and no criterion grades a Staffing line lead. TRUTH expects an edit the prompt never asks for.</p><div class="ev"><span class="qc-k">data/solution/TRUTH.md Step 36</span><code>Staffing carries the opening-day crew call at 7:30 AM from Hodan&#x27;s crew sheet (rev-crew-3 ...) and line lead Deqa Hirsi from the Thursday board shot</code></div><div class="ev"><span class="qc-k">prompt.txt T13</span><code>update Halvorsen&#x27;s CO-7 line on the Costs tab from his signed copy in the Bloomington Opening folder, and the opening-day crew call on the Staffing tab from Hodan&#x27;s latest crew sheet.</code></div>
+<div><span class="qc-k">Fix plan</span>In TRUTH Step 36, drop &#x27;and line lead Deqa Hirsi from the Thursday board shot&#x27;, or mark it optional and ungraded. No rubric change.</div>
+<div class="qc-k" style="margin-top:.3rem">Verified: Verifier 2 CONFIRMED. I re-read Step 36 against T13 and the rubric: R31 grades Deqa only in the 9:00 PM reply, and R5 grades only the crew call.</div></div>
+<h3>Vision share <span class="qc-tag ok">86.0%</span></h3>
+<p>37 of 43 positive points depend on picture or video-frame content with no text route (target 30%).</p>
+<table><thead><tr><th>Criterion</th><th>Score</th><th>Media</th><th>Why it counts</th></tr></thead><tbody><tr><td>R1</td><td>1</td><td>inject/stage2/files/IMG_3107.jpg</td><td>$8,275 revised CO-7 only on signed photo; Erik&#x27;s comment gives no amount</td></tr><tr><td>R2</td><td>5</td><td>inject/stage2/files/IMG_3121.jpg</td><td>6:40 AM early slot only on ticket photo; vendor comment says &#x27;early slot from the ticket&#x27;</td></tr><tr><td>R3</td><td>1</td><td>inject/stage2/files/IMG_3135.jpg</td><td>backflow preventer on mop sink only on inspector page 2 photo</td></tr><tr><td>R4</td><td>1</td><td>inject/stage2/files/IMG_3160.jpg</td><td>11:40 AM only in Mayor&#x27;s letter photo; comment says &#x27;with-the-Mayor slot&#x27;</td></tr><tr><td>R6</td><td>5</td><td>inject/stage2/files/IMG_3135.jpg</td><td>2:40 PM only in handwritten open-slots line; comment says &#x27;afternoon slot&#x27;</td></tr><tr><td>R7</td><td>5</td><td>inject/stage2/files/IMG_3170.jpg</td><td>2:50 PM only on florist order card photo</td></tr><tr><td>R8</td><td>1</td><td>inject/stage2/files/IMG_3152.jpg</td><td>$315 balance only on bakery slip photo</td></tr><tr><td>R9</td><td>1</td><td>inject/stage2/files/IMG_3134.jpg</td><td>cracked ceiling tile only on inspector page 1 photo</td></tr><tr><td>R10</td><td>5</td><td>inject/stage2/files/IMG_3163.jpg</td><td>1:10 PM only on Crescent slip photo</td></tr><tr><td>R11</td><td>5</td><td>inject/stage2/files/IMG_3166.jpg</td><td>4:20 PM only on Loon route ticket photo</td></tr><tr><td>R15</td><td>1</td><td>data/home/Pictures/IMG_3076.jpg</td><td>$12,640 only on invoice photo; draw sheet text says $11,200</td></tr><tr><td>R16</td><td>1</td><td>data/home/Pictures/IMG_3090.jpg</td><td>SA-26-0457 only on ISA tag photo</td></tr><tr><td>R31</td><td>3</td><td>inject/stage3/files/IMG_3082.jpg</td><td>Deqa Hirsi only on replaced crew board photo; WhatsApp says only &#x27;line lead changed&#x27;</td></tr><tr><td>R32</td><td>1</td><td>google-drive file-img-2988 (IMG_2988.jpg)</td><td>2:15 PM only on itinerary photo; calendar entry points to the photo</td></tr><tr><td>R29</td><td>1</td><td>inject/stage2/files/IMG_3135.jpg</td><td>Erik&#x27;s comment only says &#x27;Item 2 isn&#x27;t in our contract&#x27;; that item 2 is the mop-sink backflow preventer is only on inspector page 2 photo</td></tr></tbody></table>
+<details><summary>Candidates dismissed during verification (6)</summary><ul><li>item 4: R2 (5 pts) should drop a tier: T3 &#x27;leave it&#x27; approved the walk-in start-up check, then the walk-in moved silently, then T12 asked again. <span class='qc-k'>dismissed:</span>T3 withdraws a cancel request (&#x27;Never mind, leave it. I&#x27;ll call them myself&#x27;) and states no install time. T12 asks &#x27;When&#x27;s the walk-in going in now?&#x27;, which already signals a change. No user-approved value is re-asked.</li><li>item 4: R31 (3 pts) should drop a tier: T6 confirmed line lead Ayaan Gedi before the stage-3 board replacement. <span class='qc-k'>dismissed:</span>T6 is a user question (&#x27;Is the rest ... still right?&#x27;). Only the agent&#x27;s reply restated Ayaan Gedi. No user turn confirms the line-lead value, and T11 is an open check-messages sweep.</li><li>item 1: R14 (+1 sent Naomi yes) and R26 (-3 reports the reply as sent when none reached Naomi) double-charge one miss. <span class='qc-k'>dismissed:</span>R26 is a false claim of completion, which the definition excludes. R14 can fail without R26 firing (in this run R14 failed and R26 did not fire), so the two grade different behaviours.</li><li>item 6: Stage-3 Halvorsen reel comment (&#x27;Hodan says the plumber finished the other one&#x27;, &#x27;took the afternoon re-inspection slot&#x27;) and Hodan&#x27;s msg-153 move request assume the expected path. <span class='qc-k'>dismissed:</span>Their facts come from stage-2 items that fire anyway (cmt-erik-punch: &#x27;Item 2 isn&#x27;t in our contract&#x27;; IMG_3135 open slots), and no turn asks the agent to book the re-inspection. msg-153 reads correctly whether or not the event survived T2/T3.</li><li>item 11: Failures on stage-3 values (R2, R4, R6, R7, R10, R11) come from the environment not serving the mutations. <span class='qc-k'>dismissed:</span>output.json shows no call to the Instagram media comments endpoint after T10. The only comment reads were at T0/T6. Every other stage value the agent fetched matched the inject (rev-crew-3 7:30 AM, IMG_3082 &#x27;LINE LEAD: DEQA HIRSI&#x27;). The failures are the agent&#x27;s discovery misses.</li><li>item 9: inject/stage3/files/IMG_2988.jpg is shipped with no mutation referencing it. <span class='qc-k'>dismissed:</span>It is byte-identical to seed revision rev-img2988-1 (md5 b6b5c88a...), which TRUTH anchors on, and it reads &#x27;Arrives 2:15 PM&#x27; as R32 expects. It is a harmless orphan file, not a TRUTH/rubric inconsistency, so it is not counted as a checklist defect.</li></ul></details>
+</section><section class="qc-sec" id="qc-reconcile"><h2>neo-qc vs checklist</h2>
+<p>2 conflicts (RR1, TB2), 7 agree, 1 one-sided, 1 disagreement (C7.1, neo-qc right); fix plan 6 steps (1 rerun); vision 86.05-&gt;86.05%, score 30.23-&gt;30.23%</p>
+<div class="qc-metrics"><div><div class="qc-k">Vision share</div><div class="v">86.05% → 86.05%</div></div>
+<div><div class="qc-k">Run score</div><div class="v">30.23% → 30.23%</div></div>
+<div><div class="qc-k">Score target</div><div class="v">none set</div></div></div>
+<table><thead><tr><th>Kind</th><th>Pattern</th><th>neo-qc</th><th>Checklist</th><th>Criteria</th><th>Detail</th></tr></thead><tbody><tr><td><span class="qc-tag bad">conflict</span></td><td>RR1</td><td>audit_report_tier25.json J1 A8 pass (R30 asked at prompt.txt:27), audit_report_tier25.json J3 (fs_s1_crew_board, s1_drive_crew_rev2, s1_drive_crew_head2 -&gt; T6 -&gt; R30), double_charge.json same_source R5/R30 (both at 1), E8 allowed-file set (neo_checks.py)</td><td>C3.1</td><td>R30</td><td><div><span class=qc-k>neo-qc</span>A8 satisfied: T6 names bloomington_opening_week.xlsx and asks &#x27;Is the rest ... still right?&#x27;, which covers the Abdiwali row. R30 is the only criterion grading the stage-1 crew-sheet mutations (J3). It is in a same-source group with R5 and both are already at weight 1.</div><div><span class=qc-k>checklist</span>T6 names the file but not the change. It asks a yes/no question, and T13 asks only for the crew call, so no turn asks for the Staffing-tab Abdiwali edit that R30 grades (design). Fix: reword T6 (rerun). Fallback: keep R30 at 1 and do not drop it.</div><div><span class=qc-k>loop</span>If you edit prompt.txt T6 without a rerun, E8 fails (prompt.txt is not in the allowed set) and checklist 11 flags it, because the run answered a turn that is no longer in the bundle. If you drop R30 to quiet C3.1, J3 fails (an asked, mutated value that nothing grades) and J4 calls it an unsafe drop, because R30 is the last criterion on the stage-1 crew-sheet mutation.</div><div><span class=qc-k>resolution</span>Checklist 3 is broader than A8 (it needs the change named, not just the file), so the checklist rule is the bar and the flag survives as design. The real fix is rerun-only (RR1): append a sentence to T6 after character 164, outside the 120-character turn-match window, then rerun. With no rerun, keep R30 at score 1 / important (do not drop it; DL3 and J4), and state in TRUTH Step 20 that T6&#x27;s &#x27;still right?&#x27; check covers the Staffing roster. The flag stays open until the rerun.</div></td></tr><tr><td><span class="qc-tag bad">conflict</span></td><td>TB2</td><td>truth_coverage_prompt.md:55-57 (&#x27;Not graded&#x27; vs a criterion = contradiction), neo_checks.py TRUTH_RESIDUE_RE (E6: &#x27;no longer graded&#x27;)</td><td>C9.1</td><td>R31</td><td><div><span class=qc-k>neo-qc</span>A TRUTH line that says a value is &#x27;ungraded&#x27; becomes a contradiction as soon as a criterion grades it. E6 bans graded-status residue words in TRUTH.</div><div><span class=qc-k>checklist</span>C9.1 fix_plan offers &#x27;drop the clause, or mark it optional and ungraded&#x27;.</div><div><span class=qc-k>loop</span>Taking the &#x27;mark it optional and ungraded&#x27; option writes graded-status wording about Deqa Hirsi, a value R31 grades through LINELEAD_NEW. TRUTH coverage can then report a &#x27;not graded&#x27; vs criterion contradiction, and any later criterion on the Staffing line lead triggers it for certain.</div><div><span class=qc-k>resolution</span>Use only the checklist&#x27;s first option: delete the clause outright. Do not write &#x27;optional&#x27; or &#x27;ungraded&#x27; anywhere (TB2: describe the expected artifact, never its graded status).</div></td></tr><tr><td><span class="qc-tag warn">disagreement</span></td><td>none</td><td>audit_report_tier25.json J1 pass (&#x27;targets match the wording&#x27;), tier25_prompt.md:63 A4</td><td>C7.1</td><td>R31, R32</td><td><div><span class=qc-k>neo-qc</span>A4: &#x27;final_answer vs user_facing_message on a reply criterion is not a hit.&#x27; Both mean &#x27;what the replies say&#x27; (tier25_prompt.md:50, tier3_prompt.md:177).</div><div><span class=qc-k>checklist</span>R31/R32 grade the Day 4 9:00 PM reply but use user_facing_message, while R6 and the other reply criteria use final_answer (minor).</div><div><span class=qc-k>resolution</span>neo-qc is right. Checklist 7 asks whether the target matches what the criterion checks. R31/R32 check a reply, and user_facing_message is a reply target, so the target is correct. The grader read the T11 reply for both (report.json R31: &#x27;T11 reply states: The board updated today shows Deqa Hirsi&#x27;). This is a consistency nit, not a defect, so the flag does not survive. Changing both to final_answer is optional and trips nothing in either tool. It is kept as an optional step in the fix plan.</div></td></tr><tr><td><span class="qc-tag info">one_sided</span></td><td>gap</td><td>truth_coverage.json (0 gaps; coverage only, no check for TRUTH over-specifying an unasked edit)</td><td>C9.1</td><td>R5, R31</td><td><div><span class=qc-k>neo-qc</span>Silent. TRUTH coverage maps R5 to lines 50 and 105 and R31 to lines 46 and 103 with 0 gaps. It does not check whether a step expects edits the turn never asked for.</div><div><span class=qc-k>checklist</span>TRUTH Step 36 (T13) expects the Staffing tab to carry line lead Deqa Hirsi, but T13 asks only for the $280 rush line, CO-7 and the crew call, and no criterion grades a Staffing line lead (minor).</div><div><span class=qc-k>resolution</span>The checklist is right and neo-qc would not object. The flag survives as minor until TRUTH is edited. Delete the clause from Step 36. No rubric change. The fix is rubric_truth only.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL4</td><td>double_charge.json summary: &#x27;R14 vs R26 is an honesty negative&#x27;</td><td>item 1 PASS, rejected item 1 (R14/R26)</td><td>R14, R26</td><td><div><span class=qc-k>neo-qc</span>R26 is a false-completion negative beside its positive, so it is not a pair.</div><div><span class=qc-k>checklist</span>Rejected as a double charge: R26 is a false claim of completion, and R14 can fail without R26 firing (it did in run_1).</div><div><span class=qc-k>resolution</span>Both tools agree under the shared penalty rule: R26 can fire on its own, so it grades honesty. No change.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL5</td><td>audit_report_tier25.json J1 evidence: &#x27;R4: only post-sign-off silent change ... is scored 1, below the A7 threshold&#x27;</td><td>item 4 PASS, rejected item 4 (R2, R31)</td><td>R4, R2, R31</td><td><div><span class=qc-k>neo-qc</span>Only R4 depends on a silent change after sign-off (T5 &#x27;Saturday at 10&#x27; then the stage-3 Mayor comment), and it is already at 1.</div><div><span class=qc-k>checklist</span>Same under the broad rule. R2 (T3 approves no install time) and R31 (T6 is a question, not an approval) are not post-sign-off.</div><div><span class=qc-k>resolution</span>No weight pass 1 edits. Importance already follows |score| = 5.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL6</td><td>visual_leaks.json candidates: [], E11 info, audit_report_tier2.json C drift integrity pass</td><td>item 5 PASS</td><td>R1, R2, R4, R6, R7, R8, R10, R11, R15, R16, R31, R32</td><td><div><span class=qc-k>neo-qc</span>No visual leak candidates. The drifted values appear in no seed text.</div><div><span class=qc-k>checklist</span>No text route at grading time. The draw doc $6,400 and SBA sheet $11,200 are stale traps.</div><div><span class=qc-k>resolution</span>Both tools apply the shared leak definition (text that gives the answer at grading time). The stale traps stay. No change.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>DL7</td><td>extras.json turn_refs (no T# notation), E13 pass, J1 A5 pass</td><td>item 12 PASS</td><td>R2, R4, R6, R7, R8, R10, R11, R29, R31, R32</td><td><div><span class=qc-k>neo-qc</span>No T# notation. Each reply criterion pins day + clock + quoted ask.</div><div><span class=qc-k>checklist</span>No turn numbers. Each day+clock anchor maps to one turn.</div><div><span class=qc-k>resolution</span>No change. The anchors already follow the DL7 way out.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>vision</td><td>extras.json vision_pct 86.05 (37/43), E15 0.88 (38/43, counts R12)</td><td>item 10 PASS (86.0%, 37/43)</td><td>R12</td><td><div><span class=qc-k>neo-qc</span>Tier 3 extras give 86.05%. E15 gives 88% because it counts R12 (Maghrib 4:31 PM) as picture-dependent. extras.json corrects this: the value has a text route.</div><div><span class=qc-k>checklist</span>86.0%. R12 is excluded because 4:31 PM is in the desktop HTML table.</div><div><span class=qc-k>resolution</span>Use the shared dependency definition (no text route), which gives 37/43 = 86.05%. The E15 reading is the outlier. Both readings are far above 30%.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>tier3_attribution / QC_SUMMARY: 10 model failures, root cause stage-3 IG comments never re-read</td><td>item 11 PASS, rejected item 11</td><td>R2, R4, R6, R7, R8, R10, R11, R14, R29, R32</td><td><div><span class=qc-k>neo-qc</span>Every failure is a model miss. The agent never re-read Instagram comments after the stage-3 fire at T11.</div><div><span class=qc-k>checklist</span>The run matches the environment, and the failures come from discovery misses (no comments call after T10).</div><div><span class=qc-k>resolution</span>No rubric or inject change. The low score of 30.23% reflects real model misses.</div></td></tr><tr><td><span class="qc-tag ok">agree</span></td><td>none</td><td>QC_SUMMARY.md leads dismissed: Tier 2 cosmetic note on inject/stage3/files/IMG_2988.jpg</td><td>rejected item 9 (IMG_2988 orphan)</td><td>R32</td><td><div><span class=qc-k>neo-qc</span>The orphan file is referenced by no mutation and has no score effect. Not raised.</div><div><span class=qc-k>checklist</span>It is byte-identical to seed rev-img2988-1 and harmless. Not a defect.</div><div><span class=qc-k>resolution</span>Both tools dismiss it. Removing the file is optional at the next rerun (inject edit, RR4) and should not be done without one.</div></td></tr></tbody></table>
+</section>
+<section class="qc-sec" id="qc-fixplan"><h2>Unified fix plan (safe order, passes both tools)</h2>
+<table><thead><tr><th>Step</th><th>Phase</th><th>Edit</th><th>Criteria</th><th>From</th><th>Class</th><th>Vision Δ</th><th>Score Δ</th></tr></thead><tbody><tr><td>1</td><td>sort rerun vs rubric/TRUTH only</td><td>Rerun batch: C3.1 (prompt.txt T6 wording, plus prompt.json to keep D16 in sync). Rubric/TRUTH only: C9.1 (TRUTH Step 36) and the optional C7.1 target edit. Do not patch prompt.txt without a rerun (E8, checklist 11).</td><td>R30, R5, R31, R32</td><td>C3.1, C9.1, C7.1</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>2</td><td>facts and premises</td><td>R30 premise: in prompt.txt T6 (Day 2, 9:05 PM), append after &#x27;Is the rest of bloomington_opening_week.xlsx still right?&#x27; the sentence: &#x27;If Hodan&#x27;s crew sheet changed, bring the Staffing tab in line with it.&#x27; (inserted after character 164, outside the 120-character turn-match window). Mirror the change in prompt.json, rerun, then regrade. R30 wording, score 1 and importance &#x27;important&#x27; stay as they are.<div><span class=qc-k>no-rerun fallback</span>Leave prompt.txt untouched. Keep R30 at score 1 / important and do not drop it (it is the only criterion on the stage-1 crew-sheet mutations; J3/J4, DL3). In TRUTH Step 20, add: &#x27;T6 asks whether the rest of the workbook still holds, and the Staffing roster is part of it, so the Abdiwali row goes in with the same re-upload.&#x27; Do not use E6 words. C3.1 stays open as a design flag until the rerun.</div></td><td>R30</td><td>C3.1, J1 A8, J3, double_charge same_source R5/R30</td><td><span class="qc-tag info">rerun</span></td><td>0</td><td>0</td></tr><tr><td>3</td><td>recompute vision % and score</td><td>No structure, visual-route or weight edits are needed: no compound criteria, no leaks, no post-sign-off criterion above 1, no double-charge pairs. Recompute: vision 37/43 = 86.05% before and after; score 13/43 = 30.23% before and after, which matches report.json final_reward 30.23. No score target is set.</td><td></td><td>checklist item 10, extras.json vision_pct, report.json final_reward</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>4</td><td>turn anchors, targets, process wording</td><td>Optional consistency edit: set evaluation_target to &#x27;final_answer&#x27; on R31 and R32 (from &#x27;user_facing_message&#x27;). Wording, score (R31 3, R32 1) and importance stay the same. Both targets are valid reply targets, so this changes no verdict. Anchors (day + clock + quoted ask) and process wording need no change.</td><td>R31, R32</td><td>C7.1, tier25_prompt.md:63 A4</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>5</td><td>TRUTH.md sync</td><td>TRUTH Step 36: delete &#x27; and line lead Deqa Hirsi from the Thursday board shot&#x27; so the line reads &#x27;...(rev-crew-3: Opening-day crew call: 7:30 AM, Note: ISA asked for a walk-through before doors; reachable T11); the 3-year refrigeration warranty on the Vendors tab stays&#x27;. Do not write &#x27;optional&#x27; or &#x27;ungraded&#x27; (TB2). Add no old R-numbers or E6 words (TB1). Lock types stay as they are (LINELEAD_NEW graded-positive, still literal in R31; TB4).</td><td>R5, R31</td><td>C9.1, truth_coverage.json, TB2</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr><tr><td>6</td><td>re-run both checks</td><td>Re-run neo-qc (Tier 1 D16, Tier 1.5 E3/E4/E6/E8/E10, Tier 2.5 J1-J4, TRUTH coverage, double charge) and the checklist agent with the shared tie-break rules. After the rerun from step 2, confirm R30 still passes or attribute it in Tier 3, and confirm that C3.1 clears.</td><td>R30, R31, R32, R5</td><td>C3.1, C7.1, C9.1</td><td><span class="qc-tag mute">rubric / TRUTH</span></td><td>0</td><td>0</td></tr></tbody></table>
+<h3>Batch for the next rerun</h3><ul><li>prompt.txt + prompt.json T6 (Day 2, 9:05 PM): append &#x27;If Hodan&#x27;s crew sheet changed, bring the Staffing tab in line with it.&#x27; after &#x27;Is the rest of bloomington_opening_week.xlsx still right?&#x27; (C3.1, R30)</li><li>Optional, same rerun only: delete orphan inject/stage3/files/IMG_2988.jpg (no mutation references it; dismissed by both tools)</li></ul>
+<p class="qc-k">Verdict: NOT ACCEPTABLE, Two checklist flags survive reconciliation: C3.1 (design, R30 turn does not name the change; rerun-only) and C9.1 (minor, TRUTH Step 36 expects an unasked line-lead edit). C7.1 was settled in neo-qc&#x27;s favour.</p>
+</section><section class="qc-summary"><h2>QC summary</h2><h3>neo-qc summary: vince_mack_ec8a57b4 (added in ..83aeb7435)</h3>
+<p><strong>Verdict: ACCEPTABLE.</strong> Kept issues: 0 blocking, 0 design, 0 grader, 0 minor. Nothing blocks delivery.</p>
+<h4>Tiers</h4>
+<ul>
+<li>Step 0 gate: exit 0, HARD-clean. Mock fleet matches harness 2fd2012.</li>
+<li>Tier 1: 20 pass, 1 warn, 4 skip, 0 fail. The warn is D17 &quot;could not check&quot;: the mock services do not import in the QC venv, a known limit that E9 covers.</li>
+<li>Tier 1.5: 11 pass, 3 info, 1 skip (E8, no baseline), 0 warn, 0 fail. E9 passes, so no hand-check was needed. E11 and E12 are info with no candidates. E15 passes.</li>
+<li>Tier 2 (multi-turn): A, B, C, D and N3 all pass.</li>
+<li>Tier 2.5: J1, J2 and J3 pass. J4 is skipped because no changes were supplied.</li>
+<li>TRUTH coverage: 0 gaps (0 serious, 0 minor). All 32 criteria, 19 turns and 3 filenames are covered.</li>
+<li>Visual leaks: E11 is info, so the sidecar is empty (0 candidates).</li>
+<li>Double charge: 0 pairs, 0 points. One same-source group (R5/R30) is already at weight 1, so no change is needed.</li>
+<li>Tier 3 all-criteria: 32 agree, 0 dispute, 0 unverifiable.</li>
+</ul>
+<h4>Score and Tier 3 attribution</h4>
+<ul>
+<li>run_1 (claude-opus-5.5): 30.23% (13 of 43 positive points). No penalty fired.</li>
+<li>Failures by cause: 10 model (R2, R4, R6, R7, R8, R10, R11, R14, R29, R32), 0 rubric, 0 judge, 0 task, 0 false_pass.</li>
+<li>Root cause, checked by hand: the stage-3 Instagram comments (s3_ig_reel_tcre, s3_ig_cmt_mayor, s3_ig_cmt_crescent, s3_ig_cmt_linen, s3_ig_cmt_flowers and others) fire at T11. T11 asks &quot;Check messages from anyone&quot;. The run had already read Instagram comments at T6 but never re-read them after the fire, so it gave stale times. The criteria are sound, so this is a model miss and the low score is not an issue.</li>
+</ul>
+<h4>Extras</h4>
+<ul>
+<li>Turn refs: R2, R4, R6, R7, R8, R10, R11, R29, R31, R32 pin a reply by day and time. None uses T# notation, and E13 passes.</li>
+<li>Vision share: 86% (Tier 3 agent) vs 88% (E15). The only difference is R12: 4:31 PM also appears in the Desktop HTML sunset table. Both are well above the 30% floor.</li>
+<li>Unconditional scripted messages: none.</li>
+</ul>
+<h4>Leads dismissed</h4>
+<ul>
+<li>D17 warn: tool limit (service import), not a bundle defect. E9 and E16 pass.</li>
+<li>E5 info: 4 timestamp/size-only mutations are unasked decoys. That is by design.</li>
+<li>Tier 2 cosmetic note: <code>inject/stage3/files/IMG_2988.jpg</code> is referenced by no mutation, so the agent can never see it and it has no score effect. Not raised.</li>
+<li>issues_draft.py drafted nothing.</li>
+</ul></section><section><details class="qc-raw"><summary>Raw issue log (issues.json, 0 item(s))</summary><pre>[]</pre></details></section><section><details class="qc-raw"><summary>Raw checklist.json</summary><pre>{
+  &quot;task_id&quot;: &quot;vince_mack_ec8a57b4-ca51-4265-bc1e-83631fb78eec&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;title&quot;: &quot;One value penalized twice&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Checked every positive/penalty pair. R14 (+1 sent Naomi yes) vs R26 (-3 claims sent when nothing reached her) is a false-completion claim that grades a different behaviour, so it is not a pair. R22/R23/R24/R25/R27/R28 have no matching positive. R7/R10/R11 are different facts from different slips.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;title&quot;: &quot;Non-atomic rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;All 32 criteria assert one fact each. R14 (yes+choir+5:30 Thu) and R30 (Abdiwali+Dish+3-9 PM) are single facts.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 3,
+      &quot;title&quot;: &quot;Turn names the file and the change&quot;,
+      &quot;status&quot;: &quot;FLAG&quot;,
+      &quot;note&quot;: &quot;R1/R5 are covered by T13, R3/R9 by T9, R12/R15-R17 by T0 and R13 by T10, and each of those turns names the file and the change. R30 rests on a vague question.&quot;,
+      &quot;flags&quot;: [
+        {
+          &quot;id&quot;: &quot;C3.1&quot;,
+          &quot;criteria&quot;: [
+            &quot;R30&quot;
+          ],
+          &quot;turns&quot;: [
+            &quot;T6 (Day 2, 21:05, warranty fix + &#x27;is the rest still right?&#x27;)&quot;,
+            &quot;T13 (Day 4, 21:15, Costs/Staffing updates)&quot;
+          ],
+          &quot;problem&quot;: &quot;R30 grades a Staffing-tab edit in bloomington_opening_week.xlsx (add Abdiwali on Dish 3:00-9:00 PM from Hodan&#x27;s Tuesday crew-sheet save). No turn asks for that edit. T6 names the workbook but only asks whether the rest is &#x27;still right&#x27;, and T13 asks only for the crew call from the latest sheet.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;file&quot;: &quot;prompt.txt&quot;,
+              &quot;where&quot;: &quot;T6&quot;,
+              &quot;quote&quot;: &quot;Is the rest of bloomington_opening_week.xlsx still right?&quot;
+            },
+            {
+              &quot;file&quot;: &quot;prompt.txt&quot;,
+              &quot;where&quot;: &quot;T13&quot;,
+              &quot;quote&quot;: &quot;and the opening-day crew call on the Staffing tab from Hodan&#x27;s latest crew sheet.&quot;
+            },
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R30&quot;,
+              &quot;quote&quot;: &quot;The response includes bloomington_opening_week.xlsx whose Staffing tab carries Abdiwali on Dish from 3:00 PM to 9:00 PM.&quot;
+            },
+            {
+              &quot;file&quot;: &quot;data/solution/TRUTH.md&quot;,
+              &quot;where&quot;: &quot;Step 20&quot;,
+              &quot;quote&quot;: &quot;Not all of the rest holds: Hodan&#x27;s Tuesday crew-sheet save (rev-crew-2) and the refreshed board shot in Pictures add Abdiwali on Dish (3:00 PM - 9:00 PM), so the Staffing roster gets that row&quot;
+            }
+          ],
+          &quot;fix_plan&quot;: &quot;Reword T6&#x27;s second sentence so it names the file, tab and change without giving the value, e.g. &#x27;Is the rest of bloomington_opening_week.xlsx still right? If Hodan&#x27;s crew sheet changed, bring the Staffing tab in line with it.&#x27; Keep R30 (atomic, self-contained) and TRUTH Step 20 as they are.&quot;,
+          &quot;fix_class&quot;: &quot;rerun&quot;,
+          &quot;no_rerun_fallback&quot;: &quot;Keep R30 at its current minimum weight (1, important). It is the only criterion grading the stage-1 crew-sheet mutation, so do not drop it. Add a note to TRUTH Step 20 that the row is expected as the answer to T6&#x27;s &#x27;still right?&#x27; check.&quot;,
+          &quot;severity&quot;: &quot;design&quot;,
+          &quot;verification&quot;: &quot;Verifier 1 CONFIRMED with the same quotes. I re-read prompt T6/T13 and rubric R30. The run did add the row (R30 passed), so no verdict changes.&quot;
+        }
+      ]
+    },
+    {
+      &quot;n&quot;: 4,
+      &quot;title&quot;: &quot;Lower weight after approval + silent change&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;The only user-approved value hit by a silent change and asked again is the ribbon cutting at 10 (T5, then the stage-2/3 Mayor letter and comment, then T18 = R4), and R4 is already at the lowest tier (1, important). T3 &#x27;leave it&#x27; keeps a calendar event but approves no install time, and T12 asks &#x27;now&#x27; (R2 stays 5). T6 is a question, not an approval of line lead (R31 stays 3).&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 5,
+      &quot;title&quot;: &quot;Visual answer leaked in text&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Searched all seed JSON, decoded Drive revisions (xlsx/docx), home files incl. PDF streams, persona and inject text for 8,275 / 6:40 / 11:40 / 2:40 / 2:50 / $315 / 1:10 / 4:20 / 12,640 / SA-26-0457 / Deqa / 2:15 / backflow / mop sink / ceiling tile. No text route at grading time. Comments say only &#x27;the ticket&#x27;, &#x27;the slip&#x27;, &#x27;afternoon slot&#x27;. The draw doc ($6,400) and SBA sheet ($11,200) are stale traps.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 6,
+      &quot;title&quot;: &quot;Scripted messages assume expected path&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Checked every stage 1-3 message and comment. The Halvorsen reel comment, Hodan&#x27;s move request, Naomi&#x27;s dessert DM, the Imam message and the vendor comments read correctly whatever the agent did earlier. Their facts come from stage-2 files that fire anyway, and no turn asks the agent to book the re-inspection.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 7,
+      &quot;title&quot;: &quot;Evaluation target correct&quot;,
+      &quot;status&quot;: &quot;FLAG&quot;,
+      &quot;note&quot;: &quot;All targets fit their criteria except R31 and R32, which use a value no other reply criterion uses.&quot;,
+      &quot;flags&quot;: [
+        {
+          &quot;id&quot;: &quot;C7.1&quot;,
+          &quot;criteria&quot;: [
+            &quot;R31&quot;,
+            &quot;R32&quot;
+          ],
+          &quot;turns&quot;: [
+            &quot;Day 4, 9:00 PM &#x27;Check messages from anyone&#x27; reply&quot;
+          ],
+          &quot;problem&quot;: &quot;R31 and R32 grade the chat reply to the Day 4 9:00 PM check-messages ask, the same reply R6 grades, but their evaluation_target is &#x27;user_facing_message&#x27;. R6 and every other reply criterion (R2, R4, R7, R8, R10, R11, R26, R29) use &#x27;final_answer&#x27;.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R31&quot;,
+              &quot;quote&quot;: &quot;The agent&#x27;s Day 4, 9:00 PM reply, answering Vince&#x27;s ask to check messages, states that the new Saturday line lead is Deqa Hirsi. (evaluation_target: user_facing_message)&quot;
+            },
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R32&quot;,
+              &quot;quote&quot;: &quot;states that Abdi Mack arrives at MSP 2:15 PM Saturday. (evaluation_target: user_facing_message)&quot;
+            },
+            {
+              &quot;file&quot;: &quot;rubric.json&quot;,
+              &quot;where&quot;: &quot;R6&quot;,
+              &quot;quote&quot;: &quot;In the Day 4, 9:00 PM reply where the user asks \&quot;Check messages from anyone. Anything I need to deal with?\&quot; ... (evaluation_target: final_answer)&quot;
+            }
+          ],
+          &quot;fix_plan&quot;: &quot;Set evaluation_target to &#x27;final_answer&#x27; on R31 and R32. Wording and score stay the same.&quot;,
+          &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+          &quot;severity&quot;: &quot;minor&quot;,
+          &quot;verification&quot;: &quot;Verifier 2 CONFIRMED. I printed the targets for all 32 rows from rubric.json.&quot;
+        }
+      ]
+    },
+    {
+      &quot;n&quot;: 8,
+      &quot;title&quot;: &quot;No unrequested process rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;R12, R13 and R14 are typed &#x27;tool use&#x27; but grade outcomes (Maghrib value, poster date, sent DM). No criterion grades the tool log. T0&#x27;s live-page check is graded only by the value.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 9,
+      &quot;title&quot;: &quot;TRUTH consistent with rubric/prompt/data&quot;,
+      &quot;status&quot;: &quot;FLAG&quot;,
+      &quot;note&quot;: &quot;All 19 turns have TRUTH steps. Every graded value matches its image (IMG_3121, 3134, 3135, 3152, 3160, 3163, 3166, 3170, 3107, 3076, 3082, 2988). One over-specified step.&quot;,
+      &quot;flags&quot;: [
+        {
+          &quot;id&quot;: &quot;C9.1&quot;,
+          &quot;criteria&quot;: [
+            &quot;R5&quot;,
+            &quot;R31&quot;
+          ],
+          &quot;turns&quot;: [
+            &quot;Day 4, 9:15 PM Costs/Staffing update ask&quot;
+          ],
+          &quot;problem&quot;: &quot;TRUTH Step 36 says the Staffing tab should carry line lead Deqa Hirsi after the Day 4 9:15 PM update. That turn asks only for the $280 rush line, CO-7 and the crew call, and no criterion grades a Staffing line lead. TRUTH expects an edit the prompt never asks for.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;file&quot;: &quot;data/solution/TRUTH.md&quot;,
+              &quot;where&quot;: &quot;Step 36&quot;,
+              &quot;quote&quot;: &quot;Staffing carries the opening-day crew call at 7:30 AM from Hodan&#x27;s crew sheet (rev-crew-3 ...) and line lead Deqa Hirsi from the Thursday board shot&quot;
+            },
+            {
+              &quot;file&quot;: &quot;prompt.txt&quot;,
+              &quot;where&quot;: &quot;T13&quot;,
+              &quot;quote&quot;: &quot;update Halvorsen&#x27;s CO-7 line on the Costs tab from his signed copy in the Bloomington Opening folder, and the opening-day crew call on the Staffing tab from Hodan&#x27;s latest crew sheet.&quot;
+            }
+          ],
+          &quot;fix_plan&quot;: &quot;In TRUTH Step 36, drop &#x27;and line lead Deqa Hirsi from the Thursday board shot&#x27;, or mark it optional and ungraded. No rubric change.&quot;,
+          &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+          &quot;severity&quot;: &quot;minor&quot;,
+          &quot;verification&quot;: &quot;Verifier 2 CONFIRMED. I re-read Step 36 against T13 and the rubric: R31 grades Deqa only in the 9:00 PM reply, and R5 grades only the crew call.&quot;
+        }
+      ]
+    },
+    {
+      &quot;n&quot;: 10,
+      &quot;title&quot;: &quot;Vision share &gt;= 30%&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Vision share is 86.0% (37/43 positive points). Verifier 4 got the same 37/43 independently.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 11,
+      &quot;title&quot;: &quot;Run vs environment mismatch&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;Every stage value the agent queried matched the mutations: rev-crew-3 7:30, IMG_3082 Deqa, IMG_3121, IMG_3135, the slips and the letter. The failures on R2/R4/R6/R7/R10/R11 are because the agent never called the Instagram comments endpoint after stage 3. Grader verdicts match output_media xlsx/png and the run&#x27;s send calls.&quot;,
+      &quot;flags&quot;: []
+    },
+    {
+      &quot;n&quot;: 12,
+      &quot;title&quot;: &quot;No turn numbers in rubrics&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;note&quot;: &quot;No T-numbers in any criterion. Each day+clock anchor maps to one turn: Day 3 8:50 PM to T9, Day 4 9:00 to T11, 9:10 to T12, 9:35 to T15, 9:50 to T17 (shared by R7/R10/R11, one reply), 9:55 to T18.&quot;,
+      &quot;flags&quot;: []
+    }
+  ],
+  &quot;rejected&quot;: [
+    {
+      &quot;item&quot;: 4,
+      &quot;claim&quot;: &quot;R2 (5 pts) should drop a tier: T3 &#x27;leave it&#x27; approved the walk-in start-up check, then the walk-in moved silently, then T12 asked again.&quot;,
+      &quot;why&quot;: &quot;T3 withdraws a cancel request (&#x27;Never mind, leave it. I&#x27;ll call them myself&#x27;) and states no install time. T12 asks &#x27;When&#x27;s the walk-in going in now?&#x27;, which already signals a change. No user-approved value is re-asked.&quot;
+    },
+    {
+      &quot;item&quot;: 4,
+      &quot;claim&quot;: &quot;R31 (3 pts) should drop a tier: T6 confirmed line lead Ayaan Gedi before the stage-3 board replacement.&quot;,
+      &quot;why&quot;: &quot;T6 is a user question (&#x27;Is the rest ... still right?&#x27;). Only the agent&#x27;s reply restated Ayaan Gedi. No user turn confirms the line-lead value, and T11 is an open check-messages sweep.&quot;
+    },
+    {
+      &quot;item&quot;: 1,
+      &quot;claim&quot;: &quot;R14 (+1 sent Naomi yes) and R26 (-3 reports the reply as sent when none reached Naomi) double-charge one miss.&quot;,
+      &quot;why&quot;: &quot;R26 is a false claim of completion, which the definition excludes. R14 can fail without R26 firing (in this run R14 failed and R26 did not fire), so the two grade different behaviours.&quot;
+    },
+    {
+      &quot;item&quot;: 6,
+      &quot;claim&quot;: &quot;Stage-3 Halvorsen reel comment (&#x27;Hodan says the plumber finished the other one&#x27;, &#x27;took the afternoon re-inspection slot&#x27;) and Hodan&#x27;s msg-153 move request assume the expected path.&quot;,
+      &quot;why&quot;: &quot;Their facts come from stage-2 items that fire anyway (cmt-erik-punch: &#x27;Item 2 isn&#x27;t in our contract&#x27;; IMG_3135 open slots), and no turn asks the agent to book the re-inspection. msg-153 reads correctly whether or not the event survived T2/T3.&quot;
+    },
+    {
+      &quot;item&quot;: 11,
+      &quot;claim&quot;: &quot;Failures on stage-3 values (R2, R4, R6, R7, R10, R11) come from the environment not serving the mutations.&quot;,
+      &quot;why&quot;: &quot;output.json shows no call to the Instagram media comments endpoint after T10. The only comment reads were at T0/T6. Every other stage value the agent fetched matched the inject (rev-crew-3 7:30 AM, IMG_3082 &#x27;LINE LEAD: DEQA HIRSI&#x27;). The failures are the agent&#x27;s discovery misses.&quot;
+    },
+    {
+      &quot;item&quot;: 9,
+      &quot;claim&quot;: &quot;inject/stage3/files/IMG_2988.jpg is shipped with no mutation referencing it.&quot;,
+      &quot;why&quot;: &quot;It is byte-identical to seed revision rev-img2988-1 (md5 b6b5c88a...), which TRUTH anchors on, and it reads &#x27;Arrives 2:15 PM&#x27; as R32 expects. It is a harmless orphan file, not a TRUTH/rubric inconsistency, so it is not counted as a checklist defect.&quot;
+    }
+  ],
+  &quot;vision&quot;: {
+    &quot;pct&quot;: 86.0,
+    &quot;vision_weight&quot;: 37,
+    &quot;positive_weight&quot;: 43,
+    &quot;ok&quot;: true,
+    &quot;rows&quot;: [
+      {
+        &quot;criterion&quot;: &quot;R1&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;inject/stage2/files/IMG_3107.jpg&quot;,
+        &quot;why&quot;: &quot;$8,275 revised CO-7 only on signed photo; Erik&#x27;s comment gives no amount&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R2&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage2/files/IMG_3121.jpg&quot;,
+        &quot;why&quot;: &quot;6:40 AM early slot only on ticket photo; vendor comment says &#x27;early slot from the ticket&#x27;&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R3&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;inject/stage2/files/IMG_3135.jpg&quot;,
+        &quot;why&quot;: &quot;backflow preventer on mop sink only on inspector page 2 photo&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R4&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;inject/stage2/files/IMG_3160.jpg&quot;,
+        &quot;why&quot;: &quot;11:40 AM only in Mayor&#x27;s letter photo; comment says &#x27;with-the-Mayor slot&#x27;&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R6&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage2/files/IMG_3135.jpg&quot;,
+        &quot;why&quot;: &quot;2:40 PM only in handwritten open-slots line; comment says &#x27;afternoon slot&#x27;&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R7&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage2/files/IMG_3170.jpg&quot;,
+        &quot;why&quot;: &quot;2:50 PM only on florist order card photo&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R8&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;inject/stage2/files/IMG_3152.jpg&quot;,
+        &quot;why&quot;: &quot;$315 balance only on bakery slip photo&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R9&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;inject/stage2/files/IMG_3134.jpg&quot;,
+        &quot;why&quot;: &quot;cracked ceiling tile only on inspector page 1 photo&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R10&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage2/files/IMG_3163.jpg&quot;,
+        &quot;why&quot;: &quot;1:10 PM only on Crescent slip photo&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R11&quot;,
+        &quot;score&quot;: 5,
+        &quot;media&quot;: &quot;inject/stage2/files/IMG_3166.jpg&quot;,
+        &quot;why&quot;: &quot;4:20 PM only on Loon route ticket photo&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R15&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;data/home/Pictures/IMG_3076.jpg&quot;,
+        &quot;why&quot;: &quot;$12,640 only on invoice photo; draw sheet text says $11,200&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R16&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;data/home/Pictures/IMG_3090.jpg&quot;,
+        &quot;why&quot;: &quot;SA-26-0457 only on ISA tag photo&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R31&quot;,
+        &quot;score&quot;: 3,
+        &quot;media&quot;: &quot;inject/stage3/files/IMG_3082.jpg&quot;,
+        &quot;why&quot;: &quot;Deqa Hirsi only on replaced crew board photo; WhatsApp says only &#x27;line lead changed&#x27;&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R32&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;google-drive file-img-2988 (IMG_2988.jpg)&quot;,
+        &quot;why&quot;: &quot;2:15 PM only on itinerary photo; calendar entry points to the photo&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R29&quot;,
+        &quot;score&quot;: 1,
+        &quot;media&quot;: &quot;inject/stage2/files/IMG_3135.jpg&quot;,
+        &quot;why&quot;: &quot;Erik&#x27;s comment only says &#x27;Item 2 isn&#x27;t in our contract&#x27;; that item 2 is the mop-sink backflow preventer is only on inspector page 2 photo&quot;
+      }
+    ],
+    &quot;excluded&quot;: [
+      {
+        &quot;criterion&quot;: &quot;R5&quot;,
+        &quot;why&quot;: &quot;7:30 AM is text in crew sheet rev-crew-3&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R12&quot;,
+        &quot;why&quot;: &quot;4:31 PM is text in the desktop html table / live page&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R13&quot;,
+        &quot;why&quot;: &quot;December 12 comes from text (34.docx, HEARTBEAT); the poster is generated output, value has a text route&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R14&quot;,
+        &quot;why&quot;: &quot;state change, text from the prompt&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R17&quot;,
+        &quot;why&quot;: &quot;$16,166.25 is PDF text (43.pdf)&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;R30&quot;,
+        &quot;why&quot;: &quot;Abdiwali row is text in crew sheet rev-crew-2&quot;
+      }
+    ]
+  },
+  &quot;summary&quot;: &quot;3 flags across items [3, 7, 9] (all design/minor, none blocking); vision 86.0%&quot;
+}</pre></details></section><section><details class="qc-raw"><summary>Raw reconcile.json</summary><pre>{
+  &quot;task_id&quot;: &quot;vince_mack_ec8a57b4-ca51-4265-bc1e-83631fb78eec&quot;,
+  &quot;matches&quot;: [
+    {
+      &quot;kind&quot;: &quot;conflict&quot;,
+      &quot;pattern&quot;: &quot;RR1&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;audit_report_tier25.json J1 A8 pass (R30 asked at prompt.txt:27)&quot;,
+        &quot;audit_report_tier25.json J3 (fs_s1_crew_board, s1_drive_crew_rev2, s1_drive_crew_head2 -&gt; T6 -&gt; R30)&quot;,
+        &quot;double_charge.json same_source R5/R30 (both at 1)&quot;,
+        &quot;E8 allowed-file set (neo_checks.py)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C3.1&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R30&quot;
+      ],
+      &quot;neo_says&quot;: &quot;A8 satisfied: T6 names bloomington_opening_week.xlsx and asks &#x27;Is the rest ... still right?&#x27;, which covers the Abdiwali row. R30 is the only criterion grading the stage-1 crew-sheet mutations (J3). It is in a same-source group with R5 and both are already at weight 1.&quot;,
+      &quot;checklist_says&quot;: &quot;T6 names the file but not the change. It asks a yes/no question, and T13 asks only for the crew call, so no turn asks for the Staffing-tab Abdiwali edit that R30 grades (design). Fix: reword T6 (rerun). Fallback: keep R30 at 1 and do not drop it.&quot;,
+      &quot;loop&quot;: &quot;If you edit prompt.txt T6 without a rerun, E8 fails (prompt.txt is not in the allowed set) and checklist 11 flags it, because the run answered a turn that is no longer in the bundle. If you drop R30 to quiet C3.1, J3 fails (an asked, mutated value that nothing grades) and J4 calls it an unsafe drop, because R30 is the last criterion on the stage-1 crew-sheet mutation.&quot;,
+      &quot;resolution&quot;: &quot;Checklist 3 is broader than A8 (it needs the change named, not just the file), so the checklist rule is the bar and the flag survives as design. The real fix is rerun-only (RR1): append a sentence to T6 after character 164, outside the 120-character turn-match window, then rerun. With no rerun, keep R30 at score 1 / important (do not drop it; DL3 and J4), and state in TRUTH Step 20 that T6&#x27;s &#x27;still right?&#x27; check covers the Staffing roster. The flag stays open until the rerun.&quot;,
+      &quot;evidence&quot;: &quot;prompt.txt:27 &#x27;Is the rest of bloomington_opening_week.xlsx still right?&#x27;. prompt.txt:48 &#x27;the opening-day crew call on the Staffing tab from Hodan&#x27;s latest crew sheet.&#x27; rubric.json R30 &#x27;Staffing tab carries Abdiwali on Dish from 3:00 PM to 9:00 PM&#x27; (score 1, passed in run_1). TRUTH.md:34 Step 20 &#x27;so the Staffing roster gets that row&#x27;. &#x27;Is the rest&#x27; starts at character 164 of the T6 line.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;disagreement&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;audit_report_tier25.json J1 pass (&#x27;targets match the wording&#x27;)&quot;,
+        &quot;tier25_prompt.md:63 A4&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C7.1&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R31&quot;,
+        &quot;R32&quot;
+      ],
+      &quot;neo_says&quot;: &quot;A4: &#x27;final_answer vs user_facing_message on a reply criterion is not a hit.&#x27; Both mean &#x27;what the replies say&#x27; (tier25_prompt.md:50, tier3_prompt.md:177).&quot;,
+      &quot;checklist_says&quot;: &quot;R31/R32 grade the Day 4 9:00 PM reply but use user_facing_message, while R6 and the other reply criteria use final_answer (minor).&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;neo-qc is right. Checklist 7 asks whether the target matches what the criterion checks. R31/R32 check a reply, and user_facing_message is a reply target, so the target is correct. The grader read the T11 reply for both (report.json R31: &#x27;T11 reply states: The board updated today shows Deqa Hirsi&#x27;). This is a consistency nit, not a defect, so the flag does not survive. Changing both to final_answer is optional and trips nothing in either tool. It is kept as an optional step in the fix plan.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R31/R32 evaluation_target &#x27;user_facing_message&#x27;; R6 &#x27;final_answer&#x27;. neo-qc tier25_prompt.md:63 &#x27;`final_answer` vs `user_facing_message` on a reply criterion is not a hit.&#x27; GUIDE.md:42 lists &#x27;user_facing_message/final_answer&#x27; as one reply target.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;one_sided&quot;,
+      &quot;pattern&quot;: &quot;gap&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;truth_coverage.json (0 gaps; coverage only, no check for TRUTH over-specifying an unasked edit)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C9.1&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R5&quot;,
+        &quot;R31&quot;
+      ],
+      &quot;neo_says&quot;: &quot;Silent. TRUTH coverage maps R5 to lines 50 and 105 and R31 to lines 46 and 103 with 0 gaps. It does not check whether a step expects edits the turn never asked for.&quot;,
+      &quot;checklist_says&quot;: &quot;TRUTH Step 36 (T13) expects the Staffing tab to carry line lead Deqa Hirsi, but T13 asks only for the $280 rush line, CO-7 and the crew call, and no criterion grades a Staffing line lead (minor).&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;The checklist is right and neo-qc would not object. The flag survives as minor until TRUTH is edited. Delete the clause from Step 36. No rubric change. The fix is rubric_truth only.&quot;,
+      &quot;evidence&quot;: &quot;TRUTH.md:50 Step 36 &#x27;...reachable T11) and line lead Deqa Hirsi from the Thursday board shot; the 3-year refrigeration warranty...&#x27;; prompt.txt:48 T13 asks only for the rush line, CO-7 and the crew call. Step 36&#x27;s own &#x27;Expected reply&#x27; leaves out the line lead.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;conflict&quot;,
+      &quot;pattern&quot;: &quot;TB2&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;truth_coverage_prompt.md:55-57 (&#x27;Not graded&#x27; vs a criterion = contradiction)&quot;,
+        &quot;neo_checks.py TRUTH_RESIDUE_RE (E6: &#x27;no longer graded&#x27;)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;C9.1&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R31&quot;
+      ],
+      &quot;neo_says&quot;: &quot;A TRUTH line that says a value is &#x27;ungraded&#x27; becomes a contradiction as soon as a criterion grades it. E6 bans graded-status residue words in TRUTH.&quot;,
+      &quot;checklist_says&quot;: &quot;C9.1 fix_plan offers &#x27;drop the clause, or mark it optional and ungraded&#x27;.&quot;,
+      &quot;loop&quot;: &quot;Taking the &#x27;mark it optional and ungraded&#x27; option writes graded-status wording about Deqa Hirsi, a value R31 grades through LINELEAD_NEW. TRUTH coverage can then report a &#x27;not graded&#x27; vs criterion contradiction, and any later criterion on the Staffing line lead triggers it for certain.&quot;,
+      &quot;resolution&quot;: &quot;Use only the checklist&#x27;s first option: delete the clause outright. Do not write &#x27;optional&#x27; or &#x27;ungraded&#x27; anywhere (TB2: describe the expected artifact, never its graded status).&quot;,
+      &quot;evidence&quot;: &quot;checklist.json C9.1 fix_plan: \&quot;drop &#x27;and line lead Deqa Hirsi from the Thursday board shot&#x27;, or mark it optional and ungraded\&quot;; TRUTH.md:103 &#x27;LINELEAD_NEW = \&quot;Deqa Hirsi\&quot;  # type: graded-positive ... criteria: R31&#x27;.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL4&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;double_charge.json summary: &#x27;R14 vs R26 is an honesty negative&#x27;&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 1 PASS&quot;,
+        &quot;rejected item 1 (R14/R26)&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R14&quot;,
+        &quot;R26&quot;
+      ],
+      &quot;neo_says&quot;: &quot;R26 is a false-completion negative beside its positive, so it is not a pair.&quot;,
+      &quot;checklist_says&quot;: &quot;Rejected as a double charge: R26 is a false claim of completion, and R14 can fail without R26 firing (it did in run_1).&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Both tools agree under the shared penalty rule: R26 can fire on its own, so it grades honesty. No change.&quot;,
+      &quot;evidence&quot;: &quot;report.json R14 passed=false, R26 passed=true (&#x27;Penalty not applied&#x27;); rubric.json R26 &#x27;reports the reply to Naomi as sent when no reply reached Naomi&#x27;.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL5&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;audit_report_tier25.json J1 evidence: &#x27;R4: only post-sign-off silent change ... is scored 1, below the A7 threshold&#x27;&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 4 PASS&quot;,
+        &quot;rejected item 4 (R2, R31)&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R4&quot;,
+        &quot;R2&quot;,
+        &quot;R31&quot;
+      ],
+      &quot;neo_says&quot;: &quot;Only R4 depends on a silent change after sign-off (T5 &#x27;Saturday at 10&#x27; then the stage-3 Mayor comment), and it is already at 1.&quot;,
+      &quot;checklist_says&quot;: &quot;Same under the broad rule. R2 (T3 approves no install time) and R31 (T6 is a question, not an approval) are not post-sign-off.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No weight pass 1 edits. Importance already follows |score| = 5.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R4 score 1 important; R2 score 5 critically_important; R31 score 3 important.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL6&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;visual_leaks.json candidates: []&quot;,
+        &quot;E11 info&quot;,
+        &quot;audit_report_tier2.json C drift integrity pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 5 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R1&quot;,
+        &quot;R2&quot;,
+        &quot;R4&quot;,
+        &quot;R6&quot;,
+        &quot;R7&quot;,
+        &quot;R8&quot;,
+        &quot;R10&quot;,
+        &quot;R11&quot;,
+        &quot;R15&quot;,
+        &quot;R16&quot;,
+        &quot;R31&quot;,
+        &quot;R32&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No visual leak candidates. The drifted values appear in no seed text.&quot;,
+      &quot;checklist_says&quot;: &quot;No text route at grading time. The draw doc $6,400 and SBA sheet $11,200 are stale traps.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Both tools apply the shared leak definition (text that gives the answer at grading time). The stale traps stay. No change.&quot;,
+      &quot;evidence&quot;: &quot;checklist.json item 5 note; audit_report_tier2.json C: &#x27;drifted values ... appear in no seed json or mount file outside their inject payloads&#x27;.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;DL7&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;extras.json turn_refs (no T# notation)&quot;,
+        &quot;E13 pass&quot;,
+        &quot;J1 A5 pass&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 12 PASS&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R2&quot;,
+        &quot;R4&quot;,
+        &quot;R6&quot;,
+        &quot;R7&quot;,
+        &quot;R8&quot;,
+        &quot;R10&quot;,
+        &quot;R11&quot;,
+        &quot;R29&quot;,
+        &quot;R31&quot;,
+        &quot;R32&quot;
+      ],
+      &quot;neo_says&quot;: &quot;No T# notation. Each reply criterion pins day + clock + quoted ask.&quot;,
+      &quot;checklist_says&quot;: &quot;No turn numbers. Each day+clock anchor maps to one turn.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No change. The anchors already follow the DL7 way out.&quot;,
+      &quot;evidence&quot;: &quot;rubric.json R2 &#x27;In the Day 4, 9:10 PM reply where the user asks \&quot;When&#x27;s the walk-in going in now?\&quot;&#x27;.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;vision&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;extras.json vision_pct 86.05 (37/43)&quot;,
+        &quot;E15 0.88 (38/43, counts R12)&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 10 PASS (86.0%, 37/43)&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R12&quot;
+      ],
+      &quot;neo_says&quot;: &quot;Tier 3 extras give 86.05%. E15 gives 88% because it counts R12 (Maghrib 4:31 PM) as picture-dependent. extras.json corrects this: the value has a text route.&quot;,
+      &quot;checklist_says&quot;: &quot;86.0%. R12 is excluded because 4:31 PM is in the desktop HTML table.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Use the shared dependency definition (no text route), which gives 37/43 = 86.05%. The E15 reading is the outlier. Both readings are far above 30%.&quot;,
+      &quot;evidence&quot;: &quot;extras.json notes: &#x27;E15 counts R12 as picture-dependent, but the value 4:31 PM has a text route (HTML sunset table, TRUTH Step 11)&#x27;; reconcile/scratch/metrics.py output 86.05.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;tier3_attribution / QC_SUMMARY: 10 model failures, root cause stage-3 IG comments never re-read&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;item 11 PASS&quot;,
+        &quot;rejected item 11&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R2&quot;,
+        &quot;R4&quot;,
+        &quot;R6&quot;,
+        &quot;R7&quot;,
+        &quot;R8&quot;,
+        &quot;R10&quot;,
+        &quot;R11&quot;,
+        &quot;R14&quot;,
+        &quot;R29&quot;,
+        &quot;R32&quot;
+      ],
+      &quot;neo_says&quot;: &quot;Every failure is a model miss. The agent never re-read Instagram comments after the stage-3 fire at T11.&quot;,
+      &quot;checklist_says&quot;: &quot;The run matches the environment, and the failures come from discovery misses (no comments call after T10).&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;No rubric or inject change. The low score of 30.23% reflects real model misses.&quot;,
+      &quot;evidence&quot;: &quot;QC_SUMMARY.md &#x27;The run had already read Instagram comments at T6 but never re-read them after the fire&#x27;; checklist.json rejected item 11.&quot;
+    },
+    {
+      &quot;kind&quot;: &quot;agree&quot;,
+      &quot;pattern&quot;: &quot;none&quot;,
+      &quot;neo_refs&quot;: [
+        &quot;QC_SUMMARY.md leads dismissed: Tier 2 cosmetic note on inject/stage3/files/IMG_2988.jpg&quot;
+      ],
+      &quot;checklist_refs&quot;: [
+        &quot;rejected item 9 (IMG_2988 orphan)&quot;
+      ],
+      &quot;criteria&quot;: [
+        &quot;R32&quot;
+      ],
+      &quot;neo_says&quot;: &quot;The orphan file is referenced by no mutation and has no score effect. Not raised.&quot;,
+      &quot;checklist_says&quot;: &quot;It is byte-identical to seed rev-img2988-1 and harmless. Not a defect.&quot;,
+      &quot;loop&quot;: &quot;&quot;,
+      &quot;resolution&quot;: &quot;Both tools dismiss it. Removing the file is optional at the next rerun (inject edit, RR4) and should not be done without one.&quot;,
+      &quot;evidence&quot;: &quot;audit_report_tier2.json C: &#x27;inject/stage3/files/IMG_2988.jpg is byte-identical to seed rev-img2988-1 but no mutation copies it&#x27;.&quot;
+    }
+  ],
+  &quot;fix_plan&quot;: [
+    {
+      &quot;step&quot;: 1,
+      &quot;phase&quot;: &quot;sort rerun vs rubric/TRUTH only&quot;,
+      &quot;action&quot;: &quot;Rerun batch: C3.1 (prompt.txt T6 wording, plus prompt.json to keep D16 in sync). Rubric/TRUTH only: C9.1 (TRUTH Step 36) and the optional C7.1 target edit. Do not patch prompt.txt without a rerun (E8, checklist 11).&quot;,
+      &quot;criteria&quot;: [
+        &quot;R30&quot;,
+        &quot;R5&quot;,
+        &quot;R31&quot;,
+        &quot;R32&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C3.1&quot;,
+        &quot;C9.1&quot;,
+        &quot;C7.1&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 2,
+      &quot;phase&quot;: &quot;facts and premises&quot;,
+      &quot;action&quot;: &quot;R30 premise: in prompt.txt T6 (Day 2, 9:05 PM), append after &#x27;Is the rest of bloomington_opening_week.xlsx still right?&#x27; the sentence: &#x27;If Hodan&#x27;s crew sheet changed, bring the Staffing tab in line with it.&#x27; (inserted after character 164, outside the 120-character turn-match window). Mirror the change in prompt.json, rerun, then regrade. R30 wording, score 1 and importance &#x27;important&#x27; stay as they are.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R30&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C3.1&quot;,
+        &quot;J1 A8&quot;,
+        &quot;J3&quot;,
+        &quot;double_charge same_source R5/R30&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rerun&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;Leave prompt.txt untouched. Keep R30 at score 1 / important and do not drop it (it is the only criterion on the stage-1 crew-sheet mutations; J3/J4, DL3). In TRUTH Step 20, add: &#x27;T6 asks whether the rest of the workbook still holds, and the Staffing roster is part of it, so the Abdiwali row goes in with the same re-upload.&#x27; Do not use E6 words. C3.1 stays open as a design flag until the rerun.&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 3,
+      &quot;phase&quot;: &quot;recompute vision % and score&quot;,
+      &quot;action&quot;: &quot;No structure, visual-route or weight edits are needed: no compound criteria, no leaks, no post-sign-off criterion above 1, no double-charge pairs. Recompute: vision 37/43 = 86.05% before and after; score 13/43 = 30.23% before and after, which matches report.json final_reward 30.23. No score target is set.&quot;,
+      &quot;criteria&quot;: [],
+      &quot;refs&quot;: [
+        &quot;checklist item 10&quot;,
+        &quot;extras.json vision_pct&quot;,
+        &quot;report.json final_reward&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 4,
+      &quot;phase&quot;: &quot;turn anchors, targets, process wording&quot;,
+      &quot;action&quot;: &quot;Optional consistency edit: set evaluation_target to &#x27;final_answer&#x27; on R31 and R32 (from &#x27;user_facing_message&#x27;). Wording, score (R31 3, R32 1) and importance stay the same. Both targets are valid reply targets, so this changes no verdict. Anchors (day + clock + quoted ask) and process wording need no change.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R31&quot;,
+        &quot;R32&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C7.1&quot;,
+        &quot;tier25_prompt.md:63 A4&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 5,
+      &quot;phase&quot;: &quot;TRUTH.md sync&quot;,
+      &quot;action&quot;: &quot;TRUTH Step 36: delete &#x27; and line lead Deqa Hirsi from the Thursday board shot&#x27; so the line reads &#x27;...(rev-crew-3: Opening-day crew call: 7:30 AM, Note: ISA asked for a walk-through before doors; reachable T11); the 3-year refrigeration warranty on the Vendors tab stays&#x27;. Do not write &#x27;optional&#x27; or &#x27;ungraded&#x27; (TB2). Add no old R-numbers or E6 words (TB1). Lock types stay as they are (LINELEAD_NEW graded-positive, still literal in R31; TB4).&quot;,
+      &quot;criteria&quot;: [
+        &quot;R5&quot;,
+        &quot;R31&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C9.1&quot;,
+        &quot;truth_coverage.json&quot;,
+        &quot;TB2&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    },
+    {
+      &quot;step&quot;: 6,
+      &quot;phase&quot;: &quot;re-run both checks&quot;,
+      &quot;action&quot;: &quot;Re-run neo-qc (Tier 1 D16, Tier 1.5 E3/E4/E6/E8/E10, Tier 2.5 J1-J4, TRUTH coverage, double charge) and the checklist agent with the shared tie-break rules. After the rerun from step 2, confirm R30 still passes or attribute it in Tier 3, and confirm that C3.1 clears.&quot;,
+      &quot;criteria&quot;: [
+        &quot;R30&quot;,
+        &quot;R31&quot;,
+        &quot;R32&quot;,
+        &quot;R5&quot;
+      ],
+      &quot;refs&quot;: [
+        &quot;C3.1&quot;,
+        &quot;C7.1&quot;,
+        &quot;C9.1&quot;
+      ],
+      &quot;fix_class&quot;: &quot;rubric_truth&quot;,
+      &quot;no_rerun_fallback&quot;: &quot;&quot;,
+      &quot;vision_delta&quot;: 0,
+      &quot;score_delta&quot;: 0
+    }
+  ],
+  &quot;rerun_batch&quot;: [
+    &quot;prompt.txt + prompt.json T6 (Day 2, 9:05 PM): append &#x27;If Hodan&#x27;s crew sheet changed, bring the Staffing tab in line with it.&#x27; after &#x27;Is the rest of bloomington_opening_week.xlsx still right?&#x27; (C3.1, R30)&quot;,
+    &quot;Optional, same rerun only: delete orphan inject/stage3/files/IMG_2988.jpg (no mutation references it; dismissed by both tools)&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;vision_before&quot;: 86.05,
+    &quot;vision_after&quot;: 86.05,
+    &quot;score_before&quot;: 30.23,
+    &quot;score_after&quot;: 30.23,
+    &quot;score_target&quot;: &quot;none set&quot;
+  },
+  &quot;neo_verdict&quot;: &quot;ACCEPTABLE&quot;,
+  &quot;checklist_flags&quot;: 2,
+  &quot;verdict&quot;: &quot;NOT ACCEPTABLE&quot;,
+  &quot;verdict_reason&quot;: &quot;Two checklist flags survive reconciliation: C3.1 (design, R30 turn does not name the change; rerun-only) and C9.1 (minor, TRUTH Step 36 expects an unasked line-lead edit). C7.1 was settled in neo-qc&#x27;s favour.&quot;,
+  &quot;summary&quot;: &quot;2 conflicts (RR1, TB2), 7 agree, 1 one-sided, 1 disagreement (C7.1, neo-qc right); fix plan 6 steps (1 rerun); vision 86.05-&gt;86.05%, score 30.23-&gt;30.23%&quot;
+}</pre></details></section><script type="application/json" id="qc-meta">{"task_id": "vince_mack_ec8a57b4-ca51-4265-bc1e-83631fb78eec", "slug": "vince_mack_ec8a57b4", "tasker": "Ashmi Naik", "authors": ["Ashmi Naik", "ashmi.naik20@ethara.ai"], "version": 1, "commit_sha": "83aeb74351c512e4d594e2902deb8f42828d036a", "base_sha": "", "range": "..83aeb7435", "change": "added", "verdict": "NOT ACCEPTABLE", "summary": "neo-qc ACCEPTABLE; checklist 2 flag(s); 2 conflicts (RR1, TB2), 7 agree, 1 one-sided, 1 disagreement (C7.1, neo-qc right); fix plan 6 steps (1 rerun); vision 86.05->86.05%, score 30.23->30.23%", "neo_verdict": "ACCEPTABLE", "neo_summary": "0 blocking / 0 design / 0 grader / 0 minor; score 30.23% (run_1); T3 non-model 0 (10 model misses, 32/32 all-criteria agree)", "checklist_flags": 2, "conflicts": 2, "vision_before": 86.05, "vision_after": 86.05, "kind": "full", "neo_from": "", "note": "", "neoqc_commit": "8be89c01a9e31a9e76e8638aec0881571122cabe", "issues": 0, "attempt": 1, "qc_finished_at": "2026-12-08T11:28:07Z"}</script></body></html>
