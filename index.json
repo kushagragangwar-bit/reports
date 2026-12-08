@@ -380,6 +380,14 @@
     "started": "2026-11-19 13:30",
     "v": 1,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261208-1704_a1",
+    "score": 12.16,
+    "started": "2026-12-08 11:34",
+    "v": 2,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "ayush/anthony_rawlings_dc4c441b-1840-4724-86d2-275b987386c0": [
@@ -2743,5 +2751,5 @@
    }
   ]
  },
- "updated": "2026-12-07 11:26 UTC"
+ "updated": "2026-12-08 11:50 UTC"
 }
