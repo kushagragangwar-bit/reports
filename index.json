@@ -448,6 +448,14 @@
     "started": "2026-11-20 12:24",
     "v": 1,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261208-1704_a1",
+    "score": 22.86,
+    "started": "2026-12-08 11:34",
+    "v": 2,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "ayush/benjamin_warren_4236d818-3904-4050-8b3f-6c097fcb2c24": [
@@ -2751,5 +2759,5 @@
    }
   ]
  },
- "updated": "2026-12-08 11:50 UTC"
+ "updated": "2026-12-08 11:56 UTC"
 }
