@@ -158,6 +158,16 @@
     "verdict": "ACCEPTABLE"
    }
   ],
+  "ayush/victor_best_60b5ff12-dfb5-457a-8724-8ad827fd2a56": [
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261218-1900_a1",
+    "score": 51.46,
+    "started": "2026-12-18 19:00",
+    "v": 1,
+    "verdict": "ACCEPTABLE"
+   }
+  ],
   "ayush/virginia_french_2f588557-150b-4774-9e0a-baab76b27b80": [
    {
     "host": "ip-172-31-34-2.ec2.internal",
