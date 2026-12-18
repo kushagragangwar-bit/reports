@@ -40,6 +40,16 @@
     "verdict": "NOT ACCEPTABLE"
    }
   ],
+  "ashmi/jesse_perez_f3fd7d63-fa8a-4f9a-a2d6-e582077d0e9a": [
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261218-1546_a1",
+    "score": 48.18,
+    "started": "2026-12-18 10:16",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ],
   "ashmi/kelly_nelson_abb7d3ff-50f1-4fe9-be05-1d2297a85ee1": [
    {
     "host": "apples-MacBook-Pro.local",
