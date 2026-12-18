@@ -54,6 +54,14 @@
     "started": "2026-12-18 10:00",
     "v": 1,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261218-1731_a1",
+    "score": 50.0,
+    "started": "2026-12-18 17:31",
+    "v": 2,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "ashmi/jesse_perez_f3fd7d63-fa8a-4f9a-a2d6-e582077d0e9a": [
