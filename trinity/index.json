@@ -1,0 +1,15 @@
+{
+ "tasks": {
+  "ashmi/jason_porter_331770a6-468c-43e1-8284-58ad3712bfbb": [
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261218-1530_a1",
+    "score": 49.11,
+    "started": "2026-12-18 10:00",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ]
+ },
+ "updated": "2026-12-18 10:13 UTC"
+}
