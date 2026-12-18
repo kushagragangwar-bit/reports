@@ -39,7 +39,17 @@
     "v": 1,
     "verdict": "NOT ACCEPTABLE"
    }
+  ],
+  "ashmi/kelly_nelson_abb7d3ff-50f1-4fe9-be05-1d2297a85ee1": [
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261218-1546_a1",
+    "score": 47.22,
+    "started": "2026-12-18 10:16",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
   ]
  },
- "updated": "2026-12-18 10:16 UTC"
+ "updated": "2026-12-18 10:32 UTC"
 }
