@@ -19,6 +19,16 @@
     "v": 1,
     "verdict": "NOT ACCEPTABLE"
    }
+  ],
+  "ashmi/javier_morales_fe43cf3d-2b74-4324-920c-0f245ef47bb7": [
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261218-1530_a1",
+    "score": 48.18,
+    "started": "2026-12-18 10:00",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
   ]
  },
  "updated": "2026-12-18 10:14 UTC"
