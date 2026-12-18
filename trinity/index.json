@@ -60,6 +60,16 @@
     "verdict": "NOT ACCEPTABLE"
    }
   ],
+  "mohit/aleksei_petrov_473d3582-bb14-4a41-8ce4-8018c7ea27a2": [
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261218-1546_a1",
+    "score": 48.1,
+    "started": "2026-12-18 10:16",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ],
   "mohit/ayumi_watanabe_5fcf49d2-255f-4ae4-9ed8-b6393ca9b1a4": [
    {
     "host": "apples-MacBook-Pro.local",
@@ -71,5 +81,5 @@
    }
   ]
  },
- "updated": "2026-12-18 10:34 UTC"
+ "updated": "2026-12-18 10:38 UTC"
 }
