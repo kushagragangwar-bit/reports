@@ -144,6 +144,16 @@
     "verdict": "NOT ACCEPTABLE"
    }
   ],
+  "ashmi/marcus_bennett_6c2a3f54-a2ab-40dd-8b88-a96f1648ad85": [
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261223-0543_a2",
+    "score": 40.4,
+    "started": "2026-12-23 05:43",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ],
   "ayush/adam_bergstrom_6e5cac07-866d-4030-8686-3b594ca04c9f": [
    {
     "host": "ip-172-31-34-2.ec2.internal",
