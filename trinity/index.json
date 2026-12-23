@@ -502,8 +502,16 @@
     "started": "2026-12-18 10:38",
     "v": 1,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1244_a1",
+    "score": 58.33,
+    "started": "2026-12-23 07:14",
+    "v": 2,
+    "verdict": "NOT ACCEPTABLE"
    }
   ]
  },
- "updated": "2026-12-23 07:34 UTC"
+ "updated": "2026-12-23 07:37 UTC"
 }
