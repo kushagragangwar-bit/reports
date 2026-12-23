@@ -464,6 +464,16 @@
     "verdict": "ACCEPTABLE"
    }
   ],
+  "mohit/brantley_cole_c1209cb8-1fc4-460e-848a-ef974c1c6354": [
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1244_a1",
+    "score": 53.85,
+    "started": "2026-12-23 07:14",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ],
   "mohit/jennifer_tanaka_f01fabd1-96f0-4175-bf93-5a626916a5f8": [
    {
     "host": "apples-MacBook-Pro.local",
@@ -475,5 +485,5 @@
    }
   ]
  },
- "updated": "2026-12-23 07:15 UTC"
+ "updated": "2026-12-23 07:32 UTC"
 }
