@@ -106,6 +106,14 @@
     "started": "2026-12-18 17:31",
     "v": 2,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1116_a1",
+    "score": 50.0,
+    "started": "2026-12-23 05:46",
+    "v": 3,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "ashmi/jesse_perez_f3fd7d63-fa8a-4f9a-a2d6-e582077d0e9a": [
@@ -271,5 +279,5 @@
    }
   ]
  },
- "updated": "2026-12-23 06:04 UTC"
+ "updated": "2026-12-23 06:05 UTC"
 }
