@@ -484,6 +484,16 @@
     "verdict": "NOT ACCEPTABLE"
    }
   ],
+  "mohit/gabriela_scott_9f523c2e-5f16-4b87-ac54-60fee66bb479": [
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1244_a1",
+    "score": 53.85,
+    "started": "2026-12-23 07:14",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ],
   "mohit/jennifer_tanaka_f01fabd1-96f0-4175-bf93-5a626916a5f8": [
    {
     "host": "apples-MacBook-Pro.local",
@@ -495,5 +505,5 @@
    }
   ]
  },
- "updated": "2026-12-23 07:32 UTC"
+ "updated": "2026-12-23 07:34 UTC"
 }
