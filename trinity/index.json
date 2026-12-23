@@ -334,6 +334,14 @@
     "started": "2026-12-18 19:00",
     "v": 1,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1200_a1",
+    "score": 50.54,
+    "started": "2026-12-23 06:30",
+    "v": 2,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "mohit/aleksei_petrov_473d3582-bb14-4a41-8ce4-8018c7ea27a2": [
@@ -383,5 +391,5 @@
    }
   ]
  },
- "updated": "2026-12-23 06:51 UTC"
+ "updated": "2026-12-23 06:55 UTC"
 }
