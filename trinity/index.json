@@ -174,6 +174,14 @@
     "started": "2026-12-19 03:11",
     "v": 3,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1138_a1",
+    "score": 49.11,
+    "started": "2026-12-23 06:08",
+    "v": 4,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "ashmi/marcus_bennett_6c2a3f54-a2ab-40dd-8b88-a96f1648ad85": [
@@ -295,5 +303,5 @@
    }
   ]
  },
- "updated": "2026-12-23 06:08 UTC"
+ "updated": "2026-12-23 06:27 UTC"
 }
