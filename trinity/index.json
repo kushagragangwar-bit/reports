@@ -446,6 +446,14 @@
     "started": "2026-12-18 10:16",
     "v": 1,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1225_a1",
+    "score": 58.9,
+    "started": "2026-12-23 06:55",
+    "v": 2,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "mohit/jennifer_tanaka_f01fabd1-96f0-4175-bf93-5a626916a5f8": [
