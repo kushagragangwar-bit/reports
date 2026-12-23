@@ -296,6 +296,14 @@
     "started": "2026-12-18 11:22",
     "v": 2,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1138_a1",
+    "score": 51.58,
+    "started": "2026-12-23 06:08",
+    "v": 3,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "mohit/ayumi_watanabe_5fcf49d2-255f-4ae4-9ed8-b6393ca9b1a4": [
@@ -319,5 +327,5 @@
    }
   ]
  },
- "updated": "2026-12-23 06:28 UTC"
+ "updated": "2026-12-23 06:30 UTC"
 }
