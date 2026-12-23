@@ -474,6 +474,16 @@
     "verdict": "NOT ACCEPTABLE"
    }
   ],
+  "mohit/david_porter_102b6801-fb21-47b6-bc09-5e65b2bd633e": [
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1244_a1",
+    "score": 57.14,
+    "started": "2026-12-23 07:14",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ],
   "mohit/jennifer_tanaka_f01fabd1-96f0-4175-bf93-5a626916a5f8": [
    {
     "host": "apples-MacBook-Pro.local",
