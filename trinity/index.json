@@ -400,6 +400,14 @@
     "started": "2026-12-23 06:30",
     "v": 2,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261223-0704_a1",
+    "score": 50.54,
+    "started": "2026-12-23 07:04",
+    "v": 3,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "mohit/aleksei_petrov_473d3582-bb14-4a41-8ce4-8018c7ea27a2": [
@@ -467,5 +475,5 @@
    }
   ]
  },
- "updated": "2026-12-23 07:13 UTC"
+ "updated": "2026-12-23 07:15 UTC"
 }
