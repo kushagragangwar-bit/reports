@@ -314,6 +314,14 @@
     "started": "2026-12-18 13:31",
     "v": 1,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261223-0653_a1",
+    "score": 46.67,
+    "started": "2026-12-23 06:53",
+    "v": 2,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "ayush/victor_best_60b5ff12-dfb5-457a-8724-8ad827fd2a56": [
