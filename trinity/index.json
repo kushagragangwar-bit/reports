@@ -70,6 +70,14 @@
     "started": "2026-12-23 05:43",
     "v": 3,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1116_a1",
+    "score": 50.93,
+    "started": "2026-12-23 05:46",
+    "v": 4,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "ashmi/jason_porter_331770a6-468c-43e1-8284-58ad3712bfbb": [
@@ -287,5 +295,5 @@
    }
   ]
  },
- "updated": "2026-12-23 06:07 UTC"
+ "updated": "2026-12-23 06:08 UTC"
 }
