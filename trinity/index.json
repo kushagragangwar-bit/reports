@@ -308,6 +308,14 @@
     "started": "2026-12-18 19:00",
     "v": 1,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1200_a1",
+    "score": 51.46,
+    "started": "2026-12-23 06:30",
+    "v": 2,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "ayush/virginia_french_2f588557-150b-4774-9e0a-baab76b27b80": [
