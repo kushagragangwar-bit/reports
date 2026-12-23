@@ -36,6 +36,14 @@
     "started": "2026-12-18 17:31",
     "v": 2,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1116_a1",
+    "score": 54.03,
+    "started": "2026-12-23 05:46",
+    "v": 3,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "ashmi/courtney_ward_7a620e15-2aa3-4682-8125-7c76fd833e1b": [
@@ -279,5 +287,5 @@
    }
   ]
  },
- "updated": "2026-12-23 06:05 UTC"
+ "updated": "2026-12-23 06:07 UTC"
 }
