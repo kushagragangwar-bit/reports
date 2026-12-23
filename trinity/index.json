@@ -248,6 +248,14 @@
     "started": "2026-12-23 05:43",
     "v": 1,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1225_a1",
+    "score": 40.4,
+    "started": "2026-12-23 06:55",
+    "v": 2,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "ayush/adam_bergstrom_6e5cac07-866d-4030-8686-3b594ca04c9f": [
@@ -402,6 +410,16 @@
     "verdict": "NOT ACCEPTABLE"
    }
   ],
+  "mohit/angela_fry_e6214a54-4caa-4b4e-a3ef-32d3edd7c93a": [
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1225_a1",
+    "score": 59.46,
+    "started": "2026-12-23 06:55",
+    "v": 1,
+    "verdict": "ACCEPTABLE"
+   }
+  ],
   "mohit/ayumi_watanabe_5fcf49d2-255f-4ae4-9ed8-b6393ca9b1a4": [
    {
     "host": "apples-MacBook-Pro.local",
@@ -423,5 +441,5 @@
    }
   ]
  },
- "updated": "2026-12-23 07:04 UTC"
+ "updated": "2026-12-23 07:12 UTC"
 }
