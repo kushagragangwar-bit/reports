@@ -8,6 +8,14 @@
     "started": "2026-12-23 05:43",
     "v": 1,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "apples-MacBook-Pro.local",
+    "run": "20261223-1200_a1",
+    "score": 47.79,
+    "started": "2026-12-23 06:30",
+    "v": 2,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "ashmi/calvin_moy_731aeb10-75cf-45d0-b49f-f784241d9155": [
@@ -335,5 +343,5 @@
    }
   ]
  },
- "updated": "2026-12-23 06:41 UTC"
+ "updated": "2026-12-23 06:49 UTC"
 }
