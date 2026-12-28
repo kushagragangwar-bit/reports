@@ -638,6 +638,16 @@
     "verdict": "NOT ACCEPTABLE"
    }
   ],
+  "mohit/george_conway_0072fcda-093b-43b6-b412-99898077aa6d": [
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261228-0856_a1",
+    "score": 49.23,
+    "started": "2026-12-28 08:56",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ],
   "mohit/jennifer_tanaka_f01fabd1-96f0-4175-bf93-5a626916a5f8": [
    {
     "host": "apples-MacBook-Pro.local",
@@ -667,5 +677,5 @@
    }
   ]
  },
- "updated": "2026-12-28 08:56 UTC"
+ "updated": "2026-12-28 09:07 UTC"
 }
