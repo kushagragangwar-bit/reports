@@ -556,6 +556,16 @@
     "verdict": "NOT ACCEPTABLE"
    }
   ],
+  "mohit/ambrose_nakamura_e39c8abe-3a8a-452e-9516-36331345a815": [
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261228-1731_a1",
+    "score": 53.85,
+    "started": "2026-12-28 17:31",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ],
   "mohit/angela_fry_e6214a54-4caa-4b4e-a3ef-32d3edd7c93a": [
    {
     "host": "apples-MacBook-Pro.local",
@@ -677,5 +687,5 @@
    }
   ]
  },
- "updated": "2026-12-28 09:07 UTC"
+ "updated": "2026-12-28 17:40 UTC"
 }
