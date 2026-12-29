@@ -582,6 +582,14 @@
     "started": "2026-12-28 08:47",
     "v": 2,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261229-1931_a1",
+    "score": 60.0,
+    "started": "2026-12-29 19:31",
+    "v": 3,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "mohit/ayumi_watanabe_5fcf49d2-255f-4ae4-9ed8-b6393ca9b1a4": [
