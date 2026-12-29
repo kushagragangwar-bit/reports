@@ -652,6 +652,16 @@
     "verdict": "NOT ACCEPTABLE"
    }
   ],
+  "mohit/chris_johnson_c5229c7a-560d-45cb-8c6b-79090c379217": [
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261229-1941_a1",
+    "score": 55.22,
+    "started": "2026-12-29 19:41",
+    "v": 1,
+    "verdict": "NOT ACCEPTABLE"
+   }
+  ],
   "mohit/david_porter_102b6801-fb21-47b6-bc09-5e65b2bd633e": [
    {
     "host": "apples-MacBook-Pro.local",
@@ -729,5 +739,5 @@
    }
   ]
  },
- "updated": "2026-12-29 19:41 UTC"
+ "updated": "2026-12-29 19:49 UTC"
 }
