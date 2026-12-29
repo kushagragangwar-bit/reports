@@ -564,6 +564,14 @@
     "started": "2026-12-28 17:31",
     "v": 1,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261229-1941_a1",
+    "score": 55.88,
+    "started": "2026-12-29 19:41",
+    "v": 2,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "mohit/angela_fry_e6214a54-4caa-4b4e-a3ef-32d3edd7c93a": [
