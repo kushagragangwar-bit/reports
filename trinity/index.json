@@ -718,6 +718,14 @@
     "started": "2026-12-29 09:31",
     "v": 1,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261229-1941_a1",
+    "score": 55.88,
+    "started": "2026-12-29 19:41",
+    "v": 2,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "mohit/sam_morales_b2f90c19-c3b8-411e-adf7-5ce3e4a339c2": [
@@ -739,5 +747,5 @@
    }
   ]
  },
- "updated": "2026-12-29 19:49 UTC"
+ "updated": "2026-12-29 19:51 UTC"
 }
