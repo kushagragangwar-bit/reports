@@ -642,6 +642,14 @@
     "started": "2026-12-28 08:47",
     "v": 2,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261229-1931_a1",
+    "score": 57.14,
+    "started": "2026-12-29 19:31",
+    "v": 3,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "mohit/david_porter_102b6801-fb21-47b6-bc09-5e65b2bd633e": [
