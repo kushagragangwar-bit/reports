@@ -690,6 +690,14 @@
     "started": "2026-12-28 08:56",
     "v": 1,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261229-1941_a1",
+    "score": 51.47,
+    "started": "2026-12-29 19:41",
+    "v": 2,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "mohit/jennifer_tanaka_f01fabd1-96f0-4175-bf93-5a626916a5f8": [
@@ -747,5 +755,5 @@
    }
   ]
  },
- "updated": "2026-12-29 19:51 UTC"
+ "updated": "2026-12-29 19:52 UTC"
 }
