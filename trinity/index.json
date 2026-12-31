@@ -218,6 +218,14 @@
     "started": "2026-12-25 08:01",
     "v": 5,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261231-1930_a1",
+    "score": 50.93,
+    "started": "2026-12-31 19:30",
+    "v": 6,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "ashmi/javier_morales_fe43cf3d-2b74-4324-920c-0f245ef47bb7": [
@@ -773,5 +781,5 @@
    }
   ]
  },
- "updated": "2026-12-29 20:01 UTC"
+ "updated": "2026-12-31 19:40 UTC"
 }
