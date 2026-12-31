@@ -66,6 +66,14 @@
     "started": "2026-12-25 08:12",
     "v": 4,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261231-1941_a1",
+    "score": 49.56,
+    "started": "2026-12-31 19:41",
+    "v": 5,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "ashmi/carlos_montoya_4ec7b6b5-c06a-40ef-a087-23de132f2c1c": [
@@ -805,5 +813,5 @@
    }
   ]
  },
- "updated": "2026-12-31 19:41 UTC"
+ "updated": "2026-12-31 19:50 UTC"
 }
