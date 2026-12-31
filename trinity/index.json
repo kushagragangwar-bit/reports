@@ -108,6 +108,14 @@
     "started": "2026-12-25 08:01",
     "v": 5,
     "verdict": "NOT ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261231-1930_a1",
+    "score": 54.03,
+    "started": "2026-12-31 19:30",
+    "v": 6,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "ashmi/courtney_ward_7a620e15-2aa3-4682-8125-7c76fd833e1b": [
