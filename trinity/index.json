@@ -342,6 +342,14 @@
     "started": "2026-12-25 08:12",
     "v": 5,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261231-1941_a1",
+    "score": 50.0,
+    "started": "2026-12-31 19:41",
+    "v": 6,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "ashmi/kelly_nelson_abb7d3ff-50f1-4fe9-be05-1d2297a85ee1": [
@@ -821,5 +829,5 @@
    }
   ]
  },
- "updated": "2026-12-31 19:51 UTC"
+ "updated": "2026-12-31 19:52 UTC"
 }
