@@ -458,6 +458,14 @@
     "started": "2026-12-25 08:23",
     "v": 4,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261231-1953_a1",
+    "score": 50.83,
+    "started": "2026-12-31 19:53",
+    "v": 5,
+    "verdict": "NOT ACCEPTABLE"
    }
   ],
   "ayush/adam_bergstrom_6e5cac07-866d-4030-8686-3b594ca04c9f": [
@@ -845,5 +853,5 @@
    }
   ]
  },
- "updated": "2026-12-31 20:03 UTC"
+ "updated": "2026-12-31 20:04 UTC"
 }
