@@ -150,6 +150,14 @@
     "started": "2026-12-25 08:01",
     "v": 5,
     "verdict": "ACCEPTABLE"
+   },
+   {
+    "host": "ip-172-31-34-2.ec2.internal",
+    "run": "20261231-1930_a1",
+    "score": 50.93,
+    "started": "2026-12-31 19:30",
+    "v": 6,
+    "verdict": "ACCEPTABLE"
    }
   ],
   "ashmi/elizabeth_robles_ba8f29cd-7cca-48d8-9942-c26fb0088f5f": [
